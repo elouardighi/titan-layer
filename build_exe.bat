@@ -11,6 +11,7 @@ popd
 echo Building TITAN LAYER.exe ...
 python -m PyInstaller --noconfirm --clean --onefile ^
   --name "TITAN LAYER" ^
+  --icon "assets\titan-layer.ico" ^
   --hidden-import titan_layer.server ^
   --hidden-import uvicorn.logging ^
   --hidden-import uvicorn.loops.auto ^
