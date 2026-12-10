@@ -1,123 +1,155 @@
-"""Generate README SVG charts from measured data (data/bench)."""
+"""Regenerate polished SVGs (hero + charts) with gradients/glow for the README."""
 import os
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "assets")
 os.makedirs(OUT, exist_ok=True)
 
-BG, PANEL, GRID = "#0d1117", "#161b22", "#30363d"
-TXT, MUT, BLUE, GREEN, ORANGE, RED, PURPLE = "#e6edf3", "#8b949e", "#58a6ff", "#3fb950", "#d29922", "#f85149", "#bc8cff"
+BG, PANEL, GRID = "#0d1117", "#161b22", "#2d333b"
+TXT, MUT = "#e6edf3", "#8b949e"
+BLUE, GREEN, ORANGE, RED, PURPLE, CYAN = "#58a6ff", "#3fb950", "#d29922", "#f85149", "#bc8cff", "#39c5cf"
 
 
 def esc(s):
     return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def bar_chart(fname, title, subtitle, rows, xmax, unit, highlight=None):
-    """rows: [(label, value, color)] horizontal bars."""
-    W, rowH, topH, botH = 980, 44, 96, 54
+DEFS = (
+    '<defs>'
+    '<linearGradient id="heroG" x1="0" y1="0" x2="1" y2="1">'
+    '<stop offset="0" stop-color="#1f6feb"/><stop offset="0.55" stop-color="#8957e5"/><stop offset="1" stop-color="#39c5cf"/>'
+    '</linearGradient>'
+    '<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>'
+    '</defs>'
+)
+
+
+def save(fname, parts):
+    p = os.path.join(OUT, fname)
+    open(p, "w", encoding="utf-8").write("".join(parts))
+    print(p)
+
+
+def hero():
+    W, H = 1280, 600
+    cards = [
+        ("494", "pp tok/s · prefill", "ub1024 profile", "linear-gradient", PURPLE),
+        ("61.9", "tg tok/s · decode", "promoted default", "linear-gradient", GREEN),
+        ("102,400", "context tokens", "q4_0 KV cache", "linear-gradient", BLUE),
+        ("13.83", "GiB process VRAM", "cap 14.5 GiB", "linear-gradient", ORANGE),
+    ]
+    cw, gap = 272, 22
+    total = 4 * cw + 3 * gap
+    x0 = (W - total) // 2
+    y = 205
+    L = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">', DEFS,
+         f'<rect width="{W}" height="{H}" rx="18" fill="{BG}"/>',
+         f'<ellipse cx="320" cy="120" rx="360" ry="140" fill="#1f6feb" opacity="0.16" filter="url(#soft)"/>',
+         f'<ellipse cx="960" cy="150" rx="360" ry="140" fill="#8957e5" opacity="0.16" filter="url(#soft)"/>',
+         f'<rect x="12" y="12" width="{W-24}" height="{H-24}" rx="16" fill="none" stroke="url(#heroG)" stroke-width="3"/>',
+         f'<text x="{W//2}" y="94" font-family="Segoe UI,Arial" font-size="58" font-weight="800" fill="url(#heroG)" text-anchor="middle">TITAN LAYER</text>',
+         f'<text x="{W//2}" y="138" font-family="Segoe UI,Arial" font-size="24" fill="{TXT}" text-anchor="middle">Qwen4-35B-A3B on RX 7800 XT 16 GB — measured, not guessed</text>',
+         f'<text x="{W//2}" y="168" font-family="Segoe UI,Arial" font-size="16" fill="{MUT}" text-anchor="middle">246 benchmark runs · exact flags + raw data in this repo · llama.cpp b13016 Vulkan</text>']
+    x = x0
+    for big, lab, sub, _g, color in cards:
+        L.append(f'<rect x="{x}" y="{y}" width="{cw}" height="182" rx="16" fill="{PANEL}" stroke="{color}" stroke-width="2"/>')
+        L.append(f'<rect x="{x}" y="{y}" width="{cw}" height="8" rx="4" fill="{color}"/>')
+        L.append(f'<text x="{x+cw//2}" y="{y+92}" font-family="Segoe UI,Arial" font-size="56" font-weight="800" fill="{color}" text-anchor="middle">{big}</text>')
+        L.append(f'<text x="{x+cw//2}" y="{y+128}" font-family="Segoe UI,Arial" font-size="19" fill="{TXT}" text-anchor="middle">{esc(lab)}</text>')
+        L.append(f'<text x="{x+cw//2}" y="{y+154}" font-family="Segoe UI,Arial" font-size="15" fill="{MUT}" text-anchor="middle">{esc(sub)}</text>')
+        x += cw + gap
+    L.append(f'<text x="{W//2}" y="452" font-family="Segoe UI,Arial" font-size="21" font-weight="600" fill="{TXT}" text-anchor="middle">Median-gated defaults · expert warming · MTP + backend sampling</text>')
+    L.append(f'<text x="{W//2}" y="486" font-family="Segoe UI,Arial" font-size="16" fill="{MUT}" text-anchor="middle">Ryzen 7 8700F · 16 GB DDR5 · PCIe NVMe · DR05→256K contexts tested</text>')
+    L.append(f'<text x="{W//2}" y="{H-34}" font-family="Segoe UI,Arial" font-size="15" fill="{MUT}" text-anchor="middle">github.com/elouardighi/titan-layer</text>')
+    L.append("</svg>")
+    save("hero-main.svg", L)
+
+
+def bar(fname, title, sub, rows, xmax, note=None):
+    W, rowH, topH, botH = 1020, 46, 104, 58
     H = topH + rowH * len(rows) + botH
-    L = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
-         f'<rect width="{W}" height="{H}" rx="12" fill="{BG}"/>',
-         f'<rect x="10" y="10" width="{W-20}" height="{H-20}" rx="10" fill="none" stroke="{GRID}"/>',
-         f'<text x="36" y="44" font-family="Segoe UI,Arial" font-size="26" font-weight="700" fill="{TXT}">{esc(title)}</text>',
-         f'<text x="36" y="72" font-family="Segoe UI,Arial" font-size="16" fill="{MUT}">{esc(subtitle)}</text>']
-    x0, x1 = 300, W - 150
+    x0, x1 = 310, W - 160
+    L = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">', DEFS,
+         f'<rect width="{W}" height="{H}" rx="14" fill="{BG}"/>',
+         f'<rect x="10" y="10" width="{W-20}" height="{H-20}" rx="12" fill="none" stroke="{GRID}"/>',
+         f'<rect x="10" y="10" width="{W-20}" height="6" rx="3" fill="url(#heroG)"/>',
+         f'<text x="38" y="52" font-family="Segoe UI,Arial" font-size="27" font-weight="700" fill="{TXT}">{esc(title)}</text>',
+         f'<text x="38" y="80" font-family="Segoe UI,Arial" font-size="16" fill="{MUT}">{esc(sub)}</text>']
     for i in range(5):
-        v = xmax * i / 4
         x = x0 + (x1 - x0) * i / 4
-        L.append(f'<line x1="{x:.0f}" y1="{topH-6}" x2="{x:.0f}" y2="{topH + rowH*len(rows)}" stroke="{GRID}" stroke-width="1"/>')
-        L.append(f'<text x="{x:.0f}" y="{topH + rowH*len(rows) + 24}" font-family="Segoe UI,Arial" font-size="13" fill="{MUT}" text-anchor="middle">{v:g}{unit}</text>')
+        L.append(f'<line x1="{x:.0f}" y1="{topH-8}" x2="{x:.0f}" y2="{topH + rowH*len(rows)}" stroke="{GRID}"/>')
+        L.append(f'<text x="{x:.0f}" y="{topH + rowH*len(rows) + 26}" font-family="Segoe UI,Arial" font-size="13" fill="{MUT}" text-anchor="middle">{xmax*i/4:g}</text>')
     y = topH + 8
     for label, val, color in rows:
-        w = max(2, (x1 - x0) * val / xmax)
-        L.append(f'<text x="{x0-14}" y="{y+24}" font-family="Segoe UI,Arial" font-size="16" fill="{TXT}" text-anchor="end">{esc(label)}</text>')
-        L.append(f'<rect x="{x0}" y="{y}" width="{w:.0f}" height="26" rx="6" fill="{color}"/>')
-        L.append(f'<text x="{x0 + w + 10:.0f}" y="{y+20}" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="{color}">{val:g}</text>')
+        w = max(3, (x1 - x0) * float(val) / xmax)
+        L.append(f'<text x="{x0-16}" y="{y+25}" font-family="Segoe UI,Arial" font-size="16" fill="{TXT}" text-anchor="end">{esc(label)}</text>')
+        L.append(f'<rect x="{x0}" y="{y}" width="{w:.0f}" height="27" rx="7" fill="{color}"/>')
+        L.append(f'<rect x="{x0}" y="{y}" width="{w:.0f}" height="9" rx="4" fill="#ffffff" opacity="0.18"/>')
+        L.append(f'<text x="{x0+w+12:.0f}" y="{y+21}" font-family="Segoe UI,Arial" font-size="17" font-weight="700" fill="{color}">{val:g}</text>')
         y += rowH
-    L.append(f'<text x="36" y="{H-16}" font-family="Segoe UI,Arial" font-size="13" fill="{MUT}">RX 7800 XT 16 GB · Qwen4-35B-A3B UD-Q4_K_M · llama.cpp b13016 Vulkan · medians, N=3</text>')
+    foot = note or "RX 7800 XT 16 GB · Qwen4-35B-A3B UD-Q4_K_M · llama.cpp b13016 Vulkan · medians, N=3"
+    L.append(f'<text x="38" y="{H-18}" font-family="Segoe UI,Arial" font-size="13" fill="{MUT}">{esc(foot)}</text>')
     L.append("</svg>")
-    p = os.path.join(OUT, fname)
-    open(p, "w", encoding="utf-8").write("\n".join(L))
-    print(p, W, H)
+    save(fname, L)
 
 
-# 1) Prefill by profile (retrieval2 pp, medians)
-bar_chart("pp-by-profile.svg", "Prefill speed (pp tok/s) — retrieval2, median of 3",
-          "ctx 102400 · q4_0 · full warm · higher is better",
-          [("BASE ub512", 298, BLUE), ("★ CAND4 -bs", 294, GREEN),
-           ("CAND3 nc23 ub1024", 465, PURPLE), ("CAND1 ub1024", 492, PURPLE),
-           ("CAND2 ub1024+-bs", 494, ORANGE)],
-          550, "")
-
-# 2) Decode mean-tg by profile
-bar_chart("tg-by-profile.svg", "Decode speed (tg tok/s) — mean of r2/json/prose medians",
-          "ctx 102400 · q4_0 · higher is better · BASE = 52.3",
-          [("BASE (no -bs)", 52.3, BLUE), ("CAND1 ub1024", 52.8, PURPLE),
-           ("CAND2 ub1024+-bs", 57.4, ORANGE), ("★ CAND4 -bs", 61.9, GREEN)],
-          70, "")
-
-# 3) Context scaling: best tg per context (main matrix, PASS rows)
-bar_chart("tg-by-context.svg", "Best decode (tg tok/s) by context size",
-          "main matrix, best PASS row per context · MTP d3 ≤102k, off above",
-          [("32k", 61.0, GREEN), ("51k", 56.4, GREEN), ("102k", 61.1, GREEN),
-           ("153k", 29.8, BLUE), ("204k", 31.1, BLUE), ("256k", 28.9, BLUE)],
-          70, "")
-
-# 4) Warm vs cold prefill (residency)
-bar_chart("warm-vs-cold.svg", "Prefill: cold vs warmed (ctx 102400, q4_0, MTP off)",
-          "retrieval 8k prompt · residency A/B/C quick check",
-          [("A cold", 139, RED), ("C warm 100%", 268, BLUE), ("B warm 50%", 289, GREEN)],
-          320, "")
-
-# --- extra charts (hero + 9) -------------------------------------------------
-def hero(fname="hero-main.svg"):
-    W, H = 1200, 560
-    L = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
-         f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
-         f'<stop offset="0" stop-color="#1f6feb"/><stop offset="1" stop-color="#8957e5"/></linearGradient></defs>',
-         f'<rect width="{W}" height="{H}" rx="16" fill="{BG}"/>',
-         f'<rect x="12" y="12" width="{W-24}" height="{H-24}" rx="14" fill="none" stroke="url(#g)" stroke-width="3"/>',
-         f'<text x="600" y="96" font-family="Segoe UI,Arial" font-size="54" font-weight="800" fill="{TXT}" text-anchor="middle">TITAN LAYER</text>',
-         f'<text x="600" y="142" font-family="Segoe UI,Arial" font-size="24" fill="{MUT}" text-anchor="middle">Qwen4-35B-A3B on RX 7800 XT 16 GB — measured, not guessed</text>']
-    cards = [
-        ("494", "pp tok/s prefill\nub1024 profile", PURPLE),
-        ("61.9", "tg tok/s decode\npromoted default", GREEN),
-        ("102,400", "context tokens\nq4_0 KV", BLUE),
-        ("13.83", "GiB process VRAM\nunder the 14.5 cap", ORANGE),
-    ]
-    cw, gap, total = 258, 20, 4 * 258 + 3 * 20
-    x = (W - total) // 2
-    y = 190
-    for big, small, color in cards:
-        L.append(f'<rect x="{x}" y="{y}" width="{cw}" height="170" rx="14" fill="{PANEL}" stroke="{GRID}"/>')
-        L.append(f'<text x="{x+cw//2}" y="{y+84}" font-family="Segoe UI,Arial" font-size="52" font-weight="800" fill="{color}" text-anchor="middle">{big}</text>')
-        for j, line in enumerate(small.split("\n")):
-            L.append(f'<text x="{x+cw//2}" y="{y+122+j*26}" font-family="Segoe UI,Arial" font-size="18" fill="{MUT}" text-anchor="middle">{esc(line)}</text>')
-        x += cw + gap
-    L.append(f'<text x="600" y="430" font-family="Segoe UI,Arial" font-size="20" fill="{TXT}" text-anchor="middle">246 measured runs · exact CLI flags + raw data in the repo</text>')
-    L.append(f'<text x="600" y="466" font-family="Segoe UI,Arial" font-size="16" fill="{MUT}" text-anchor="middle">llama.cpp b13016 Vulkan · Ryzen 7 8700F · 16 GB DDR5 · PR # :  pen the numbers, TITAN ships the proof</text>')
-    L.append(f'<text x="600" y="{H-36}" font-family="Segoe UI,Arial" font-size="14" fill="{MUT}" text-anchor="middle">github.com/elouardighi/titan-layer</text>')
-    L.append("</svg>")
-    p = os.path.join(OUT, fname)
-    open(p, "w", encoding="utf-8").write("\n".join(L))
-    print(p, W, H)
+hero()
+bar("pp-by-profile.svg", "Prefill speed — pp tok/s by profile",
+    "retrieval2 median · ctx 102400 · q4_0 · full warm",
+    [("BASE ub512", 298, BLUE), ("★ CAND4 -bs", 294, GREEN),
+     ("CAND3 nc23 ub1024", 465, PURPLE), ("CAND1 ub1024", 492, PURPLE),
+     ("CAND2 ub1024 + -bs", 494, ORANGE)], 550)
+bar("tg-by-profile.svg", "Decode speed — tg tok/s by profile",
+    "mean of retrieval2/json/prose medians · higher is better",
+    [("BASE (no -bs)", 52.3, BLUE), ("CAND1 ub1024", 52.8, PURPLE),
+     ("CAND2 ub1024 + -bs", 57.4, ORANGE), ("★ CAND4 -bs", 61.9, GREEN)], 70)
+bar("tg-by-context.svg", "Best decode by context size",
+    "main matrix, best PASS row per context",
+    [("32k", 61.0, GREEN), ("51k", 56.4, GREEN), ("102k", 61.1, GREEN),
+     ("153k", 29.8, BLUE), ("204k", 31.1, BLUE), ("256k", 28.9, BLUE)], 70)
+bar("warm-vs-cold.svg", "Prefill: cold vs warmed",
+    "ctx 102400 · q4_0 · MTP off · residency A/B/C",
+    [("A cold", 139, RED), ("C warm 100%", 268, BLUE), ("B warm 50%", 289, GREEN)], 320)
+bar("vram-by-profile.svg", "Process VRAM by profile",
+    "GiB, ctx 102400 · q4_0 · strict target ≤ 13.90",
+    [("B1/B2 ncmoe23", 13.37, GREEN), ("CAND3 nc23 ub1024", 13.71, GREEN),
+     ("★ CAND4 -bs", 13.83, BLUE), ("BASE", 13.83, BLUE), ("CAND1/2 ub1024", 14.17, ORANGE)], 16)
+bar("acceptance.svg", "MTP acceptance by workload / gating",
+    "51200 ctx · gated = --spec-draft-p-min 0.70",
+    [("d3 ungated JSON", 76.7, BLUE), ("d3 ungated prose", 67.8, BLUE),
+     ("d3 gated JSON", 97.3, GREEN), ("d3 gated prose", 98.4, GREEN),
+     ("d4 gated prose", 95.8, PURPLE)], 110)
+bar("draft-depth.svg", "Draft depth: d2 vs d3",
+    "retrieval2 tg · ctx 102400 · ncmoe22",
+    [("d2 (rejected)", 50.5, RED), ("d3 ★", 57.0, GREEN)], 70)
+bar("threads-ab.svg", "CPU threads: -tb 8 vs -tb 16",
+    "mean tg · 8700F 8c/16t · SMT contention hurts",
+    [("★ -t8 -tb8", 61.3, GREEN), ("-t8 -tb16", 55.2, RED)], 70)
+bar("kv-compare.svg", "KV cache type at 102400 (tg, MTP off)",
+    "q4_0 frees VRAM for experts · q8_0 cleaner tokens",
+    [("q8_0", 31.5, BLUE), ("q4_0", 27.8, ORANGE)], 40)
+bar("residency-tg.svg", "Decode by residency warm level",
+    "same load/prompt (102400, MTP off) — warming lifts tg too",
+    [("A cold", 32.5, RED), ("B warm 50%", 33.2, BLUE), ("C warm 100%", 33.9, GREEN)], 40)
+bar("cold-penalty.svg", "First-request cold penalty (retrieval1 pp)",
+    "stage-2 synthetic warmup shrinks, not eliminates, the dip",
+    [("before stage-2", 141.9, RED), ("after stage-2", 183.1, ORANGE), ("steady (retrieval2)", 292.1, GREEN)], 320)
+bar("max-ctx-pp.svg", "Max-context prefill ladder (90% fill)",
+    "MTP off · q4_0 · best pp per context · 256k needle 3/3",
+    [("131k", 224.9, BLUE), ("153k", 247.5, BLUE), ("204k", 238.9, BLUE), ("256k", 229.1, BLUE)], 280)
 
 
-def ctx_line(fname="context-scaling.svg"):
-    # dual bars per context: pp (blue) best MTP-off, tg (green) best overall
-    data = [
-        ("32k", 260, 61.0), ("51k", 270, 56.4), ("102k", 289, 61.1),
-        ("153k", 238, 29.8), ("204k", 239, 31.1), ("256k", 229, 28.9),
-    ]
-    W, topH, botH, plotH = 980, 100, 70, 300
+def ctx_line():
+    data = [("32k", 260, 61.0), ("51k", 270, 56.4), ("102k", 289, 61.1),
+            ("153k", 238, 29.8), ("204k", 239, 31.1), ("256k", 229, 28.9)]
+    W, topH, botH, plotH = 1020, 108, 78, 300
     H = topH + plotH + botH
-    x0, x1 = 110, W - 70
-    ppmax = 300
-    L = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
-         f'<rect width="{W}" height="{H}" rx="12" fill="{BG}"/>',
-         f'<rect x="10" y="10" width="{W-20}" height="{H-20}" rx="10" fill="none" stroke="{GRID}"/>',
-         f'<text x="36" y="44" font-family="Segoe UI,Arial" font-size="26" font-weight="700" fill="{TXT}">Scaling with context — prefill (pp) vs decode (tg)</text>',
-         f'<text x="36" y="72" font-family="Segoe UI,Arial" font-size="16" fill="{MUT}">best PASS row per context · blue = pp tok/s (MTP off) · green = tg tok/s (best, usually MTP d3)</text>']
+    x0, x1, ppmax = 110, W - 70, 300
+    L = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">', DEFS,
+         f'<rect width="{W}" height="{H}" rx="14" fill="{BG}"/>',
+         f'<rect x="10" y="10" width="{W-20}" height="{H-20}" rx="12" fill="none" stroke="{GRID}"/>',
+         f'<rect x="10" y="10" width="{W-20}" height="6" rx="3" fill="url(#heroG)"/>',
+         f'<text x="38" y="52" font-family="Segoe UI,Arial" font-size="27" font-weight="700" fill="{TXT}">Scaling with context</text>',
+         f'<text x="38" y="80" font-family="Segoe UI,Arial" font-size="16" fill="{MUT}">blue = prefill pp (best, MTP off) · green = decode tg (best, usually MTP d3)</text>']
     base_y = topH + plotH
     for gy in range(0, 301, 100):
         yv = base_y - plotH * gy / ppmax
@@ -127,55 +159,18 @@ def ctx_line(fname="context-scaling.svg"):
     for i, (label, ppv, tgv) in enumerate(data):
         cx = x0 + slot * i + slot / 2
         ph = plotH * ppv / ppmax
-        L.append(f'<rect x="{cx-58:.0f}" y="{base_y-ph:.0f}" width="42" height="{ph:.0f}" rx="5" fill="{BLUE}"/>')
+        L.append(f'<rect x="{cx-58:.0f}" y="{base_y-ph:.0f}" width="42" height="{ph:.0f}" rx="6" fill="{BLUE}"/>')
+        L.append(f'<rect x="{cx-58:.0f}" y="{base_y-ph:.0f}" width="42" height="9" rx="4" fill="#ffffff" opacity="0.18"/>')
         L.append(f'<text x="{cx-37:.0f}" y="{base_y-ph-10:.0f}" font-family="Segoe UI,Arial" font-size="15" font-weight="700" fill="{BLUE}" text-anchor="middle">{ppv:g}</text>')
         th = plotH * tgv / ppmax
-        L.append(f'<rect x="{cx+10:.0f}" y="{base_y-th:.0f}" width="42" height="{th:.0f}" rx="5" fill="{GREEN}"/>')
+        L.append(f'<rect x="{cx+10:.0f}" y="{base_y-th:.0f}" width="42" height="{th:.0f}" rx="6" fill="{GREEN}"/>')
+        L.append(f'<rect x="{cx+10:.0f}" y="{base_y-th:.0f}" width="42" height="9" rx="4" fill="#ffffff" opacity="0.18"/>')
         L.append(f'<text x="{cx+31:.0f}" y="{base_y-th-10:.0f}" font-family="Segoe UI,Arial" font-size="15" font-weight="700" fill="{GREEN}" text-anchor="middle">{tgv:g}</text>')
-        L.append(f'<text x="{cx:.0f}" y="{base_y+28}" font-family="Segoe UI,Arial" font-size="16" fill="{TXT}" text-anchor="middle">{label}</text>')
-    L.append(f'<text x="{W//2}" y="{H-14}" font-family="Segoe UI,Arial" font-size="13" fill="{MUT}" text-anchor="middle">RX 7800 XT 16 GB · Qwen4-35B-A3B UD-Q4_K_M · llama.cpp b13016</text>')
+        L.append(f'<text x="{cx:.0f}" y="{base_y+30}" font-family="Segoe UI,Arial" font-size="17" fill="{TXT}" text-anchor="middle">{label}</text>')
+    L.append(f'<text x="{W//2}" y="{H-16}" font-family="Segoe UI,Arial" font-size="13" fill="{MUT}" text-anchor="middle">RX 7800 XT 16 GB · Qwen4-35B-A3B UD-Q4_K_M · llama.cpp b13016 Vulkan</text>')
     L.append("</svg>")
-    p = os.path.join(OUT, fname)
-    open(p, "w", encoding="utf-8").write("\n".join(L))
-    print(p, W, H)
+    save("context-scaling.svg", L)
 
 
-hero()
 ctx_line()
-bar_chart("vram-by-profile.svg", "Process VRAM by profile (GiB) — stay under the cap",
-          "102400 ctx · q4_0 · lower is better · strict cap 13.90 shown by value",
-          [("B1/B2 ncmoe23", 13.37, GREEN), ("CAND3 nc23 ub1024", 13.71, GREEN),
-           ("★ CAND4 -bs", 13.83, BLUE), ("BASE", 13.83, BLUE),
-           ("CAND1/2 ub1024", 14.17, ORANGE)],
-          16, "")
-bar_chart("acceptance.svg", "MTP acceptance % by workload (gated p_min 0.70, 51200)",
-          "higher = draft guesses accepted · gating trades a little tg for quality",
-          [("d3 ungated JSON", 76.7, BLUE), ("d3 ungated prose", 67.8, BLUE),
-           ("d3 gated JSON", 97.3, GREEN), ("d3 gated prose", 98.4, GREEN),
-           ("d4 gated prose", 95.8, PURPLE)],
-          110, "%")
-bar_chart("draft-depth.svg", "MTP draft depth: d2 vs d3 (retrieval2 tg)",
-          "ctx 102400 · ncmoe22 · d2 never won on this PCIe setup",
-          [("d2 (A)", 50.5, RED), ("d3 BASE", 57.0, GREEN)],
-          70, "")
-bar_chart("threads-ab.svg", "Threads: -t 8 -tb 8 vs -t 8 -tb 16 (mean tg)",
-          "8700F 8c/16t · SMT contention hurts — keep tb8",
-          [("★ -t8 -tb8", 61.3, GREEN), ("-t8 -tb16", 55.2, RED)],
-          70, "")
-bar_chart("kv-compare.svg", "KV cache: q8_0 vs q4_0 at 102400 (tg, MTP off)",
-          "main matrix · q4_0 frees VRAM for experts; q8_0 cleaner tokens",
-          [("q8_0", 31.5, BLUE), ("q4_0", 27.8, ORANGE)],
-          40, "")
-bar_chart("residency-tg.svg", "Decode by residency warm level (102400, MTP off)",
-          "same load, same prompt — warming lifts tg as well as pp",
-          [("A cold", 32.5, RED), ("B warm50%", 33.2, BLUE), ("C warm100%", 33.9, GREEN)],
-          40, "")
-bar_chart("cold-penalty.svg", "First-request cold penalty (retrieval1 pp)",
-          "before stage-2 synthetic warmup vs after (BASE load)",
-          [("before (no stage-2)", 141.9, RED), ("after stage-2", 183.1, ORANGE),
-           ("steady retrieval2", 292.1, GREEN)],
-          320, "")
-bar_chart("max-ctx-pp.svg", "Max-context ladder: prefill at 90% fill (MTP off, q4_0)",
-          "best pp per context · 256k still needle 3/3",
-          [("131k", 224.9, BLUE), ("153k", 247.5, BLUE), ("204k", 238.9, BLUE), ("256k", 229.1, BLUE)],
-          280, "")
+print("polished charts done")
