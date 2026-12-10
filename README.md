@@ -1,3 +1,5 @@
+![TITAN LAYER hero — 494 pp/s · 61.9 tg/s · 102,400 ctx · 13.83 GiB VRAM](docs/assets/hero-main.svg)
+
 ## TITAN LAYER — measured Qwen4 speeds (RX 7800 XT 16 GB)
 
 Promoted default (246 measured runs, full tables in **[REPRODUCE.md](REPRODUCE.md)**):
@@ -63,9 +65,27 @@ nicer for one-click model browsing — TITAN wins on speed, context, and proof.
 
 ![Decode speed by profile](docs/assets/tg-by-profile.svg)
 
+![Prefill vs decode scaling with context](docs/assets/context-scaling.svg)
+
 ![Best decode by context](docs/assets/tg-by-context.svg)
 
 ![Cold vs warmed prefill](docs/assets/warm-vs-cold.svg)
+
+![Process VRAM by profile](docs/assets/vram-by-profile.svg)
+
+![MTP acceptance by workload](docs/assets/acceptance.svg)
+
+![Draft depth d2 vs d3](docs/assets/draft-depth.svg)
+
+![Threads tb8 vs tb16](docs/assets/threads-ab.svg)
+
+![KV q8_0 vs q4_0](docs/assets/kv-compare.svg)
+
+![Decode by residency warm level](docs/assets/residency-tg.svg)
+
+![First-request cold penalty](docs/assets/cold-penalty.svg)
+
+![Max-context prefill ladder](docs/assets/max-ctx-pp.svg)
 
 ---
 

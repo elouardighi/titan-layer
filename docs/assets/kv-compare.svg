@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="238" viewBox="0 0 980 238">
+<rect width="980" height="238" rx="12" fill="#0d1117"/>
+<rect x="10" y="10" width="960" height="218" rx="10" fill="none" stroke="#30363d"/>
+<text x="36" y="44" font-family="Segoe UI,Arial" font-size="26" font-weight="700" fill="#e6edf3">KV cache: q8_0 vs q4_0 at 102400 (tg, MTP off)</text>
+<text x="36" y="72" font-family="Segoe UI,Arial" font-size="16" fill="#8b949e">main matrix · q4_0 frees VRAM for experts; q8_0 cleaner tokens</text>
+<line x1="300" y1="90" x2="300" y2="184" stroke="#30363d" stroke-width="1"/>
+<text x="300" y="208" font-family="Segoe UI,Arial" font-size="13" fill="#8b949e" text-anchor="middle">0</text>
+<line x1="432" y1="90" x2="432" y2="184" stroke="#30363d" stroke-width="1"/>
+<text x="432" y="208" font-family="Segoe UI,Arial" font-size="13" fill="#8b949e" text-anchor="middle">10</text>
+<line x1="565" y1="90" x2="565" y2="184" stroke="#30363d" stroke-width="1"/>
+<text x="565" y="208" font-family="Segoe UI,Arial" font-size="13" fill="#8b949e" text-anchor="middle">20</text>
+<line x1="698" y1="90" x2="698" y2="184" stroke="#30363d" stroke-width="1"/>
+<text x="698" y="208" font-family="Segoe UI,Arial" font-size="13" fill="#8b949e" text-anchor="middle">30</text>
+<line x1="830" y1="90" x2="830" y2="184" stroke="#30363d" stroke-width="1"/>
+<text x="830" y="208" font-family="Segoe UI,Arial" font-size="13" fill="#8b949e" text-anchor="middle">40</text>
+<text x="286" y="128" font-family="Segoe UI,Arial" font-size="16" fill="#e6edf3" text-anchor="end">q8_0</text>
+<rect x="300" y="104" width="417" height="26" rx="6" fill="#58a6ff"/>
+<text x="727" y="124" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#58a6ff">31.5</text>
+<text x="286" y="172" font-family="Segoe UI,Arial" font-size="16" fill="#e6edf3" text-anchor="end">q4_0</text>
+<rect x="300" y="148" width="368" height="26" rx="6" fill="#d29922"/>
+<text x="678" y="168" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#d29922">27.8</text>
+<text x="36" y="222" font-family="Segoe UI,Arial" font-size="13" fill="#8b949e">RX 7800 XT 16 GB · Qwen4-35B-A3B UD-Q4_K_M · llama.cpp b13016 Vulkan · medians, N=3</text>
+</svg>

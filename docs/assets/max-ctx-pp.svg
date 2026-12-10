@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="326" viewBox="0 0 980 326">
+<rect width="980" height="326" rx="12" fill="#0d1117"/>
+<rect x="10" y="10" width="960" height="306" rx="10" fill="none" stroke="#30363d"/>
+<text x="36" y="44" font-family="Segoe UI,Arial" font-size="26" font-weight="700" fill="#e6edf3">Max-context ladder: prefill at 90% fill (MTP off, q4_0)</text>
+<text x="36" y="72" font-family="Segoe UI,Arial" font-size="16" fill="#8b949e">best pp per context · 256k still needle 3/3</text>
+<line x1="300" y1="90" x2="300" y2="272" stroke="#30363d" stroke-width="1"/>
+<text x="300" y="296" font-family="Segoe UI,Arial" font-size="13" fill="#8b949e" text-anchor="middle">0</text>
+<line x1="432" y1="90" x2="432" y2="272" stroke="#30363d" stroke-width="1"/>
+<text x="432" y="296" font-family="Segoe UI,Arial" font-size="13" fill="#8b949e" text-anchor="middle">70</text>
+<line x1="565" y1="90" x2="565" y2="272" stroke="#30363d" stroke-width="1"/>
+<text x="565" y="296" font-family="Segoe UI,Arial" font-size="13" fill="#8b949e" text-anchor="middle">140</text>
+<line x1="698" y1="90" x2="698" y2="272" stroke="#30363d" stroke-width="1"/>
+<text x="698" y="296" font-family="Segoe UI,Arial" font-size="13" fill="#8b949e" text-anchor="middle">210</text>
+<line x1="830" y1="90" x2="830" y2="272" stroke="#30363d" stroke-width="1"/>
+<text x="830" y="296" font-family="Segoe UI,Arial" font-size="13" fill="#8b949e" text-anchor="middle">280</text>
+<text x="286" y="128" font-family="Segoe UI,Arial" font-size="16" fill="#e6edf3" text-anchor="end">131k</text>
+<rect x="300" y="104" width="426" height="26" rx="6" fill="#58a6ff"/>
+<text x="736" y="124" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#58a6ff">224.9</text>
+<text x="286" y="172" font-family="Segoe UI,Arial" font-size="16" fill="#e6edf3" text-anchor="end">153k</text>
+<rect x="300" y="148" width="468" height="26" rx="6" fill="#58a6ff"/>
+<text x="778" y="168" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#58a6ff">247.5</text>
+<text x="286" y="216" font-family="Segoe UI,Arial" font-size="16" fill="#e6edf3" text-anchor="end">204k</text>
+<rect x="300" y="192" width="452" height="26" rx="6" fill="#58a6ff"/>
+<text x="762" y="212" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#58a6ff">238.9</text>
+<text x="286" y="260" font-family="Segoe UI,Arial" font-size="16" fill="#e6edf3" text-anchor="end">256k</text>
+<rect x="300" y="236" width="434" height="26" rx="6" fill="#58a6ff"/>
+<text x="744" y="256" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#58a6ff">229.1</text>
+<text x="36" y="310" font-family="Segoe UI,Arial" font-size="13" fill="#8b949e">RX 7800 XT 16 GB · Qwen4-35B-A3B UD-Q4_K_M · llama.cpp b13016 Vulkan · medians, N=3</text>
+</svg>
