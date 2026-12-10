@@ -1,0 +1,5 @@
+ts,phase,ctx,kv,mtp,draft_n,residency,workload,n_predict,prompt_tokens,output_tokens,prefill_tps,ttft_ms,decode_tps,decode_tps_p50,decode_tps_p95,accept_pct,peak_vram_gib,vram_cap_gib,peak_ram_gib,disk_read_mbps,disk_queue,pages_input_per_sec,expert_vram_pct,needle_ok,needle_found,stability,ok,error,ncmoe,output_hash
+1796781550.5011892,context,3072,q8_0,off,,A,retrieval,64,2772,64,61.95,44778.3,32.96,32.96,32.96,,10.178,14.5,15.282,660.31,8.1,161244.6,42.5,False,0,CHECK_FAIL,False,,23,83761e8af20c6264
+1796781646.1995502,context,3072,q4_0,off,,A,retrieval,64,2772,64,63.58,43626.8,34.4,34.4,34.4,,10.158,14.5,15.293,274.69,16.46,67063.5,42.5,True,3,PASS,True,,23,e6653cc7ccf666da
+1796781745.4671524,context,4096,q8_0,off,,A,retrieval,64,3692,64,75.26,49087.8,32.69,32.69,32.69,,10.194,14.5,15.16,263.58,2.22,64354.0,42.5,False,0,CHECK_FAIL,False,,23,0c2ce7a674f4f020
+1796781841.7140253,context,4096,q4_0,off,,A,retrieval,64,3692,64,81.91,45104.7,31.83,31.83,31.83,,10.167,14.5,15.316,304.45,1.45,74327.9,42.5,False,0,CHECK_FAIL,False,,23,c93d39577bf3915a

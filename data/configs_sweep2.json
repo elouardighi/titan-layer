@@ -1,0 +1,12 @@
+[
+  ["ncmoe=14", {"n_cpu_moe": 14}],
+  ["ncmoe=15", {"n_cpu_moe": 15}],
+  ["ncmoe=17", {"n_cpu_moe": 17}],
+  ["ncmoe=18", {"n_cpu_moe": 18}],
+  ["ncmoe=20+load-none", {"n_cpu_moe": 20, "load_mode": "none"}],
+  ["ncmoe=20+t12", {"n_cpu_moe": 20, "threads": 12, "threads_batch": 12}],
+  ["ncmoe=20+t16", {"n_cpu_moe": 20, "threads": 16, "threads_batch": 16}],
+  ["ncmoe=20+ub1024", {"n_cpu_moe": 20, "ubatch_size": 1024}],
+  ["ncmoe=20+b4096ub1024", {"n_cpu_moe": 20, "batch_size": 4096, "ubatch_size": 1024}],
+  ["ncmoe=20+kvf16", {"n_cpu_moe": 20, "cache_type_k": "f16", "cache_type_v": "f16"}]
+]

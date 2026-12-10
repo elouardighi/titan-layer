@@ -1,0 +1,37 @@
+[21:57:18] inventory: 912 tensors arch=qwen4exp
+[21:58:05] loaded ctx=32768 kv=q4_0 mtp=off p_min=-1.0 ncmoe=22 in 46.0s loadVRAM=13.42GiB served_ctx=32768
+[21:59:04] ROW PP   ctx=32768   kv=q4_0 mtp=off          p_min=-1.0  ncmoe=22  retrieval pp=143.21 tg=31.39 acc=None vram=13.531 ram=15.205 needle=3 RAM_OVER
+[21:59:57] loaded ctx=32768 kv=q4_0 mtp=d3 p_min=-1.0 ncmoe=22 in 51.6s loadVRAM=13.97GiB served_ctx=32768
+[22:00:57] ROW PP   ctx=32768   kv=q4_0 mtp=d3           p_min=-1.0  ncmoe=22  retrieval pp=136.13 tg=58.34 acc=92.0 vram=14.376 ram=15.265 needle=3 RAM_OVER
+[22:01:47] loaded ctx=102400 kv=q4_0 mtp=off p_min=-1.0 ncmoe=22 in 48.6s loadVRAM=13.89GiB served_ctx=102400
+[22:02:47] ROW PP   ctx=102400  kv=q4_0 mtp=off          p_min=-1.0  ncmoe=22  retrieval pp=139.04 tg=32.47 acc=None vram=14.203 ram=15.216 needle=3 RAM_OVER
+[22:02:47] ROW RES  ctx=102400  kv=q4_0 mtp=off          p_min=-1.0  ncmoe=22 A(cold, =PP row)
+[22:03:22] ROW RES  ctx=102400  kv=q4_0 mtp=off          p_min=-1.0  ncmoe=22  retrieval pp=289.22 tg=33.23 acc=None vram=14.022 ram=15.125 needle=3 RAM_OVER
+[22:03:22] ROW RES  ctx=102400  kv=q4_0 mtp=off          p_min=-1.0  ncmoe=22 B(warm50%)
+[22:04:04] ROW RES  ctx=102400  kv=q4_0 mtp=off          p_min=-1.0  ncmoe=22  retrieval pp=267.94 tg=33.91 acc=None vram=14.105 ram=15.115 needle=3 RAM_OVER
+[22:04:04] ROW RES  ctx=102400  kv=q4_0 mtp=off          p_min=-1.0  ncmoe=22 C(warm100%+probe) probe={'ok': True, 'samples': [{'tensor': 'blk.0.ffn_gate_exps.weight', 'expert_bytes': 557056, 'expert_reads': 8, 'latency_ms': [4.584000002068933, 2.958199998829514, 3.292699999292381], 'median_ms': 3.292
+[22:04:57] loaded ctx=102400 kv=q4_0 mtp=d3 p_min=-1.0 ncmoe=22 in 51.0s loadVRAM=14.78GiB served_ctx=102400
+[22:05:56] ROW PP   ctx=102400  kv=q4_0 mtp=d3           p_min=-1.0  ncmoe=22  retrieval pp=137.66 tg=51.32 acc=78.6 vram=14.872 ram=15.268 needle=3 WDDM_SPILL
+[22:06:46] loaded ctx=51200 kv=q4_0 mtp=d3 p_min=-1.0 ncmoe=22 in 47.8s loadVRAM=14.05GiB served_ctx=51200
+[22:07:25] ROW PK   ctx=51200   kv=q4_0 mtp=d3           p_min=-1.0  ncmoe=22  json      pp=54.29 tg=51.3 acc=76.7 vram=14.52 ram=15.304 needle=3 RAM_OVER
+[22:07:40] ROW PK   ctx=51200   kv=q4_0 mtp=d3           p_min=-1.0  ncmoe=22  prose     pp=238.38 tg=49.6 acc=67.8 vram=14.52 ram=15.222 needle=0 RAM_OVER
+[22:08:37] loaded ctx=51200 kv=q4_0 mtp=d3 p_min=0.7 ncmoe=22 in 54.6s loadVRAM=14.05GiB served_ctx=51200
+[22:09:17] ROW PK   ctx=51200   kv=q4_0 mtp=d3           p_min=0.7   ncmoe=22  json      pp=52.95 tg=50.1 acc=97.3 vram=14.52 ram=15.199 needle=0 RAM_OVER
+[22:09:32] ROW PK   ctx=51200   kv=q4_0 mtp=d3           p_min=0.7   ncmoe=22  prose     pp=235.75 tg=50.76 acc=98.4 vram=14.52 ram=15.146 needle=0 RAM_OVER
+[22:10:25] loaded ctx=51200 kv=q4_0 mtp=d4 p_min=0.7 ncmoe=22 in 51.6s loadVRAM=14.05GiB served_ctx=51200
+[22:11:08] ROW PK   ctx=51200   kv=q4_0 mtp=d4           p_min=0.7   ncmoe=22  json      pp=52.85 tg=40.86 acc=88.8 vram=14.514 ram=15.198 needle=0 RAM_OVER
+[22:11:22] ROW PK   ctx=51200   kv=q4_0 mtp=d4           p_min=0.7   ncmoe=22  prose     pp=240.58 tg=51.67 acc=95.8 vram=14.514 ram=15.068 needle=0 RAM_OVER
+[22:12:16] loaded ctx=102400 kv=q4_0 mtp=d3 p_min=-1.0 ncmoe=22 in 51.8s loadVRAM=14.64GiB served_ctx=102400
+[22:12:56] ROW PK   ctx=102400  kv=q4_0 mtp=d3           p_min=-1.0  ncmoe=22  json      pp=52.82 tg=50.02 acc=74.3 vram=15.19 ram=15.217 needle=0 WDDM_SPILL
+[22:13:12] ROW PK   ctx=102400  kv=q4_0 mtp=d3           p_min=-1.0  ncmoe=22  prose     pp=215.36 tg=48.36 acc=66.1 vram=15.082 ram=15.204 needle=1 WDDM_SPILL
+[22:14:12] loaded ctx=102400 kv=q4_0 mtp=d3 p_min=0.7 ncmoe=22 in 58.1s loadVRAM=14.51GiB served_ctx=102400
+[22:14:56] ROW PK   ctx=102400  kv=q4_0 mtp=d3           p_min=0.7   ncmoe=22  json      pp=49.06 tg=45.45 acc=99.2 vram=15.308 ram=15.215 needle=0 WDDM_SPILL
+[22:15:12] ROW PK   ctx=102400  kv=q4_0 mtp=d3           p_min=0.7   ncmoe=22  prose     pp=225.31 tg=48.45 acc=98.0 vram=15.154 ram=15.08 needle=1 WDDM_SPILL
+[22:16:08] loaded ctx=102400 kv=q4_0 mtp=d4 p_min=0.7 ncmoe=22 in 54.2s loadVRAM=14.52GiB served_ctx=102400
+[22:16:48] ROW PK   ctx=102400  kv=q4_0 mtp=d4           p_min=0.7   ncmoe=22  json      pp=51.69 tg=52.34 acc=95.5 vram=15.193 ram=15.195 needle=3 WDDM_SPILL
+[22:17:04] ROW PK   ctx=102400  kv=q4_0 mtp=d4           p_min=0.7   ncmoe=22  prose     pp=227.7 tg=50.74 acc=97.2 vram=15.145 ram=15.124 needle=0 WDDM_SPILL
+[22:18:02] loaded ctx=131072 kv=q4_0 mtp=off p_min=-1.0 ncmoe=21 in 56.3s loadVRAM=13.81GiB served_ctx=131072
+[22:26:57] ROW MAX  ctx=131072  kv=q4_0 mtp=off          p_min=-1.0  ncmoe=21  retrieval pp=224.85 tg=22.18 acc=None vram=14.557 ram=15.379 needle=3 RAM_OVER
+[22:27:16] ROW MAXJSON ctx=131072  kv=q4_0 mtp=off          p_min=-1.0  ncmoe=21  json      pp=154.85 tg=23.29 acc=None vram=14.225 ram=15.313 needle=1 RAM_OVER
+[22:27:16] MAXJSON ctx=131072 ok=None tg=23.29
+[22:28:15] loaded ctx=163840 kv=q4_0 mtp=off p_min=-1.0 ncmoe=22 in 57.1s loadVRAM=13.47GiB served_ctx=163840

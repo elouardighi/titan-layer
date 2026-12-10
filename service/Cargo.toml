@@ -1,0 +1,55 @@
+{
+  "name": "hypercore-service",
+  "version": "1.0.0",
+  "edition": "2021",
+  "rust-version": "1.75",
+  "authors": ["HyperCore Team"],
+  "license": "MIT",
+  "description": "Native service for HyperCore Gaming virtualization",
+  
+  [dependencies]
+  windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_System_WindowsProgramming",
+    "Win32_System_Hypervisor",
+    "Win32_System_Com",
+    "Win32_System_Rpc",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_DeviceManagement",
+    "Win32_System_Devices",
+    "Win32_System_Power",
+    "Win32_Graphics_DirectX",
+    "Win32_Graphics_Direct3D12",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Dxgi",
+    "Win32_System_DeviceEnumeration",
+    "Win32_System_ControlPanel",
+    "Win32_System_Memory",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Wmi",
+  ]}
+  serde = { version = "1.0", features = ["derive"] }
+  serde_json = "1.0"
+  tokio = { version = "1.38", features = ["full"] }
+  log = "0.4"
+  env_logger = "0.11"
+  thiserror = "1.0"
+  anyhow = "1.0"
+  uuid = { version = "1.9", features = ["v4"] }
+  sha2 = "0.10"
+  hmac = "0.12"
+  aes-gcm = "0.10"
+  tempfile = "3.10"
+  which = "6.0"
+  ijson = "0.2"
+  memmap2 = "0.9"
+  num_cpus = "1.16"
+  
+  [build-dependencies]
+  winres = "0.1"
+
+  [profile.release]
+  opt-level = 3
+  lto = true
+  strip = true

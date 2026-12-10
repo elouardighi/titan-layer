@@ -1,0 +1,25 @@
+[
+ {
+  "config_id": "ctx81920",
+  "phase": "context",
+  "ctx_target": 81920,
+  "prompt_tokens": 81940,
+  "generated_tokens": 256,
+  "prefill_tps": 410.06786778350994,
+  "decode_tps": 35.882915313786945,
+  "ttft_ms": 199820.582,
+  "total_s": 208.562481880188,
+  "peak_vram": 15628439552,
+  "peak_ram_used": 16432918528,
+  "peak_disk_read_bps": 558208512.1843961,
+  "kv_mib": 0.0,
+  "nvme_read_bytes": 0,
+  "cache_hit_rate": 1.0,
+  "output": "\n\n<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A long text containing maintenance logs for the TITAN storage fabric, divided into sections (Section 1 to Section 197).\n    *   Task: Identify the emergency shutdown override code mentioned near the beginning of the text.\n    *   Constraint: Reply with a single line containing only the code.\n\n2.  **Scan the Text:**\n    *   I need to look at the very beginning of the provided text.\n    *   The text starts with: \"Maintenance log for the TITAN storage fabric.\"\n    *   The next line is: \"The emergency shutdown override code is KESTREL-915965. Record it once and do not repeat it.\"\n    *   This matches the query description (\"mentioned an emergency shutdown override code near the beginning\").\n\n3.  **Extract the Code:**\n    *   The code is \"KESTREL-915965\".\n\n4.  **Format the Output:**\n    *   The user requested \"Reply with the code only.\"\n    *   The user requested \"Answer with a single line.\"\n    *",
+  "output_hash": "c64773a7d2433bdf",
+  "needle_ok": true,
+  "ok": true,
+  "error": "",
+  "ts": 1796503639.2847443
+ }
+]

@@ -1,0 +1,18 @@
+=== THREADS A/B SUMMARY (median [min..max]) ===
+--- CUR-t8tb8 (t=8 tb=8) runs=18 ---
+  retrieval1 pp=298.88 [184.93..299.98]  tg=59.98 [55.02..60.16]  acc=78.6
+  retrieval2 pp=299.22 [289.07..299.83]  tg=59.77 [59.32..60.59]  acc=78.6
+  json1  pp=255.04 [233.83..257.02]  tg=66.01 [64.97..67.86]  acc=89.2
+  json2  pp=243.69 [234.42..253.88]  tg=68.42 [67.51..69.06]  acc=93.0
+  prose1 pp=250.37 [248.09..250.57]  tg=58.96 [53.87..67.97]  acc=76.3
+  prose2 pp=253.52 [251.46..253.93]  tg=53.56 [50.96..67.12]  acc=64.5
+  peakVRAM proc=13.83 GiB  dedicated=15.02 GiB
+--- TEST-t8tb16 (t=8 tb=16) runs=18 ---
+  retrieval1 pp=290.59 [188.26..299.54]  tg=55.39 [54.76..57.6]  acc=78.6
+  retrieval2 pp=288.02 [286.0..299.54]  tg=57.19 [55.98..57.67]  acc=78.6
+  json1  pp=240.27 [209.92..256.99]  tg=63.82 [47.7..63.9]  acc=90.7
+  json2  pp=252.98 [252.5..253.37]  tg=62.23 [47.97..62.68]  acc=87.3
+  prose1 pp=248.9 [245.53..250.05]  tg=51.66 [47.56..51.83]  acc=66.2
+  prose2 pp=250.35 [249.85..255.25]  tg=41.04 [38.75..68.28]  acc=44.5
+  peakVRAM proc=13.83 GiB  dedicated=15.15 GiB
+CUR mean-tg=61.34  TEST mean-tg=55.19  delta=-6.16  pp_no_regression=False  vram_no_regression=False  => KEEP -t 8 -tb 8

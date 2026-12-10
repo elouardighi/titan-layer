@@ -1,0 +1,130 @@
+[02:12:41] waiting for 2 shard(s) of Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf
+[02:12:41] still waiting (18.34 GiB): Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf: 18.35/22.04 GiB (incomplete); Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf: missing
+[02:32:55] waiting for 2 shard(s) of Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf
+[02:32:55] still waiting (31.13 GiB): Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf: 22.04 GiB; Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf: 9.09/10.73 GiB (incomplete)
+[02:35:38] model complete: 32.77 GiB across 2 shard(s)
+[02:35:38]   Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf: 22.04 GiB
+[02:35:38]   Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf: 10.73 GiB
+[02:35:38] inventory: 912 tensors, 32.76 GiB, arch=qwen4exp
+[02:35:38] plan: 19 jobs, profile=overnight, budget=43200.0s
+[02:35:39] load ctx=51200 kv=q8_0 mtp=off ncmoe=24 (attempt 1)
+[02:36:22] loaded in 42.1s, VRAM 11.61 GiB
+[02:36:23] built retrieval prompt for ctx=51200: ~45760 tokens, codes=['KESTREL-969646', 'OSPREY-850440', 'MERLIN-821729']
+[02:40:10] context   ctx=  51200 kv=q8_0 mtp=off A retrieval | pp   210.6 t/s | tg   27.3 t/s | VRAM 11.80 GiB | needle 3/3 | PASS
+[02:40:13] load ctx=102400 kv=q8_0 mtp=off ncmoe=25 (attempt 1)
+[02:40:57] loaded in 43.1s, VRAM 11.81 GiB
+[02:40:58] built retrieval prompt for ctx=102400: ~91840 tokens, codes=['KESTREL-797655', 'OSPREY-603475', 'MERLIN-457567']
+[02:41:37] context   ctx= 102400 kv=q8_0 mtp=off A retrieval | pp     0.0 t/s | tg    0.0 t/s | VRAM 11.92 GiB | needle 0/3 | ERROR
+[02:41:39] load ctx=153600 kv=q8_0 mtp=off ncmoe=26 (attempt 1)
+[02:42:16] loaded in 35.2s, VRAM 12.02 GiB
+[02:42:16] built retrieval prompt for ctx=153600: ~137920 tokens, codes=['KESTREL-199149', 'OSPREY-895607', 'MERLIN-941462']
+[02:42:22] context   ctx= 153600 kv=q8_0 mtp=off A retrieval | pp     0.0 t/s | tg    0.0 t/s | VRAM 12.10 GiB | needle 0/3 | ERROR
+[02:42:24] load ctx=204800 kv=q8_0 mtp=off ncmoe=28 (attempt 1)
+[02:42:49] LOAD FAILED: server exited during load:
+0.00.469.415 W model has unused tensor blk.40.attn_q.weight (size = 11534336 bytes) -- ignoring
+0.00.469.436 W model has unused tensor blk.40.attn_k.weight (size = 720896 bytes) -- ignoring
+0.00.469.457 W model has unused tensor blk.40.attn_v.weight (size = 720896 bytes) -- ignoring
+0.00.469.491 W model has unused tensor blk.40.attn_output.weight (size = 5767168 bytes) -- ignoring
+0.00.469.512 W model has unused tensor blk.40.attn_q_norm.weight (size = 1024 bytes) -- ignoring
+0.00.469.518 W model has unused tensor blk.40.attn_k_norm.weight (size = 1024 bytes) -- ignoring
+0.00.469.525 W model has unused tensor blk.40.indexer.q_proj.weight (size = 2097152 bytes) -- ignoring
+0.00.469.547 W model has unused tensor blk.40.indexer.k_proj.weight (size = 524288 bytes) -- ignoring
+0.00.469.569 W model has unused tensor blk.40.indexer.q_norm.weight (size = 512 bytes) -- ignoring
+0.00.469.576 W model has unused tensor blk.40.indexer.k_norm.weight (size = 512 bytes) -- ignoring
+0.00.469.581 W model has unused tensor blk.40.ffn_gate_inp.weight (size = 2097152 bytes) -- ignoring
+0.00.469.602 W model has unused tensor blk.40.ffn_down_exps.weight (size = 184549376 bytes) -- ignoring
+0.00.469.643 W model has unused tensor blk.40.ffn_gate_exps.weight (size = 184549376 bytes) -- ignoring
+0.00.469.665 W model has unused tensor blk.40.ffn_up_exps.weight (size = 184549376 bytes) -- ignoring
+0.00.469.686 W model has unused tensor blk.40.ffn_gate_inp_shexp.weight (size = 8192 bytes) -- ignoring
+0.00.469.707 W model has unused tensor blk.40.ffn_gate_shexp.weight (size = 720896 bytes) -- ignoring
+0.00.469.729 W model has unused tensor blk.40.ffn_up_shexp.weight (size = 720896 bytes) -- ignoring
+0.00.469.750 W model has unused tensor blk.40.ffn_down_shexp.weight (size = 720896 bytes) -- ignoring
+0.00.469.773 W model has unused tensor blk.40.nextn.eh_proj.weight (size = 5767168 bytes) -- ignoring
+0.00.469.795 W model has unused tensor blk.40.nextn.enorm.weight (size = 8192 bytes) -- ignoring
+0.00.469.802 W model has unused tensor blk.40.nextn.hnorm.weight (size = 32768 bytes) -- ignoring
+0.00.469.808 W model has unused tensor blk.40.nextn.hc_head_norm.weight (size = 32768 bytes) -- ignoring
+0.00.469.814 W model has unused tensor blk.40.nextn.hc_head_down.weight (size = 1441792 bytes) -- ignoring
+0.00.469.836 W model has unused tensor blk.40.nextn.hc_head_up.weight (size = 1441792 bytes) -- ignoring
+0.20.150.955 I cmn          init: llama threadpool init, n_threads = 8
+[02:42:50] load ctx=256000 kv=q8_0 mtp=off ncmoe=29 (attempt 1)
+[02:43:08] LOAD FAILED: server exited during load:
+0.00.408.165 W model has unused tensor blk.40.hc_ffn_down_inject.weight (size = 1464320 bytes) -- ignoring
+0.00.408.246 W model has unused tensor blk.40.attn_q.weight (size = 11534336 bytes) -- ignoring
+0.00.408.265 W model has unused tensor blk.40.attn_k.weight (size = 720896 bytes) -- ignoring
+0.00.408.284 W model has unused tensor blk.40.attn_v.weight (size = 720896 bytes) -- ignoring
+0.00.408.315 W model has unused tensor blk.40.attn_output.weight (size = 5767168 bytes) -- ignoring
+0.00.408.334 W model has unused tensor blk.40.attn_q_norm.weight (size = 1024 bytes) -- ignoring
+0.00.408.340 W model has unused tensor blk.40.attn_k_norm.weight (size = 1024 bytes) -- ignoring
+0.00.408.346 W model has unused tensor blk.40.indexer.q_proj.weight (size = 2097152 bytes) -- ignoring
+0.00.408.366 W model has unused tensor blk.40.indexer.k_proj.weight (size = 524288 bytes) -- ignoring
+0.00.408.386 W model has unused tensor blk.40.indexer.q_norm.weight (size = 512 bytes) -- ignoring
+0.00.408.392 W model has unused tensor blk.40.indexer.k_norm.weight (size = 512 bytes) -- ignoring
+0.00.408.397 W model has unused tensor blk.40.ffn_gate_inp.weight (size = 2097152 bytes) -- ignoring
+0.00.408.416 W model has unused tensor blk.40.ffn_down_exps.weight (size = 184549376 bytes) -- ignoring
+0.00.408.454 W model has unused tensor blk.40.ffn_gate_exps.weight (size = 184549376 bytes) -- ignoring
+0.00.408.474 W model has unused tensor blk.40.ffn_up_exps.weight (size = 184549376 bytes) -- ignoring
+0.00.408.494 W model has unused tensor blk.40.ffn_gate_inp_shexp.weight (size = 8192 bytes) -- ignoring
+0.00.408.514 W model has unused tensor blk.40.ffn_gate_shexp.weight (size = 720896 bytes) -- ignoring
+0.00.408.534 W model has unused tensor blk.40.ffn_up_shexp.weight (size = 720896 bytes) -- ignoring
+0.00.408.553 W model has unused tensor blk.40.ffn_down_shexp.weight (size = 720896 bytes) -- ignoring
+0.00.408.574 W model has unused tensor blk.40.nextn.eh_proj.weight (size = 5767168 bytes) -- ignoring
+0.00.408.596 W model has unused tensor blk.40.nextn.enorm.weight (size = 8192 bytes) -- ignoring
+0.00.408.603 W model has unused tensor blk.40.nextn.hnorm.weight (size = 32768 bytes) -- ignoring
+0.00.408.609 W model has unused tensor blk.40.nextn.hc_head_norm.weight (size = 32768 bytes) -- ignoring
+0.00.408.615 W model has unused tensor blk.40.nextn.hc_head_down.weight (size = 1441792 bytes) -- ignoring
+0.00.408.636 W model has unused tensor blk.40.nextn.hc_head_up.weight (size = 1441792 bytes) -- ignoring
+[02:43:08] load ctx=204800 kv=q4_0 mtp=off ncmoe=25 (attempt 1)
+[02:43:29] LOAD FAILED: server exited during load:
+0.00.410.992 W model has unused tensor blk.40.hc_ffn_down_inject.weight (size = 1464320 bytes) -- ignoring
+0.00.411.077 W model has unused tensor blk.40.attn_q.weight (size = 11534336 bytes) -- ignoring
+0.00.411.098 W model has unused tensor blk.40.attn_k.weight (size = 720896 bytes) -- ignoring
+0.00.411.118 W model has unused tensor blk.40.attn_v.weight (size = 720896 bytes) -- ignoring
+0.00.411.152 W model has unused tensor blk.40.attn_output.weight (size = 5767168 bytes) -- ignoring
+0.00.411.173 W model has unused tensor blk.40.attn_q_norm.weight (size = 1024 bytes) -- ignoring
+0.00.411.179 W model has unused tensor blk.40.attn_k_norm.weight (size = 1024 bytes) -- ignoring
+0.00.411.186 W model has unused tensor blk.40.indexer.q_proj.weight (size = 2097152 bytes) -- ignoring
+0.00.411.208 W model has unused tensor blk.40.indexer.k_proj.weight (size = 524288 bytes) -- ignoring
+0.00.411.230 W model has unused tensor blk.40.indexer.q_norm.weight (size = 512 bytes) -- ignoring
+0.00.411.236 W model has unused tensor blk.40.indexer.k_norm.weight (size = 512 bytes) -- ignoring
+0.00.411.242 W model has unused tensor blk.40.ffn_gate_inp.weight (size = 2097152 bytes) -- ignoring
+0.00.411.262 W model has unused tensor blk.40.ffn_down_exps.weight (size = 184549376 bytes) -- ignoring
+0.00.411.304 W model has unused tensor blk.40.ffn_gate_exps.weight (size = 184549376 bytes) -- ignoring
+0.00.411.340 W model has unused tensor blk.40.ffn_up_exps.weight (size = 184549376 bytes) -- ignoring
+0.00.411.376 W model has unused tensor blk.40.ffn_gate_inp_shexp.weight (size = 8192 bytes) -- ignoring
+0.00.411.409 W model has unused tensor blk.40.ffn_gate_shexp.weight (size = 720896 bytes) -- ignoring
+0.00.411.442 W model has unused tensor blk.40.ffn_up_shexp.weight (size = 720896 bytes) -- ignoring
+0.00.411.476 W model has unused tensor blk.40.ffn_down_shexp.weight (size = 720896 bytes) -- ignoring
+0.00.411.511 W model has unused tensor blk.40.nextn.eh_proj.weight (size = 5767168 bytes) -- ignoring
+0.00.411.548 W model has unused tensor blk.40.nextn.enorm.weight (size = 8192 bytes) -- ignoring
+0.00.411.560 W model has unused tensor blk.40.nextn.hnorm.weight (size = 32768 bytes) -- ignoring
+0.00.411.570 W model has unused tensor blk.40.nextn.hc_head_norm.weight (size = 32768 bytes) -- ignoring
+0.00.411.579 W model has unused tensor blk.40.nextn.hc_head_down.weight (size = 1441792 bytes) -- ignoring
+0.00.411.616 W model has unused tensor blk.40.nextn.hc_head_up.weight (size = 1441792 bytes) -- ignoring
+[02:43:29] load ctx=256000 kv=q4_0 mtp=off ncmoe=26 (attempt 1)
+[02:43:51] LOAD FAILED: server exited during load:
+0.00.431.483 W model has unused tensor blk.40.hc_ffn_down_inject.weight (size = 1464320 bytes) -- ignoring
+0.00.431.563 W model has unused tensor blk.40.attn_q.weight (size = 11534336 bytes) -- ignoring
+0.00.431.583 W model has unused tensor blk.40.attn_k.weight (size = 720896 bytes) -- ignoring
+0.00.431.602 W model has unused tensor blk.40.attn_v.weight (size = 720896 bytes) -- ignoring
+0.00.431.634 W model has unused tensor blk.40.attn_output.weight (size = 5767168 bytes) -- ignoring
+0.00.431.654 W model has unused tensor blk.40.attn_q_norm.weight (size = 1024 bytes) -- ignoring
+0.00.431.660 W model has unused tensor blk.40.attn_k_norm.weight (size = 1024 bytes) -- ignoring
+0.00.431.666 W model has unused tensor blk.40.indexer.q_proj.weight (size = 2097152 bytes) -- ignoring
+0.00.431.687 W model has unused tensor blk.40.indexer.k_proj.weight (size = 524288 bytes) -- ignoring
+0.00.431.706 W model has unused tensor blk.40.indexer.q_norm.weight (size = 512 bytes) -- ignoring
+0.00.431.712 W model has unused tensor blk.40.indexer.k_norm.weight (size = 512 bytes) -- ignoring
+0.00.431.718 W model has unused tensor blk.40.ffn_gate_inp.weight (size = 2097152 bytes) -- ignoring
+0.00.431.737 W model has unused tensor blk.40.ffn_down_exps.weight (size = 184549376 bytes) -- ignoring
+0.00.431.775 W model has unused tensor blk.40.ffn_gate_exps.weight (size = 184549376 bytes) -- ignoring
+0.00.431.795 W model has unused tensor blk.40.ffn_up_exps.weight (size = 184549376 bytes) -- ignoring
+0.00.431.816 W model has unused tensor blk.40.ffn_gate_inp_shexp.weight (size = 8192 bytes) -- ignoring
+0.00.431.842 W model has unused tensor blk.40.ffn_gate_shexp.weight (size = 720896 bytes) -- ignoring
+0.00.431.863 W model has unused tensor blk.40.ffn_up_shexp.weight (size = 720896 bytes) -- ignoring
+0.00.431.884 W model has unused tensor blk.40.ffn_down_shexp.weight (size = 720896 bytes) -- ignoring
+0.00.431.906 W model has unused tensor blk.40.nextn.eh_proj.weight (size = 5767168 bytes) -- ignoring
+0.00.431.929 W model has unused tensor blk.40.nextn.enorm.weight (size = 8192 bytes) -- ignoring
+0.00.431.936 W model has unused tensor blk.40.nextn.hnorm.weight (size = 32768 bytes) -- ignoring
+0.00.431.942 W model has unused tensor blk.40.nextn.hc_head_norm.weight (size = 32768 bytes) -- ignoring
+0.00.431.948 W model has unused tensor blk.40.nextn.hc_head_down.weight (size = 1441792 bytes) -- ignoring
+0.00.431.970 W model has unused tensor blk.40.nextn.hc_head_up.weight (size = 1441792 bytes) -- ignoring
+[02:43:52] load ctx=51200 kv=q8_0 mtp=off ncmoe=24 (attempt 1)

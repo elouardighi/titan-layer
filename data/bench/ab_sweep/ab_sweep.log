@@ -1,0 +1,48 @@
+[00:50:48] loaded BASE ncmoe=22 d3 ub=512 loadVRAM=13.13 served=102400
+[00:50:57] warm100 done bytes=10569646080 rate=1230.14 MB/s
+[00:51:47] ROW BASE           retrieval1 retrieval ncmoe=22 d3 ub=512 pp=183.13 tg=53.99 acc=78.6 vram=13.826 pages=45356.2 needle=3
+[00:52:15] ROW BASE           retrieval2 retrieval ncmoe=22 d3 ub=512 pp=292.11 tg=56.97 acc=78.6 vram=13.826 pages=4456.2 needle=3
+[00:52:31] ROW BASE           json1  json      ncmoe=22 d3 ub=512 pp=208.77 tg=51.22 acc=69.3 vram=13.826 pages=13005.6 needle=3
+[00:52:44] ROW BASE           json2  json      ncmoe=22 d3 ub=512 pp=251.49 tg=63.69 acc=91.2 vram=13.826 pages=33049.3 needle=3
+[00:52:59] ROW BASE           prose1 prose     ncmoe=22 d3 ub=512 pp=254.65 tg=48.1 acc=58.4 vram=13.826 pages=6698.7 needle=0
+[00:53:13] ROW BASE           prose2 prose     ncmoe=22 d3 ub=512 pp=256.72 tg=54.9 acc=70.6 vram=13.826 pages=820.8 needle=1
+[00:54:27] loaded A-d2 ncmoe=22 d2 ub=512 loadVRAM=13.73 served=102400
+[00:54:36] warm100 done bytes=10569646080 rate=1293.61 MB/s
+[00:55:25] ROW A-d2           retrieval1 retrieval ncmoe=22 d2 ub=512 pp=187.41 tg=48.38 acc=77.6 vram=13.824 pages=47674.3 needle=3
+[00:55:54] ROW A-d2           retrieval2 retrieval ncmoe=22 d2 ub=512 pp=289.56 tg=50.53 acc=76.0 vram=13.824 pages=89419.0 needle=3
+[00:56:10] ROW A-d2           json1  json      ncmoe=22 d2 ub=512 pp=223.21 tg=50.65 acc=78.4 vram=13.824 pages=8887.2 needle=3
+[00:56:23] ROW A-d2           json2  json      ncmoe=22 d2 ub=512 pp=257.35 tg=59.55 acc=96.3 vram=13.824 pages=6581.2 needle=3
+[00:56:37] ROW A-d2           prose1 prose     ncmoe=22 d2 ub=512 pp=256.39 tg=52.22 acc=82.7 vram=13.824 pages=80569.1 needle=3
+[00:56:51] ROW A-d2           prose2 prose     ncmoe=22 d2 ub=512 pp=244.54 tg=60.38 acc=99.3 vram=13.824 pages=10775.9 needle=0
+[00:58:08] loaded B1-n23d3 ncmoe=23 d3 ub=512 loadVRAM=12.67 served=102400
+[00:58:17] warm100 done bytes=11056185344 rate=1296.19 MB/s
+[00:59:09] ROW B1-n23d3       retrieval1 retrieval ncmoe=23 d3 ub=512 pp=174.37 tg=53.63 acc=78.6 vram=13.369 pages=43209.7 needle=3
+[00:59:39] ROW B1-n23d3       retrieval2 retrieval ncmoe=23 d3 ub=512 pp=282.29 tg=56.93 acc=78.6 vram=13.369 pages=19338.0 needle=3
+[00:59:53] ROW B1-n23d3       json1  json      ncmoe=23 d3 ub=512 pp=212.26 tg=64.8 acc=92.7 vram=13.369 pages=11821.7 needle=3
+[01:00:08] ROW B1-n23d3       json2  json      ncmoe=23 d3 ub=512 pp=249.51 tg=47.47 acc=57.5 vram=13.369 pages=11396.6 needle=0
+[01:00:23] ROW B1-n23d3       prose1 prose     ncmoe=23 d3 ub=512 pp=243.62 tg=47.94 acc=61.3 vram=13.369 pages=4296.8 needle=3
+[01:00:38] ROW B1-n23d3       prose2 prose     ncmoe=23 d3 ub=512 pp=243.09 tg=51.93 acc=66.8 vram=13.369 pages=1944.2 needle=0
+[01:01:48] loaded B2-n23d2 ncmoe=23 d2 ub=512 loadVRAM=12.67 served=102400
+[01:01:57] warm100 done bytes=11056185344 rate=1296.51 MB/s
+[01:02:49] ROW B2-n23d2       retrieval1 retrieval ncmoe=23 d2 ub=512 pp=176.37 tg=47.04 acc=77.6 vram=13.368 pages=41952.6 needle=3
+[01:03:19] ROW B2-n23d2       retrieval2 retrieval ncmoe=23 d2 ub=512 pp=281.89 tg=49.26 acc=77.6 vram=13.368 pages=17212.6 needle=3
+[01:03:35] ROW B2-n23d2       json1  json      ncmoe=23 d2 ub=512 pp=210.19 tg=47.82 acc=79.8 vram=13.368 pages=17282.4 needle=3
+[01:03:50] ROW B2-n23d2       json2  json      ncmoe=23 d2 ub=512 pp=246.1 tg=48.65 acc=70.6 vram=13.368 pages=5516.1 needle=0
+[01:04:04] ROW B2-n23d2       prose1 prose     ncmoe=23 d2 ub=512 pp=244.97 tg=56.17 acc=90.1 vram=13.368 pages=1362.8 needle=3
+[01:04:19] ROW B2-n23d2       prose2 prose     ncmoe=23 d2 ub=512 pp=250.09 tg=52.18 acc=79.2 vram=13.368 pages=1079.2 needle=0
+[01:05:29] loaded C-n23d3ub1024 ncmoe=23 d3 ub=1024 loadVRAM=12.76 served=102400
+[01:05:38] warm100 done bytes=11056185344 rate=1277.77 MB/s
+[01:06:17] ROW C-n23d3ub1024  retrieval1 retrieval ncmoe=23 d3 ub=1024 pp=247.75 tg=48.39 acc=70.0 vram=13.708 pages=50643.6 needle=3
+[01:06:35] ROW C-n23d3ub1024  retrieval2 retrieval ncmoe=23 d3 ub=1024 pp=489.51 tg=49.93 acc=66.1 vram=13.708 pages=10869.1 needle=3
+[01:06:47] ROW C-n23d3ub1024  json1  json      ncmoe=23 d3 ub=1024 pp=349.63 tg=55.76 acc=77.9 vram=13.708 pages=9652.2 needle=3
+[01:06:57] ROW C-n23d3ub1024  json2  json      ncmoe=23 d3 ub=1024 pp=412.21 tg=66.6 acc=96.1 vram=13.708 pages=1839.3 needle=3
+[01:07:08] ROW C-n23d3ub1024  prose1 prose     ncmoe=23 d3 ub=1024 pp=407.48 tg=53.71 acc=71.4 vram=13.708 pages=9067.7 needle=0
+[01:07:20] ROW C-n23d3ub1024  prose2 prose     ncmoe=23 d3 ub=1024 pp=418.35 tg=52.79 acc=69.0 vram=13.708 pages=1747.4 needle=0
+[01:07:21] AB SWEEP DONE
+=== A/B/C SWEEP SUMMARY ===
+BASE: ncmoe=22 mtp=d3 ub=512 | r1 pp=183.13 tg=53.99 | r2 pp=292.11 tg=56.97 | json tg=51.22/63.69 acc=69.3/91.2 | prose tg=48.1/54.9 acc=58.4/70.6 | peakVRAM=13.826
+A-d2: ncmoe=22 mtp=d2 ub=512 | r1 pp=187.41 tg=48.38 | r2 pp=289.56 tg=50.53 | json tg=50.65/59.55 acc=78.4/96.3 | prose tg=52.22/60.38 acc=82.7/99.3 | peakVRAM=13.824
+B1-n23d3: ncmoe=23 mtp=d3 ub=512 | r1 pp=174.37 tg=53.63 | r2 pp=282.29 tg=56.93 | json tg=64.8/47.47 acc=92.7/57.5 | prose tg=47.94/51.93 acc=61.3/66.8 | peakVRAM=13.369
+B2-n23d2: ncmoe=23 mtp=d2 ub=512 | r1 pp=176.37 tg=47.04 | r2 pp=281.89 tg=49.26 | json tg=47.82/48.65 acc=79.8/70.6 | prose tg=56.17/52.18 acc=90.1/79.2 | peakVRAM=13.368
+C-n23d3ub1024: ncmoe=23 mtp=d3 ub=1024 | r1 pp=247.75 tg=48.39 | r2 pp=489.51 tg=49.93 | json tg=55.76/66.6 acc=77.9/96.1 | prose tg=53.71/52.79 acc=71.4/69.0 | peakVRAM=13.708
+PROMOTION RULE (VRAM<=14.50, r2 pp>=285 tg>=58, json/prose tg>=60): winners=NONE - keep BASE ncmoe22/d3

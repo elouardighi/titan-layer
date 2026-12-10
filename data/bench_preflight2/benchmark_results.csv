@@ -1,0 +1,3 @@
+ts,phase,ctx,kv,mtp,draft_n,residency,workload,n_predict,prompt_tokens,output_tokens,prefill_tps,ttft_ms,decode_tps,decode_tps_p50,decode_tps_p95,accept_pct,peak_vram_gib,vram_cap_gib,peak_ram_gib,disk_read_mbps,disk_queue,pages_input_per_sec,expert_vram_pct,needle_ok,needle_found,stability,ok,error,ncmoe,output_hash
+1796782146.0274267,context,4096,q8_0,off,,A,retrieval,256,3506,80,77.05,45534.5,33.53,33.53,33.53,,10.191,14.5,15.356,282.55,3.62,68986.5,42.5,True,3,PASS,True,,23,79706a073aaecc50
+1796782243.6600704,context,4096,q4_0,off,,A,retrieval,256,3506,80,77.57,45224.0,35.15,35.15,35.15,,10.165,14.5,15.315,266.98,14.44,65215.4,42.5,True,3,PASS,True,,23,79706a073aaecc50

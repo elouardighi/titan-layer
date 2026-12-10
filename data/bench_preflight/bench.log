@@ -1,0 +1,17 @@
+[01:57:36] inventory: 733 tensors, 20.49 GiB, arch=qwen35moe
+[01:57:36] plan: 4 jobs, profile=quick, budget=1200.0s
+[01:57:36] load ctx=3072 kv=q8_0 mtp=off ncmoe=23 (attempt 1)
+[01:58:23] loaded in 45.6s, VRAM 10.12 GiB
+[01:58:23] built retrieval prompt for ctx=3072: ~2636 tokens, codes=['KESTREL-523971', 'OSPREY-558875', 'MERLIN-957242']
+[01:59:10] context   ctx=   3072 kv=q8_0 mtp=off A retrieval | pp    62.0 t/s | tg   33.0 t/s | VRAM 10.18 GiB | needle 0/3 | CHECK_FAIL
+[01:59:13] load ctx=3072 kv=q4_0 mtp=off ncmoe=23 (attempt 1)
+[02:00:00] loaded in 45.6s, VRAM 10.11 GiB
+[02:00:46] context   ctx=   3072 kv=q4_0 mtp=off A retrieval | pp    63.6 t/s | tg   34.4 t/s | VRAM 10.16 GiB | needle 3/3 | PASS
+[02:00:49] load ctx=4096 kv=q8_0 mtp=off ncmoe=23 (attempt 1)
+[02:01:34] loaded in 43.6s, VRAM 10.13 GiB
+[02:01:34] built retrieval prompt for ctx=4096: ~3558 tokens, codes=['KESTREL-627599', 'OSPREY-558815', 'MERLIN-549819']
+[02:02:25] context   ctx=   4096 kv=q8_0 mtp=off A retrieval | pp    75.3 t/s | tg   32.7 t/s | VRAM 10.19 GiB | needle 0/3 | CHECK_FAIL
+[02:02:28] load ctx=4096 kv=q4_0 mtp=off ncmoe=23 (attempt 1)
+[02:03:14] loaded in 44.6s, VRAM 10.11 GiB
+[02:04:01] context   ctx=   4096 kv=q4_0 mtp=off A retrieval | pp    81.9 t/s | tg   31.8 t/s | VRAM 10.17 GiB | needle 0/3 | CHECK_FAIL
+[02:04:04] done: 4 measured, 0 skipped

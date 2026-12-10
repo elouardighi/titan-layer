@@ -1,0 +1,59 @@
+[02:01:23] loaded CUR-t8tb8 t=8 tb=8 loadVRAM=13.13 served=102400
+[02:01:32] warm100 done rate=1258.1 MB/s
+[02:02:22] ROW CUR-t8tb8    p1 retrieval1 retrieval pp=184.93 tg=55.02 acc=78.6 vramP=13.825 pages=47040.3 needle=3
+[02:02:51] ROW CUR-t8tb8    p1 retrieval2 retrieval pp=289.07 tg=59.77 acc=78.6 vramP=13.828 pages=5251.2 needle=3
+[02:03:04] ROW CUR-t8tb8    p1 json1  json      pp=233.83 tg=67.86 acc=96.4 vramP=13.828 pages=8713.0 needle=3
+[02:03:17] ROW CUR-t8tb8    p1 json2  json      pp=243.69 tg=68.42 acc=92.7 vramP=13.828 pages=1275.0 needle=3
+[02:03:29] ROW CUR-t8tb8    p1 prose1 prose     pp=248.09 tg=67.97 acc=95.8 vramP=13.828 pages=4380.7 needle=1
+[02:03:42] ROW CUR-t8tb8    p1 prose2 prose     pp=253.93 tg=67.12 acc=93.0 vramP=13.828 pages=2004.3 needle=2
+[02:04:10] ROW CUR-t8tb8    p2 retrieval1 retrieval pp=299.98 tg=59.98 acc=78.6 vramP=13.828 pages=4897.8 needle=3
+[02:04:38] ROW CUR-t8tb8    p2 retrieval2 retrieval pp=299.22 tg=59.32 acc=78.6 vramP=13.828 pages=324.9 needle=3
+[02:04:50] ROW CUR-t8tb8    p2 json1  json      pp=257.02 tg=66.01 acc=89.2 vramP=13.828 pages=2398.7 needle=3
+[02:05:04] ROW CUR-t8tb8    p2 json2  json      pp=234.42 tg=67.51 acc=93.6 vramP=13.828 pages=14427.9 needle=3
+[02:05:18] ROW CUR-t8tb8    p2 prose1 prose     pp=250.37 tg=53.87 acc=65.7 vramP=13.828 pages=971.8 needle=1
+[02:05:32] ROW CUR-t8tb8    p2 prose2 prose     pp=253.52 tg=53.56 acc=64.5 vramP=13.828 pages=1027.1 needle=0
+[02:05:59] ROW CUR-t8tb8    p3 retrieval1 retrieval pp=298.88 tg=60.16 acc=78.6 vramP=13.828 pages=2943.4 needle=3
+[02:06:27] ROW CUR-t8tb8    p3 retrieval2 retrieval pp=299.83 tg=60.59 acc=78.6 vramP=13.828 pages=3507.4 needle=3
+[02:06:40] ROW CUR-t8tb8    p3 json1  json      pp=255.04 tg=64.97 acc=87.0 vramP=13.828 pages=1170.9 needle=3
+[02:06:53] ROW CUR-t8tb8    p3 json2  json      pp=253.88 tg=69.06 acc=93.0 vramP=13.828 pages=631.1 needle=3
+[02:07:06] ROW CUR-t8tb8    p3 prose1 prose     pp=250.57 tg=58.96 acc=76.3 vramP=13.828 pages=868.1 needle=1
+[02:07:21] ROW CUR-t8tb8    p3 prose2 prose     pp=251.46 tg=50.96 acc=60.1 vramP=13.828 pages=726.8 needle=0
+[02:08:33] loaded TEST-t8tb16 t=8 tb=16 loadVRAM=13.13 served=102400
+[02:08:42] warm100 done rate=1290.7 MB/s
+[02:09:31] ROW TEST-t8tb16  p1 retrieval1 retrieval pp=188.26 tg=54.76 acc=78.6 vramP=13.826 pages=56690.8 needle=3
+[02:10:00] ROW TEST-t8tb16  p1 retrieval2 retrieval pp=286.0 tg=57.67 acc=78.6 vramP=13.828 pages=4159.2 needle=3
+[02:10:14] ROW TEST-t8tb16  p1 json1  json      pp=209.92 tg=63.82 acc=97.7 vramP=13.828 pages=7255.6 needle=3
+[02:10:27] ROW TEST-t8tb16  p1 json2  json      pp=252.5 tg=62.68 acc=89.8 vramP=13.828 pages=9206.6 needle=3
+[02:10:43] ROW TEST-t8tb16  p1 prose1 prose     pp=245.53 tg=47.56 acc=60.5 vramP=13.828 pages=5233.2 needle=3
+[02:10:55] ROW TEST-t8tb16  p1 prose2 prose     pp=249.85 tg=68.28 acc=98.7 vramP=13.828 pages=2038.5 needle=0
+[02:11:24] ROW TEST-t8tb16  p2 retrieval1 retrieval pp=290.59 tg=55.39 acc=78.6 vramP=13.828 pages=9439.7 needle=3
+[02:11:53] ROW TEST-t8tb16  p2 retrieval2 retrieval pp=288.02 tg=55.98 acc=78.6 vramP=13.828 pages=16538.9 needle=3
+[02:12:06] ROW TEST-t8tb16  p2 json1  json      pp=240.27 tg=63.9 acc=90.7 vramP=13.828 pages=7967.5 needle=3
+[02:12:21] ROW TEST-t8tb16  p2 json2  json      pp=253.37 tg=47.97 acc=59.2 vramP=13.828 pages=844.4 needle=0
+[02:12:36] ROW TEST-t8tb16  p2 prose1 prose     pp=250.05 tg=51.83 acc=66.2 vramP=13.828 pages=586.7 needle=0
+[02:12:52] ROW TEST-t8tb16  p2 prose2 prose     pp=255.25 tg=41.04 acc=44.5 vramP=13.828 pages=2170.8 needle=0
+[02:13:20] ROW TEST-t8tb16  p3 retrieval1 retrieval pp=299.54 tg=57.6 acc=78.6 vramP=13.828 pages=8317.4 needle=3
+[02:13:48] ROW TEST-t8tb16  p3 retrieval2 retrieval pp=299.54 tg=57.19 acc=78.6 vramP=13.828 pages=630.8 needle=3
+[02:14:03] ROW TEST-t8tb16  p3 json1  json      pp=256.99 tg=47.7 acc=59.7 vramP=13.828 pages=2134.2 needle=3
+[02:14:16] ROW TEST-t8tb16  p3 json2  json      pp=252.98 tg=62.23 acc=87.3 vramP=13.828 pages=1027.7 needle=3
+[02:14:30] ROW TEST-t8tb16  p3 prose1 prose     pp=248.9 tg=51.66 acc=66.4 vramP=13.828 pages=2408.7 needle=0
+[02:14:47] ROW TEST-t8tb16  p3 prose2 prose     pp=250.35 tg=38.75 acc=40.4 vramP=13.828 pages=4346.9 needle=3
+[02:14:49] THREADS AB DONE
+=== THREADS A/B SUMMARY (median [min..max]) ===
+--- CUR-t8tb8 (t=8 tb=8) runs=18 ---
+  retrieval1 pp=298.88 [184.93..299.98]  tg=59.98 [55.02..60.16]  acc=78.6
+  retrieval2 pp=299.22 [289.07..299.83]  tg=59.77 [59.32..60.59]  acc=78.6
+  json1  pp=255.04 [233.83..257.02]  tg=66.01 [64.97..67.86]  acc=89.2
+  json2  pp=243.69 [234.42..253.88]  tg=68.42 [67.51..69.06]  acc=93.0
+  prose1 pp=250.37 [248.09..250.57]  tg=58.96 [53.87..67.97]  acc=76.3
+  prose2 pp=253.52 [251.46..253.93]  tg=53.56 [50.96..67.12]  acc=64.5
+  peakVRAM proc=13.83 GiB  dedicated=15.02 GiB
+--- TEST-t8tb16 (t=8 tb=16) runs=18 ---
+  retrieval1 pp=290.59 [188.26..299.54]  tg=55.39 [54.76..57.6]  acc=78.6
+  retrieval2 pp=288.02 [286.0..299.54]  tg=57.19 [55.98..57.67]  acc=78.6
+  json1  pp=240.27 [209.92..256.99]  tg=63.82 [47.7..63.9]  acc=90.7
+  json2  pp=252.98 [252.5..253.37]  tg=62.23 [47.97..62.68]  acc=87.3
+  prose1 pp=248.9 [245.53..250.05]  tg=51.66 [47.56..51.83]  acc=66.2
+  prose2 pp=250.35 [249.85..255.25]  tg=41.04 [38.75..68.28]  acc=44.5
+  peakVRAM proc=13.83 GiB  dedicated=15.15 GiB
+CUR mean-tg=61.34  TEST mean-tg=55.19  delta=-6.16  pp_no_regression=False  vram_no_regression=False  => KEEP -t 8 -tb 8

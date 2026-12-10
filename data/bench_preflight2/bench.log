@@ -1,0 +1,10 @@
+[02:07:32] inventory: 733 tensors, 20.49 GiB, arch=qwen35moe
+[02:07:32] plan: 2 jobs, profile=quick, budget=900.0s
+[02:07:33] load ctx=4096 kv=q8_0 mtp=off ncmoe=23 (attempt 1)
+[02:08:17] loaded in 43.1s, VRAM 10.13 GiB
+[02:08:18] built retrieval prompt for ctx=4096: ~3366 tokens, codes=['KESTREL-627599', 'OSPREY-558815', 'MERLIN-549819']
+[02:09:06] context   ctx=   4096 kv=q8_0 mtp=off A retrieval | pp    77.0 t/s | tg   33.5 t/s | VRAM 10.19 GiB | needle 3/3 | PASS
+[02:09:09] load ctx=4096 kv=q4_0 mtp=off ncmoe=23 (attempt 1)
+[02:09:56] loaded in 45.6s, VRAM 10.11 GiB
+[02:10:43] context   ctx=   4096 kv=q4_0 mtp=off A retrieval | pp    77.6 t/s | tg   35.1 t/s | VRAM 10.16 GiB | needle 3/3 | PASS
+[02:10:46] done: 2 measured, 0 skipped

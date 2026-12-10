@@ -1,0 +1,4 @@
+[23:42:34] loaded ctx=256000 kv=q4_0 mtp=off p_min=-1.0 ncmoe=26 loadVRAM=13.46GiB served=256000
+[23:44:54] ROW ctx=256000 kv=q4_0 mtp=off   p_min=-1.0  ncmoe=26 json   pp=137.53 tg=27.25 acc=None vram=13.592 ram=15.346 needle=3/3 PASS
+[23:46:48] ROW ctx=256000 kv=q4_0 mtp=off   p_min=-1.0  ncmoe=26 prose  pp=175.87 tg=25.43 acc=None vram=13.753 ram=15.336 needle=0/3 PASS
+[23:47:37] loaded ctx=256000 kv=q4_0 mtp=d3 p_min=-1.0 ncmoe=28 loadVRAM=14.23GiB served=256000

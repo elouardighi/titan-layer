@@ -1,0 +1,8 @@
+[
+  ["ncmoe=14+ub1024", {"n_cpu_moe": 14, "ubatch_size": 1024}],
+  ["ncmoe=15+ub1024", {"n_cpu_moe": 15, "ubatch_size": 1024}],
+  ["ncmoe=16+ub1024", {"n_cpu_moe": 16, "ubatch_size": 1024}],
+  ["ncmoe=13+ub1024", {"n_cpu_moe": 13, "ubatch_size": 1024}],
+  ["ncmoe=16+ub2048", {"n_cpu_moe": 16, "ubatch_size": 2048}],
+  ["ncmoe=16+ub1024+t10", {"n_cpu_moe": 16, "ubatch_size": 1024, "threads": 10, "threads_batch": 10}]
+]

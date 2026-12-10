@@ -1,0 +1,68 @@
+{
+  "name": "titan-launcher",
+  "productName": "Titan Launcher",
+  "version": "1.0.2",
+  "private": true,
+  "description": "A polished Electron front-end for the larp Xbox Series → Windows compatibility layer: profiles, diagnostics, tools and maintenance.",
+  "main": "electron/main.js",
+  "author": "Titan Launcher",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "shot": "electron . --screenshot",
+    "icons": "python scripts/make_icons.py",
+    "pack": "electron-builder --win --dir",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.titan.launcher",
+    "productName": "Titan Launcher",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "app/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "artifactName": "Titan-Launcher-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Titan Launcher",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico"
+    },
+    "portable": {
+      "artifactName": "Titan-Launcher-${version}-portable.${ext}"
+    }
+  }
+}

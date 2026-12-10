@@ -1,0 +1,7 @@
+=== A/B/C SWEEP SUMMARY ===
+BASE: ncmoe=22 mtp=d3 ub=512 | r1 pp=183.13 tg=53.99 | r2 pp=292.11 tg=56.97 | json tg=51.22/63.69 acc=69.3/91.2 | prose tg=48.1/54.9 acc=58.4/70.6 | peakVRAM=13.826
+A-d2: ncmoe=22 mtp=d2 ub=512 | r1 pp=187.41 tg=48.38 | r2 pp=289.56 tg=50.53 | json tg=50.65/59.55 acc=78.4/96.3 | prose tg=52.22/60.38 acc=82.7/99.3 | peakVRAM=13.824
+B1-n23d3: ncmoe=23 mtp=d3 ub=512 | r1 pp=174.37 tg=53.63 | r2 pp=282.29 tg=56.93 | json tg=64.8/47.47 acc=92.7/57.5 | prose tg=47.94/51.93 acc=61.3/66.8 | peakVRAM=13.369
+B2-n23d2: ncmoe=23 mtp=d2 ub=512 | r1 pp=176.37 tg=47.04 | r2 pp=281.89 tg=49.26 | json tg=47.82/48.65 acc=79.8/70.6 | prose tg=56.17/52.18 acc=90.1/79.2 | peakVRAM=13.368
+C-n23d3ub1024: ncmoe=23 mtp=d3 ub=1024 | r1 pp=247.75 tg=48.39 | r2 pp=489.51 tg=49.93 | json tg=55.76/66.6 acc=77.9/96.1 | prose tg=53.71/52.79 acc=71.4/69.0 | peakVRAM=13.708
+PROMOTION RULE (VRAM<=14.50, r2 pp>=285 tg>=58, json/prose tg>=60): winners=NONE - keep BASE ncmoe22/d3

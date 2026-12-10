@@ -1,0 +1,414 @@
+[03:26:03] waiting for 2 shard(s) of Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf
+[03:26:03] model complete: 32.77 GiB across 2 shard(s)
+[03:26:03]   Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf: 22.04 GiB
+[03:26:03]   Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf: 10.73 GiB
+[03:26:04] inventory: 912 tensors, 32.76 GiB, arch=qwen4exp
+[03:26:04] plan: 156 jobs, profile=everything, budget=432000.0s
+[03:26:04] load ctx=32768 kv=q8_0 mtp=off ncmoe=23 (attempt 1)
+[03:26:44] loaded in 38.1s, VRAM 11.82 GiB
+[03:26:44] headroom 2.68 GiB -> trying ncmoe=21 (expert residency 49%)
+[03:26:45] load ctx=32768 kv=q8_0 mtp=off ncmoe=21 (attempt 2)
+[03:27:25] loaded in 38.1s, VRAM 12.73 GiB
+[03:27:25] headroom 1.77 GiB -> trying ncmoe=19 (expert residency 54%)
+[03:27:26] load ctx=32768 kv=q8_0 mtp=off ncmoe=19 (attempt 3)
+[03:28:10] loaded in 42.6s, VRAM 13.64 GiB
+[03:28:11] built retrieval prompt for ctx=32768: ~29171 tokens, codes=['KESTREL-554029', 'OSPREY-701259', 'MERLIN-800352']
+[03:30:12] context   ctx=  32768 kv=q8_0 mtp=off A retrieval | pp   257.2 t/s | tg   34.6 t/s | VRAM 13.81 GiB | needle 3/3 | PASS
+[03:30:15] load ctx=32768 kv=q4_0 mtp=off ncmoe=23 (attempt 1)
+[03:30:54] loaded in 37.1s, VRAM 11.63 GiB
+[03:30:54] headroom 2.87 GiB -> trying ncmoe=21 (expert residency 49%)
+[03:30:55] load ctx=32768 kv=q4_0 mtp=off ncmoe=21 (attempt 2)
+[03:31:40] loaded in 43.1s, VRAM 12.53 GiB
+[03:31:40] headroom 1.97 GiB -> trying ncmoe=19 (expert residency 54%)
+[03:31:41] load ctx=32768 kv=q4_0 mtp=off ncmoe=19 (attempt 3)
+[03:32:27] loaded in 44.6s, VRAM 13.44 GiB
+[03:34:27] context   ctx=  32768 kv=q4_0 mtp=off A retrieval | pp   260.0 t/s | tg   34.9 t/s | VRAM 13.58 GiB | needle 3/3 | PASS
+[03:34:30] load ctx=51200 kv=q8_0 mtp=off ncmoe=24 (attempt 1)
+[03:35:07] loaded in 35.7s, VRAM 11.61 GiB
+[03:35:07] headroom 2.89 GiB -> trying ncmoe=22 (expert residency 46%)
+[03:35:09] load ctx=51200 kv=q8_0 mtp=off ncmoe=22 (attempt 2)
+[03:35:51] loaded in 41.1s, VRAM 12.51 GiB
+[03:35:51] headroom 1.99 GiB -> trying ncmoe=20 (expert residency 51%)
+[03:35:53] load ctx=51200 kv=q8_0 mtp=off ncmoe=20 (attempt 3)
+[03:36:41] loaded in 46.6s, VRAM 13.42 GiB
+[03:36:41] built retrieval prompt for ctx=51200: ~45760 tokens, codes=['KESTREL-969646', 'OSPREY-850440', 'MERLIN-821729']
+[03:39:43] context   ctx=  51200 kv=q8_0 mtp=off A retrieval | pp   264.0 t/s | tg   32.9 t/s | VRAM 13.62 GiB | needle 3/3 | PASS
+[03:39:46] load ctx=51200 kv=q4_0 mtp=off ncmoe=23 (attempt 1)
+[03:40:29] loaded in 41.2s, VRAM 11.75 GiB
+[03:40:29] headroom 2.75 GiB -> trying ncmoe=21 (expert residency 49%)
+[03:40:30] load ctx=51200 kv=q4_0 mtp=off ncmoe=21 (attempt 2)
+[03:41:15] loaded in 43.8s, VRAM 12.66 GiB
+[03:41:15] headroom 1.84 GiB -> trying ncmoe=19 (expert residency 54%)
+[03:41:17] load ctx=51200 kv=q4_0 mtp=off ncmoe=19 (attempt 3)
+[03:42:01] loaded in 42.6s, VRAM 13.57 GiB
+[03:44:58] context   ctx=  51200 kv=q4_0 mtp=off A retrieval | pp   269.9 t/s | tg   31.9 t/s | VRAM 13.73 GiB | needle 3/3 | PASS
+[03:45:01] load ctx=102400 kv=q8_0 mtp=off ncmoe=25 (attempt 1)
+[03:45:42] loaded in 39.6s, VRAM 11.81 GiB
+[03:45:42] headroom 2.69 GiB -> trying ncmoe=23 (expert residency 44%)
+[03:45:44] load ctx=102400 kv=q8_0 mtp=off ncmoe=23 (attempt 2)
+[03:46:23] loaded in 37.2s, VRAM 12.72 GiB
+[03:46:23] headroom 1.78 GiB -> trying ncmoe=21 (expert residency 49%)
+[03:46:24] load ctx=102400 kv=q8_0 mtp=off ncmoe=21 (attempt 3)
+[03:47:06] loaded in 40.6s, VRAM 13.63 GiB
+[03:47:06] built retrieval prompt for ctx=102400: ~91840 tokens, codes=['KESTREL-797655', 'OSPREY-603475', 'MERLIN-457567']
+[03:53:23] context   ctx= 102400 kv=q8_0 mtp=off A retrieval | pp   249.5 t/s | tg   31.5 t/s | VRAM 13.92 GiB | needle 3/3 | PASS
+[03:53:26] load ctx=102400 kv=q4_0 mtp=off ncmoe=24 (attempt 1)
+[03:54:02] loaded in 34.1s, VRAM 11.66 GiB
+[03:54:02] headroom 2.84 GiB -> trying ncmoe=22 (expert residency 46%)
+[03:54:03] load ctx=102400 kv=q4_0 mtp=off ncmoe=22 (attempt 2)
+[03:54:44] loaded in 39.6s, VRAM 12.57 GiB
+[03:54:44] headroom 1.93 GiB -> trying ncmoe=20 (expert residency 51%)
+[03:54:46] load ctx=102400 kv=q4_0 mtp=off ncmoe=20 (attempt 3)
+[03:55:35] loaded in 48.2s, VRAM 13.47 GiB
+[04:01:44] context   ctx= 102400 kv=q4_0 mtp=off A retrieval | pp   256.1 t/s | tg   27.8 t/s | VRAM 13.67 GiB | needle 3/3 | PASS
+[04:01:47] load ctx=153600 kv=q8_0 mtp=off ncmoe=26 (attempt 1)
+[04:02:24] loaded in 35.7s, VRAM 12.02 GiB
+[04:02:24] headroom 2.48 GiB -> trying ncmoe=24 (expert residency 41%)
+[04:02:25] load ctx=153600 kv=q8_0 mtp=off ncmoe=24 (attempt 2)
+[04:03:05] loaded in 37.7s, VRAM 12.93 GiB
+[04:03:05] headroom 1.57 GiB -> trying ncmoe=22 (expert residency 46%)
+[04:03:06] load ctx=153600 kv=q8_0 mtp=off ncmoe=22 (attempt 3)
+[04:03:47] loaded in 39.6s, VRAM 13.84 GiB
+[04:03:47] built retrieval prompt for ctx=153600: ~137920 tokens, codes=['KESTREL-199149', 'OSPREY-895607', 'MERLIN-941462']
+[04:13:36] context   ctx= 153600 kv=q8_0 mtp=off A retrieval | pp   238.1 t/s | tg   29.8 t/s | VRAM 14.21 GiB | needle 3/3 | PASS
+[04:13:39] load ctx=153600 kv=q4_0 mtp=off ncmoe=25 (attempt 1)
+[04:14:13] loaded in 32.2s, VRAM 11.56 GiB
+[04:14:13] headroom 2.94 GiB -> trying ncmoe=23 (expert residency 44%)
+[04:14:14] load ctx=153600 kv=q4_0 mtp=off ncmoe=23 (attempt 2)
+[04:14:53] loaded in 37.2s, VRAM 12.47 GiB
+[04:14:53] headroom 2.03 GiB -> trying ncmoe=21 (expert residency 49%)
+[04:14:54] load ctx=153600 kv=q4_0 mtp=off ncmoe=21 (attempt 3)
+[04:15:37] loaded in 41.2s, VRAM 13.38 GiB
+[04:25:04] context   ctx= 153600 kv=q4_0 mtp=off A retrieval | pp   247.5 t/s | tg   27.9 t/s | VRAM 13.62 GiB | needle 3/3 | PASS
+[04:25:07] load ctx=204800 kv=q8_0 mtp=off ncmoe=28 (attempt 1)
+[04:25:45] loaded in 36.7s, VRAM 11.80 GiB
+[04:25:45] headroom 2.70 GiB -> trying ncmoe=26 (expert residency 37%)
+[04:25:47] load ctx=204800 kv=q8_0 mtp=off ncmoe=26 (attempt 2)
+[04:26:27] loaded in 38.6s, VRAM 12.71 GiB
+[04:26:27] headroom 1.79 GiB -> trying ncmoe=24 (expert residency 41%)
+[04:26:28] load ctx=204800 kv=q8_0 mtp=off ncmoe=24 (attempt 3)
+[04:27:09] loaded in 39.1s, VRAM 13.62 GiB
+[04:27:09] built retrieval prompt for ctx=204800: ~184000 tokens, codes=['KESTREL-823330', 'OSPREY-152527', 'MERLIN-422709']
+[04:41:22] context   ctx= 204800 kv=q8_0 mtp=off A retrieval | pp   218.6 t/s | tg   26.5 t/s | VRAM 14.07 GiB | needle 3/3 | PASS
+[04:41:25] load ctx=204800 kv=q4_0 mtp=off ncmoe=25 (attempt 1)
+[04:41:58] loaded in 32.1s, VRAM 11.94 GiB
+[04:41:58] headroom 2.56 GiB -> trying ncmoe=23 (expert residency 44%)
+[04:42:00] load ctx=204800 kv=q4_0 mtp=off ncmoe=23 (attempt 2)
+[04:42:42] loaded in 41.2s, VRAM 12.85 GiB
+[04:42:42] headroom 1.65 GiB -> trying ncmoe=21 (expert residency 49%)
+[04:42:44] load ctx=204800 kv=q4_0 mtp=off ncmoe=21 (attempt 3)
+[04:43:28] loaded in 42.6s, VRAM 13.76 GiB
+[04:56:28] context   ctx= 204800 kv=q4_0 mtp=off A retrieval | pp   238.9 t/s | tg   27.2 t/s | VRAM 14.04 GiB | needle 3/3 | PASS
+[04:56:31] load ctx=256000 kv=q8_0 mtp=off ncmoe=29 (attempt 1)
+[04:57:10] loaded in 37.6s, VRAM 12.18 GiB
+[04:57:10] headroom 2.32 GiB -> trying ncmoe=27 (expert residency 34%)
+[04:57:12] load ctx=256000 kv=q8_0 mtp=off ncmoe=27 (attempt 2)
+[04:57:44] loaded in 31.1s, VRAM 13.09 GiB
+[04:57:45] built retrieval prompt for ctx=256000: ~230080 tokens, codes=['KESTREL-635485', 'OSPREY-341932', 'MERLIN-866631']
+[05:18:00] context   ctx= 256000 kv=q8_0 mtp=off A retrieval | pp   191.2 t/s | tg   26.1 t/s | VRAM 13.57 GiB | needle 3/3 | PASS
+[05:18:03] load ctx=256000 kv=q4_0 mtp=off ncmoe=26 (attempt 1)
+[05:18:36] loaded in 31.7s, VRAM 12.02 GiB
+[05:18:36] headroom 2.48 GiB -> trying ncmoe=24 (expert residency 41%)
+[05:18:38] load ctx=256000 kv=q4_0 mtp=off ncmoe=24 (attempt 2)
+[05:19:22] loaded in 42.6s, VRAM 12.92 GiB
+[05:19:22] headroom 1.58 GiB -> trying ncmoe=22 (expert residency 46%)
+[05:19:23] load ctx=256000 kv=q4_0 mtp=off ncmoe=22 (attempt 3)
+[05:20:07] loaded in 42.2s, VRAM 13.83 GiB
+[05:37:01] context   ctx= 256000 kv=q4_0 mtp=off A retrieval | pp   229.1 t/s | tg   28.9 t/s | VRAM 14.16 GiB | needle 3/3 | PASS
+[05:37:04] load ctx=1048576 kv=q8_0 mtp=off ncmoe=41 (attempt 1)
+[05:37:44] loaded in 39.1s, VRAM 14.24 GiB
+[05:37:47] built retrieval prompt for ctx=1048576: ~943398 tokens, codes=['KESTREL-217753', 'OSPREY-922601', 'MERLIN-142281']
+[07:37:49] context   ctx=1048576 kv=q8_0 mtp=off A retrieval | pp     0.0 t/s | tg    0.0 t/s | VRAM 14.45 GiB | needle 0/3 | ERROR
+[07:37:52] load ctx=1048576 kv=q4_0 mtp=off ncmoe=36 (attempt 1)
+[07:38:33] loaded in 39.1s, VRAM 14.77 GiB  -> SPILL, raising ncmoe
+[07:38:34] load ctx=1048576 kv=q4_0 mtp=off ncmoe=38 (attempt 2)
+[07:39:12] loaded in 37.1s, VRAM 13.67 GiB
+[07:42:55] resume: 13 previous run(s) loaded
+[07:42:55] waiting for 2 shard(s) of Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf
+[07:42:55] model complete: 32.77 GiB across 2 shard(s)
+[07:42:55]   Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf: 22.04 GiB
+[07:42:55]   Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf: 10.73 GiB
+[07:42:55] inventory: 912 tensors, 32.76 GiB, arch=qwen4exp
+[07:42:55] plan: 118 jobs, profile=everything, budget=432000.0s
+[07:42:56] load ctx=32768 kv=q8_0 mtp=off ncmoe=23 (attempt 1)
+[07:43:40] loaded in 42.1s, VRAM 11.82 GiB
+[07:43:40] headroom 2.68 GiB -> trying ncmoe=21 (expert residency 49%)
+[07:43:41] load ctx=32768 kv=q8_0 mtp=off ncmoe=21 (attempt 2)
+[07:44:25] loaded in 42.6s, VRAM 12.73 GiB
+[07:44:25] headroom 1.77 GiB -> trying ncmoe=19 (expert residency 54%)
+[07:44:26] load ctx=32768 kv=q8_0 mtp=off ncmoe=19 (attempt 3)
+[07:45:17] loaded in 48.7s, VRAM 13.64 GiB
+[07:45:17] built json prompt for ctx=32768: ~28915 tokens, codes=['KESTREL-554029', 'OSPREY-701259', 'MERLIN-800352']
+[07:48:10] workload  ctx=  32768 kv=q8_0 mtp=off A json      | pp    49.7 t/s | tg   34.5 t/s | VRAM 13.80 GiB | needle 3/3 | PASS
+[07:48:10] built prose prompt for ctx=32768: ~28915 tokens, codes=['KESTREL-554029', 'OSPREY-701259', 'MERLIN-800352']
+[07:49:12] workload  ctx=  32768 kv=q8_0 mtp=off A prose     | pp    52.8 t/s | tg   34.1 t/s | VRAM 13.80 GiB | needle 3/3 | PASS
+[07:49:15] load ctx=32768 kv=q4_0 mtp=off ncmoe=23 (attempt 1)
+[07:49:48] loaded in 31.6s, VRAM 11.63 GiB
+[07:49:48] headroom 2.87 GiB -> trying ncmoe=21 (expert residency 49%)
+[07:49:49] load ctx=32768 kv=q4_0 mtp=off ncmoe=21 (attempt 2)
+[07:50:35] loaded in 43.7s, VRAM 12.53 GiB
+[07:50:35] headroom 1.97 GiB -> trying ncmoe=19 (expert residency 54%)
+[07:50:36] load ctx=32768 kv=q4_0 mtp=off ncmoe=19 (attempt 3)
+[07:51:27] loaded in 49.6s, VRAM 13.44 GiB
+[07:54:26] workload  ctx=  32768 kv=q4_0 mtp=off A json      | pp    47.7 t/s | tg   34.5 t/s | VRAM 13.58 GiB | needle 3/3 | PASS
+[07:55:28] workload  ctx=  32768 kv=q4_0 mtp=off A prose     | pp    45.9 t/s | tg   34.1 t/s | VRAM 13.58 GiB | needle 3/3 | PASS
+[07:55:31] load ctx=51200 kv=q8_0 mtp=off ncmoe=24 (attempt 1)
+[07:56:12] loaded in 39.2s, VRAM 11.61 GiB
+[07:56:12] headroom 2.89 GiB -> trying ncmoe=22 (expert residency 46%)
+[07:56:13] load ctx=51200 kv=q8_0 mtp=off ncmoe=22 (attempt 2)
+[17:03:29] resume: 17 previous run(s) loaded
+[17:03:29] waiting for 2 shard(s) of Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf
+[17:03:30] model complete: 32.77 GiB across 2 shard(s)
+[17:03:30]   Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf: 22.04 GiB
+[17:03:30]   Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf: 10.73 GiB
+[17:03:30] inventory: 912 tensors, 32.76 GiB, arch=qwen4exp
+[17:03:30] plan: 118 jobs, profile=everything, budget=432000.0s
+[17:03:30] load ctx=51200 kv=q8_0 mtp=off ncmoe=24 (attempt 1)
+[17:04:13] loaded in 40.6s, VRAM 11.61 GiB
+[17:04:13] headroom 2.89 GiB -> trying ncmoe=22 (expert residency 46%)
+[17:04:14] load ctx=51200 kv=q8_0 mtp=off ncmoe=22 (attempt 2)
+[17:05:02] loaded in 46.6s, VRAM 12.51 GiB
+[17:05:02] headroom 1.99 GiB -> trying ncmoe=20 (expert residency 51%)
+[17:05:03] load ctx=51200 kv=q8_0 mtp=off ncmoe=20 (attempt 3)
+[17:05:48] loaded in 43.6s, VRAM 13.42 GiB
+[17:05:48] built json prompt for ctx=51200: ~45504 tokens, codes=['KESTREL-969646', 'OSPREY-850440', 'MERLIN-821729']
+[17:09:51] workload  ctx=  51200 kv=q8_0 mtp=off A json      | pp    43.4 t/s | tg   34.2 t/s | VRAM 13.62 GiB | needle 0/3 | PASS
+[17:09:51] built prose prompt for ctx=51200: ~45504 tokens, codes=['KESTREL-969646', 'OSPREY-850440', 'MERLIN-821729']
+[17:10:54] workload  ctx=  51200 kv=q8_0 mtp=off A prose     | pp    45.6 t/s | tg   33.2 t/s | VRAM 13.62 GiB | needle 3/3 | PASS
+[17:10:56] load ctx=51200 kv=q4_0 mtp=off ncmoe=23 (attempt 1)
+[17:11:45] loaded in 46.7s, VRAM 11.75 GiB
+[17:11:45] headroom 2.75 GiB -> trying ncmoe=21 (expert residency 49%)
+[17:11:46] load ctx=51200 kv=q4_0 mtp=off ncmoe=21 (attempt 2)
+[17:13:10] loaded in 82.4s, VRAM 12.66 GiB
+[17:13:10] headroom 1.84 GiB -> trying ncmoe=19 (expert residency 54%)
+[17:13:11] load ctx=51200 kv=q4_0 mtp=off ncmoe=19 (attempt 3)
+[17:14:06] loaded in 53.7s, VRAM 13.57 GiB
+[17:18:01] workload  ctx=  51200 kv=q4_0 mtp=off A json      | pp    51.5 t/s | tg   33.1 t/s | VRAM 13.73 GiB | needle 0/3 | PASS
+[17:19:01] workload  ctx=  51200 kv=q4_0 mtp=off A prose     | pp    47.0 t/s | tg   35.5 t/s | VRAM 13.73 GiB | needle 0/3 | PASS
+[17:19:04] load ctx=102400 kv=q8_0 mtp=off ncmoe=25 (attempt 1)
+[17:19:46] loaded in 40.1s, VRAM 11.81 GiB
+[17:19:46] headroom 2.69 GiB -> trying ncmoe=23 (expert residency 44%)
+[17:19:47] load ctx=102400 kv=q8_0 mtp=off ncmoe=23 (attempt 2)
+[17:20:32] loaded in 43.1s, VRAM 12.72 GiB
+[17:20:32] headroom 1.78 GiB -> trying ncmoe=21 (expert residency 49%)
+[17:20:33] load ctx=102400 kv=q8_0 mtp=off ncmoe=21 (attempt 3)
+[17:21:16] loaded in 41.6s, VRAM 13.63 GiB
+[17:21:16] built json prompt for ctx=102400: ~91584 tokens, codes=['KESTREL-797655', 'OSPREY-603475', 'MERLIN-457567']
+[17:28:26] workload  ctx= 102400 kv=q8_0 mtp=off A json      | pp    42.7 t/s | tg   32.4 t/s | VRAM 13.92 GiB | needle 3/3 | PASS
+[17:28:27] built prose prompt for ctx=102400: ~91584 tokens, codes=['KESTREL-797655', 'OSPREY-603475', 'MERLIN-457567']
+[17:29:18] workload  ctx= 102400 kv=q8_0 mtp=off A prose     | pp    42.6 t/s | tg   32.5 t/s | VRAM 13.92 GiB | needle 3/3 | PASS
+[17:29:21] load ctx=102400 kv=q4_0 mtp=off ncmoe=24 (attempt 1)
+[17:29:58] loaded in 35.6s, VRAM 11.66 GiB
+[17:29:58] headroom 2.84 GiB -> trying ncmoe=22 (expert residency 46%)
+[17:29:59] load ctx=102400 kv=q4_0 mtp=off ncmoe=22 (attempt 2)
+[17:30:46] loaded in 45.6s, VRAM 12.57 GiB
+[17:30:46] headroom 1.93 GiB -> trying ncmoe=20 (expert residency 51%)
+[17:30:48] load ctx=102400 kv=q4_0 mtp=off ncmoe=20 (attempt 3)
+[17:31:41] loaded in 52.1s, VRAM 13.47 GiB
+[17:38:33] workload  ctx= 102400 kv=q4_0 mtp=off A json      | pp    43.0 t/s | tg   33.4 t/s | VRAM 13.67 GiB | needle 3/3 | PASS
+[17:39:37] workload  ctx= 102400 kv=q4_0 mtp=off A prose     | pp    47.2 t/s | tg   33.3 t/s | VRAM 13.67 GiB | needle 3/3 | PASS
+[17:39:40] load ctx=204800 kv=q8_0 mtp=off ncmoe=28 (attempt 1)
+[17:40:18] loaded in 36.6s, VRAM 11.80 GiB
+[17:40:18] headroom 2.70 GiB -> trying ncmoe=26 (expert residency 37%)
+[17:40:20] load ctx=204800 kv=q8_0 mtp=off ncmoe=26 (attempt 2)
+[17:41:02] loaded in 41.1s, VRAM 12.71 GiB
+[17:41:02] headroom 1.79 GiB -> trying ncmoe=24 (expert residency 41%)
+[17:41:04] load ctx=204800 kv=q8_0 mtp=off ncmoe=24 (attempt 3)
+[17:41:46] loaded in 40.6s, VRAM 13.62 GiB
+[17:41:46] built json prompt for ctx=204800: ~183744 tokens, codes=['KESTREL-823330', 'OSPREY-152527', 'MERLIN-422709']
+[17:56:46] workload  ctx= 204800 kv=q8_0 mtp=off A json      | pp    35.3 t/s | tg   28.8 t/s | VRAM 14.07 GiB | needle 3/3 | PASS
+[17:56:47] built prose prompt for ctx=204800: ~183744 tokens, codes=['KESTREL-823330', 'OSPREY-152527', 'MERLIN-422709']
+[17:58:01] workload  ctx= 204800 kv=q8_0 mtp=off A prose     | pp    37.0 t/s | tg   28.9 t/s | VRAM 14.07 GiB | needle 3/3 | PASS
+[17:58:04] load ctx=204800 kv=q4_0 mtp=off ncmoe=25 (attempt 1)
+[17:58:37] loaded in 31.1s, VRAM 11.94 GiB
+[17:58:37] headroom 2.56 GiB -> trying ncmoe=23 (expert residency 44%)
+[17:58:38] load ctx=204800 kv=q4_0 mtp=off ncmoe=23 (attempt 2)
+[17:59:21] loaded in 41.7s, VRAM 12.85 GiB
+[17:59:21] headroom 1.65 GiB -> trying ncmoe=21 (expert residency 49%)
+[17:59:23] load ctx=204800 kv=q4_0 mtp=off ncmoe=21 (attempt 3)
+[18:00:10] loaded in 46.1s, VRAM 13.76 GiB
+[18:13:57] workload  ctx= 204800 kv=q4_0 mtp=off A json      | pp    38.2 t/s | tg   31.1 t/s | VRAM 14.04 GiB | needle 3/3 | PASS
+[18:15:06] workload  ctx= 204800 kv=q4_0 mtp=off A prose     | pp    40.0 t/s | tg   30.8 t/s | VRAM 14.04 GiB | needle 3/3 | PASS
+[18:15:09] load ctx=32768 kv=q8_0 mtp=off ncmoe=23 (attempt 1)
+[18:15:52] loaded in 41.1s, VRAM 11.82 GiB
+[18:15:52] headroom 2.68 GiB -> trying ncmoe=21 (expert residency 49%)
+[18:15:53] load ctx=32768 kv=q8_0 mtp=off ncmoe=21 (attempt 2)
+[18:16:36] loaded in 41.6s, VRAM 12.73 GiB
+[18:16:36] headroom 1.77 GiB -> trying ncmoe=19 (expert residency 54%)
+[18:16:38] load ctx=32768 kv=q8_0 mtp=off ncmoe=19 (attempt 3)
+[18:17:30] loaded in 51.1s, VRAM 13.64 GiB
+[18:17:30] residency C: baseline RAM 15.16 GiB, warm fraction 0.059 of 8.48 GiB
+[18:17:33] built json prompt for ctx=32768: ~28915 tokens, codes=['KESTREL-554029', 'OSPREY-701259', 'MERLIN-800352']
+[18:20:28] mtp       ctx=  32768 kv=q8_0 mtp=off C json      | pp    45.1 t/s | tg   32.7 t/s | VRAM 13.80 GiB | needle 3/3 | PASS
+[18:20:28] built prose prompt for ctx=32768: ~28915 tokens, codes=['KESTREL-554029', 'OSPREY-701259', 'MERLIN-800352']
+[18:21:29] mtp       ctx=  32768 kv=q8_0 mtp=off C prose     | pp    47.0 t/s | tg   32.9 t/s | VRAM 13.80 GiB | needle 3/3 | PASS
+[18:21:32] load ctx=32768 kv=q8_0 mtp=draft-mtp ncmoe=23 (attempt 1)
+[18:22:19] loaded in 45.1s, VRAM 12.63 GiB
+[18:22:19] headroom 1.87 GiB -> trying ncmoe=21 (expert residency 49%)
+[18:22:20] load ctx=32768 kv=q8_0 mtp=draft-mtp ncmoe=21 (attempt 2)
+[18:23:10] loaded in 48.6s, VRAM 13.29 GiB
+[18:23:10] residency C: baseline RAM 15.16 GiB, warm fraction 0.053 of 9.39 GiB
+[18:25:46] mtp       ctx=  32768 kv=q8_0 mtp=d2  C json      | pp    40.9 t/s | tg   53.8 t/s | VRAM 13.78 GiB | needle 3/3 | PASS
+[18:26:34] mtp       ctx=  32768 kv=q8_0 mtp=d2  C prose     | pp    42.0 t/s | tg   44.8 t/s | VRAM 13.78 GiB | needle 3/3 | PASS
+[18:26:37] load ctx=32768 kv=q8_0 mtp=draft-mtp ncmoe=23 (attempt 1)
+[18:27:14] loaded in 35.6s, VRAM 12.38 GiB
+[18:27:14] headroom 2.12 GiB -> trying ncmoe=21 (expert residency 49%)
+[18:27:16] load ctx=32768 kv=q8_0 mtp=draft-mtp ncmoe=21 (attempt 2)
+[18:28:04] loaded in 46.7s, VRAM 13.29 GiB
+[18:28:04] residency C: baseline RAM 15.16 GiB, warm fraction 0.053 of 9.39 GiB
+[18:30:47] mtp       ctx=  32768 kv=q8_0 mtp=d3  C json      | pp    43.2 t/s | tg   61.0 t/s | VRAM 13.78 GiB | needle 3/3 | PASS
+[18:31:31] mtp       ctx=  32768 kv=q8_0 mtp=d3  C prose     | pp    45.1 t/s | tg   47.2 t/s | VRAM 13.79 GiB | needle 3/3 | PASS
+[18:31:34] load ctx=32768 kv=q4_0 mtp=off ncmoe=23 (attempt 1)
+[18:32:10] loaded in 34.6s, VRAM 11.63 GiB
+[18:32:10] headroom 2.87 GiB -> trying ncmoe=21 (expert residency 49%)
+[18:32:12] load ctx=32768 kv=q4_0 mtp=off ncmoe=21 (attempt 2)
+[18:32:58] loaded in 44.7s, VRAM 12.53 GiB
+[18:32:58] headroom 1.97 GiB -> trying ncmoe=19 (expert residency 54%)
+[18:32:59] load ctx=32768 kv=q4_0 mtp=off ncmoe=19 (attempt 3)
+[18:33:52] loaded in 51.1s, VRAM 13.44 GiB
+[18:33:52] residency C: baseline RAM 15.28 GiB, warm fraction 0.059 of 8.48 GiB
+[18:36:48] mtp       ctx=  32768 kv=q4_0 mtp=off C json      | pp    45.8 t/s | tg   34.4 t/s | VRAM 13.58 GiB | needle 0/3 | PASS
+[18:37:49] mtp       ctx=  32768 kv=q4_0 mtp=off C prose     | pp    45.9 t/s | tg   34.4 t/s | VRAM 13.58 GiB | needle 3/3 | PASS
+[18:37:52] load ctx=32768 kv=q4_0 mtp=draft-mtp ncmoe=23 (attempt 1)
+[18:38:32] loaded in 38.1s, VRAM 12.18 GiB
+[18:38:32] headroom 2.32 GiB -> trying ncmoe=21 (expert residency 49%)
+[18:38:33] load ctx=32768 kv=q4_0 mtp=draft-mtp ncmoe=21 (attempt 2)
+[18:39:21] loaded in 46.6s, VRAM 13.34 GiB
+[18:39:21] residency C: baseline RAM 15.14 GiB, warm fraction 0.053 of 9.39 GiB
+[18:42:10] mtp       ctx=  32768 kv=q4_0 mtp=d2  C json      | pp    42.6 t/s | tg   49.4 t/s | VRAM 13.56 GiB | needle 3/3 | PASS
+[18:42:58] mtp       ctx=  32768 kv=q4_0 mtp=d2  C prose     | pp    42.5 t/s | tg   44.4 t/s | VRAM 13.56 GiB | needle 3/3 | PASS
+[18:43:01] load ctx=32768 kv=q4_0 mtp=draft-mtp ncmoe=23 (attempt 1)
+[18:43:37] loaded in 35.1s, VRAM 12.19 GiB
+[18:43:37] headroom 2.31 GiB -> trying ncmoe=21 (expert residency 49%)
+[18:43:39] load ctx=32768 kv=q4_0 mtp=draft-mtp ncmoe=21 (attempt 2)
+[18:44:28] loaded in 47.6s, VRAM 13.09 GiB
+[18:44:28] residency C: baseline RAM 15.26 GiB, warm fraction 0.053 of 9.39 GiB
+[18:47:11] mtp       ctx=  32768 kv=q4_0 mtp=d3  C json      | pp    41.7 t/s | tg   46.1 t/s | VRAM 13.56 GiB | needle 3/3 | PASS
+[18:48:01] mtp       ctx=  32768 kv=q4_0 mtp=d3  C prose     | pp    42.9 t/s | tg   45.0 t/s | VRAM 13.56 GiB | needle 3/3 | PASS
+[18:48:04] load ctx=51200 kv=q8_0 mtp=off ncmoe=24 (attempt 1)
+[18:48:41] loaded in 35.2s, VRAM 11.61 GiB
+[18:48:41] headroom 2.89 GiB -> trying ncmoe=22 (expert residency 46%)
+[18:48:42] load ctx=51200 kv=q8_0 mtp=off ncmoe=22 (attempt 2)
+[18:49:29] loaded in 45.1s, VRAM 12.51 GiB
+[18:49:29] headroom 1.99 GiB -> trying ncmoe=20 (expert residency 51%)
+[18:49:30] load ctx=51200 kv=q8_0 mtp=off ncmoe=20 (attempt 3)
+[18:50:20] loaded in 48.6s, VRAM 13.42 GiB
+[18:50:20] residency C: baseline RAM 15.26 GiB, warm fraction 0.056 of 8.94 GiB
+[18:54:18] mtp       ctx=  51200 kv=q8_0 mtp=off C json      | pp    48.3 t/s | tg   34.4 t/s | VRAM 13.62 GiB | needle 0/3 | PASS
+[18:55:20] mtp       ctx=  51200 kv=q8_0 mtp=off C prose     | pp    45.9 t/s | tg   34.6 t/s | VRAM 13.62 GiB | needle 3/3 | PASS
+[18:55:23] load ctx=51200 kv=q8_0 mtp=draft-mtp ncmoe=24 (attempt 1)
+[18:56:03] loaded in 38.1s, VRAM 12.16 GiB
+[18:56:03] headroom 2.34 GiB -> trying ncmoe=22 (expert residency 46%)
+[18:56:04] load ctx=51200 kv=q8_0 mtp=draft-mtp ncmoe=22 (attempt 2)
+[18:56:50] loaded in 44.6s, VRAM 13.47 GiB
+[18:56:50] residency C: baseline RAM 15.26 GiB, warm fraction 0.051 of 9.84 GiB
+[19:00:47] mtp       ctx=  51200 kv=q8_0 mtp=d2  C json      | pp    42.3 t/s | tg   48.6 t/s | VRAM 13.71 GiB | needle 0/3 | PASS
+[19:01:37] mtp       ctx=  51200 kv=q8_0 mtp=d2  C prose     | pp    40.8 t/s | tg   44.3 t/s | VRAM 13.71 GiB | needle 0/3 | PASS
+[19:01:40] load ctx=51200 kv=q8_0 mtp=draft-mtp ncmoe=24 (attempt 1)
+[19:02:17] loaded in 35.2s, VRAM 12.17 GiB
+[19:02:17] headroom 2.33 GiB -> trying ncmoe=22 (expert residency 46%)
+[19:02:18] load ctx=51200 kv=q8_0 mtp=draft-mtp ncmoe=22 (attempt 2)
+[19:03:09] loaded in 49.2s, VRAM 13.07 GiB
+[19:03:09] residency C: baseline RAM 15.26 GiB, warm fraction 0.051 of 9.84 GiB
+[19:07:05] mtp       ctx=  51200 kv=q8_0 mtp=d3  C json      | pp    41.9 t/s | tg   52.7 t/s | VRAM 13.71 GiB | needle 0/3 | PASS
+[19:07:46] mtp       ctx=  51200 kv=q8_0 mtp=d3  C prose     | pp    42.2 t/s | tg   54.2 t/s | VRAM 13.71 GiB | needle 0/3 | PASS
+[19:07:49] load ctx=51200 kv=q4_0 mtp=off ncmoe=23 (attempt 1)
+[19:08:24] loaded in 34.1s, VRAM 11.75 GiB
+[19:08:24] headroom 2.75 GiB -> trying ncmoe=21 (expert residency 49%)
+[19:08:26] load ctx=51200 kv=q4_0 mtp=off ncmoe=21 (attempt 2)
+[19:09:10] loaded in 42.6s, VRAM 12.66 GiB
+[19:09:10] headroom 1.84 GiB -> trying ncmoe=19 (expert residency 54%)
+[19:09:11] load ctx=51200 kv=q4_0 mtp=off ncmoe=19 (attempt 3)
+[19:10:01] loaded in 48.1s, VRAM 13.57 GiB
+[19:10:01] residency C: baseline RAM 15.26 GiB, warm fraction 0.059 of 8.48 GiB
+[19:13:56] mtp       ctx=  51200 kv=q4_0 mtp=off C json      | pp    48.5 t/s | tg   33.7 t/s | VRAM 13.73 GiB | needle 3/3 | PASS
+[19:14:56] mtp       ctx=  51200 kv=q4_0 mtp=off C prose     | pp    46.9 t/s | tg   35.4 t/s | VRAM 13.73 GiB | needle 0/3 | PASS
+[19:14:59] load ctx=51200 kv=q4_0 mtp=draft-mtp ncmoe=23 (attempt 1)
+[19:15:40] loaded in 39.2s, VRAM 12.31 GiB
+[19:15:40] headroom 2.19 GiB -> trying ncmoe=21 (expert residency 49%)
+[19:15:41] load ctx=51200 kv=q4_0 mtp=draft-mtp ncmoe=21 (attempt 2)
+[19:16:31] loaded in 48.2s, VRAM 13.22 GiB
+[19:16:31] residency C: baseline RAM 15.15 GiB, warm fraction 0.053 of 9.39 GiB
+[19:20:22] mtp       ctx=  51200 kv=q4_0 mtp=d2  C json      | pp    44.1 t/s | tg   51.5 t/s | VRAM 13.82 GiB | needle 3/3 | PASS
+[19:21:04] mtp       ctx=  51200 kv=q4_0 mtp=d2  C prose     | pp    46.9 t/s | tg   52.1 t/s | VRAM 13.82 GiB | needle 0/3 | PASS
+[19:21:07] load ctx=51200 kv=q4_0 mtp=draft-mtp ncmoe=23 (attempt 1)
+[19:21:34] loaded in 25.5s, VRAM 12.31 GiB
+[19:21:34] headroom 2.19 GiB -> trying ncmoe=21 (expert residency 49%)
+[19:21:36] load ctx=51200 kv=q4_0 mtp=draft-mtp ncmoe=21 (attempt 2)
+[19:22:23] loaded in 45.6s, VRAM 13.22 GiB
+[19:22:23] residency C: baseline RAM 15.27 GiB, warm fraction 0.053 of 9.39 GiB
+[19:26:09] mtp       ctx=  51200 kv=q4_0 mtp=d3  C json      | pp    42.8 t/s | tg   56.4 t/s | VRAM 13.82 GiB | needle 3/3 | PASS
+[19:26:49] mtp       ctx=  51200 kv=q4_0 mtp=d3  C prose     | pp    41.2 t/s | tg   54.3 t/s | VRAM 13.82 GiB | needle 0/3 | PASS
+[19:26:52] load ctx=102400 kv=q8_0 mtp=off ncmoe=25 (attempt 1)
+[19:27:27] loaded in 33.6s, VRAM 11.81 GiB
+[19:27:27] headroom 2.69 GiB -> trying ncmoe=23 (expert residency 44%)
+[19:27:28] load ctx=102400 kv=q8_0 mtp=off ncmoe=23 (attempt 2)
+[19:28:11] loaded in 41.0s, VRAM 12.72 GiB
+[19:28:11] headroom 1.78 GiB -> trying ncmoe=21 (expert residency 49%)
+[19:28:12] load ctx=102400 kv=q8_0 mtp=off ncmoe=21 (attempt 3)
+[19:29:01] loaded in 47.1s, VRAM 13.63 GiB
+[19:29:01] residency C: baseline RAM 15.13 GiB, warm fraction 0.053 of 9.39 GiB
+[19:36:06] mtp       ctx= 102400 kv=q8_0 mtp=off C json      | pp    42.5 t/s | tg   32.4 t/s | VRAM 13.92 GiB | needle 3/3 | PASS
+[19:37:12] mtp       ctx= 102400 kv=q8_0 mtp=off C prose     | pp    42.2 t/s | tg   32.4 t/s | VRAM 13.92 GiB | needle 3/3 | PASS
+[19:37:15] load ctx=102400 kv=q8_0 mtp=draft-mtp ncmoe=25 (attempt 1)
+[19:37:55] loaded in 39.1s, VRAM 12.37 GiB
+[19:37:55] headroom 2.13 GiB -> trying ncmoe=23 (expert residency 44%)
+[19:37:57] load ctx=102400 kv=q8_0 mtp=draft-mtp ncmoe=23 (attempt 2)
+[19:38:43] loaded in 44.6s, VRAM 13.48 GiB
+[19:38:43] residency C: baseline RAM 15.13 GiB, warm fraction 0.049 of 10.30 GiB
+[19:46:00] mtp       ctx= 102400 kv=q8_0 mtp=d2  C json      | pp    39.2 t/s | tg   47.2 t/s | VRAM 14.31 GiB | needle 3/3 | PASS
+[19:46:51] mtp       ctx= 102400 kv=q8_0 mtp=d2  C prose     | pp    36.9 t/s | tg   42.3 t/s | VRAM 14.31 GiB | needle 3/3 | PASS
+[19:46:54] load ctx=102400 kv=q8_0 mtp=draft-mtp ncmoe=25 (attempt 1)
+[19:47:29] loaded in 33.1s, VRAM 12.38 GiB
+[19:47:29] headroom 2.12 GiB -> trying ncmoe=23 (expert residency 44%)
+[19:47:30] load ctx=102400 kv=q8_0 mtp=draft-mtp ncmoe=23 (attempt 2)
+[19:48:17] loaded in 44.6s, VRAM 13.28 GiB
+[19:48:17] residency C: baseline RAM 15.14 GiB, warm fraction 0.049 of 10.30 GiB
+[19:55:34] mtp       ctx= 102400 kv=q8_0 mtp=d3  C json      | pp    36.6 t/s | tg   49.2 t/s | VRAM 14.31 GiB | needle 3/3 | PASS
+[19:56:22] mtp       ctx= 102400 kv=q8_0 mtp=d3  C prose     | pp    37.8 t/s | tg   45.5 t/s | VRAM 14.31 GiB | needle 3/3 | PASS
+[19:56:25] load ctx=102400 kv=q4_0 mtp=off ncmoe=24 (attempt 1)
+[19:57:04] loaded in 37.6s, VRAM 11.66 GiB
+[19:57:04] headroom 2.84 GiB -> trying ncmoe=22 (expert residency 46%)
+[19:57:05] load ctx=102400 kv=q4_0 mtp=off ncmoe=22 (attempt 2)
+[19:57:52] loaded in 44.6s, VRAM 12.57 GiB
+[19:57:52] headroom 1.93 GiB -> trying ncmoe=20 (expert residency 51%)
+[19:57:53] load ctx=102400 kv=q4_0 mtp=off ncmoe=20 (attempt 3)
+[19:58:43] loaded in 48.2s, VRAM 13.47 GiB
+[19:58:43] residency C: baseline RAM 15.22 GiB, warm fraction 0.056 of 8.94 GiB
+[20:05:44] mtp       ctx= 102400 kv=q4_0 mtp=off C json      | pp    46.3 t/s | tg   33.1 t/s | VRAM 13.67 GiB | needle 3/3 | PASS
+[20:06:47] mtp       ctx= 102400 kv=q4_0 mtp=off C prose     | pp    46.1 t/s | tg   33.8 t/s | VRAM 13.67 GiB | needle 3/3 | PASS
+[20:06:50] load ctx=102400 kv=q4_0 mtp=draft-mtp ncmoe=24 (attempt 1)
+[20:07:29] loaded in 37.6s, VRAM 12.22 GiB
+[20:07:29] headroom 2.28 GiB -> trying ncmoe=22 (expert residency 46%)
+[20:07:30] load ctx=102400 kv=q4_0 mtp=draft-mtp ncmoe=22 (attempt 2)
+[20:08:16] loaded in 44.6s, VRAM 13.67 GiB
+[20:08:16] residency C: baseline RAM 15.27 GiB, warm fraction 0.051 of 9.84 GiB
+[20:15:28] mtp       ctx= 102400 kv=q4_0 mtp=d2  C json      | pp    36.7 t/s | tg   44.7 t/s | VRAM 14.07 GiB | needle 3/3 | PASS
+[20:16:16] mtp       ctx= 102400 kv=q4_0 mtp=d2  C prose     | pp    42.5 t/s | tg   44.2 t/s | VRAM 14.07 GiB | needle 3/3 | PASS
+[20:16:20] load ctx=102400 kv=q4_0 mtp=draft-mtp ncmoe=24 (attempt 1)
+[20:17:03] loaded in 42.1s, VRAM 12.83 GiB
+[20:17:03] headroom 1.67 GiB -> trying ncmoe=22 (expert residency 46%)
+[20:17:05] load ctx=102400 kv=q4_0 mtp=draft-mtp ncmoe=22 (attempt 2)
+[20:17:50] loaded in 44.1s, VRAM 13.61 GiB
+[20:17:50] residency C: baseline RAM 15.18 GiB, warm fraction 0.051 of 9.84 GiB
+[20:25:03] mtp       ctx= 102400 kv=q4_0 mtp=d3  C json      | pp    39.7 t/s | tg   61.1 t/s | VRAM 14.07 GiB | needle 3/3 | PASS
+[20:25:48] mtp       ctx= 102400 kv=q4_0 mtp=d3  C prose     | pp    42.1 t/s | tg   42.0 t/s | VRAM 14.07 GiB | needle 0/3 | PASS
+[20:25:51] load ctx=153600 kv=q8_0 mtp=off ncmoe=26 (attempt 1)
+[20:26:30] loaded in 37.1s, VRAM 12.02 GiB
+[20:26:30] headroom 2.48 GiB -> trying ncmoe=24 (expert residency 41%)
+[20:26:31] load ctx=153600 kv=q8_0 mtp=off ncmoe=24 (attempt 2)
+[20:27:16] loaded in 43.6s, VRAM 12.93 GiB
+[20:27:16] headroom 1.57 GiB -> trying ncmoe=22 (expert residency 46%)
+[20:27:18] load ctx=153600 kv=q8_0 mtp=off ncmoe=22 (attempt 3)
+[20:28:02] loaded in 43.1s, VRAM 13.84 GiB
+[20:28:02] residency C: baseline RAM 15.13 GiB, warm fraction 0.051 of 9.84 GiB
+[20:28:05] built json prompt for ctx=153600: ~137664 tokens, codes=['KESTREL-199149', 'OSPREY-895607', 'MERLIN-941462']
+[21:27:02] mtp       ctx= 153600 kv=q8_0 mtp=off C json      | pp    35.6 t/s | tg   28.2 t/s | VRAM 13.95 GiB | needle 3/3 | PASS
+[21:27:02] built prose prompt for ctx=153600: ~137664 tokens, codes=['KESTREL-199149', 'OSPREY-895607', 'MERLIN-941462']
+[21:28:47] mtp       ctx= 153600 kv=q8_0 mtp=off C prose     | pp    38.2 t/s | tg   26.9 t/s | VRAM 13.95 GiB | needle 3/3 | PASS
+[21:28:50] load ctx=153600 kv=q8_0 mtp=draft-mtp ncmoe=26 (attempt 1)
+[21:29:38] loaded in 46.6s, VRAM 12.58 GiB
+[21:29:38] headroom 1.92 GiB -> trying ncmoe=24 (expert residency 41%)
+[21:29:39] load ctx=153600 kv=q8_0 mtp=draft-mtp ncmoe=24 (attempt 2)
+[21:30:25] loaded in 44.1s, VRAM 13.69 GiB
+[21:30:25] residency C: baseline RAM 15.17 GiB, warm fraction 0.047 of 10.75 GiB

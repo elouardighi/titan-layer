@@ -1,0 +1,36 @@
+----------------------------------------
+Exception occurred during processing of request from ('192.168.0.82', 62365)
+Traceback (most recent call last):
+  File "C:\Users\SAKISAKI\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\SAKISAKI\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\SAKISAKI\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\SAKISAKI\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\SAKISAKI\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\SAKISAKI\TITAN AI MODUL\scripts\bench_monitor.py", line 708, in do_GET
+    if path in ("/", "/index.html"):
+       ^^^^
+NameError: name 'path' is not defined. Did you mean: 'self.path'?
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 62366)
+Traceback (most recent call last):
+  File "C:\Users\SAKISAKI\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\SAKISAKI\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\SAKISAKI\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\SAKISAKI\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\SAKISAKI\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\SAKISAKI\TITAN AI MODUL\scripts\bench_monitor.py", line 708, in do_GET
+    if path in ("/", "/index.html"):
+       ^^^^
+NameError: name 'path' is not defined. Did you mean: 'self.path'?
+----------------------------------------

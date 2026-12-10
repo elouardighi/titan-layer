@@ -1,0 +1,61 @@
+[01:37:48] loaded CAND3-n23ub1024bs ncmoe=23 ub=1024 bs=True loadVRAM=12.76 served=102400
+[01:38:00] warm100 done rate=1166.29 MB/s
+[01:38:41] ROW CAND3-n23ub1024bs  p1 retrieval1 retrieval pp=232.51 tg=43.7 acc=70.0 vramP=13.709 vramD=14.963 pages=53011.9 needle=3
+[01:39:03] ROW CAND3-n23ub1024bs  p1 retrieval2 retrieval pp=391.85 tg=40.07 acc=66.1 vramP=13.709 vramD=14.956 pages=19846.6 needle=3
+[01:39:16] ROW CAND3-n23ub1024bs  p1 json1  json      pp=277.08 tg=58.59 acc=88.4 vramP=13.711 vramD=14.942 pages=16449.4 needle=3
+[01:39:28] ROW CAND3-n23ub1024bs  p1 json2  json      pp=386.96 tg=57.71 acc=79.8 vramP=13.711 vramD=14.947 pages=16098.9 needle=3
+[01:39:41] ROW CAND3-n23ub1024bs  p1 prose1 prose     pp=368.56 tg=48.5 acc=68.2 vramP=13.711 vramD=14.963 pages=5493.3 needle=0
+[01:39:56] ROW CAND3-n23ub1024bs  p1 prose2 prose     pp=399.03 tg=36.9 acc=48.4 vramP=13.711 vramD=14.939 pages=5675.3 needle=3
+[01:40:17] ROW CAND3-n23ub1024bs  p2 retrieval1 retrieval pp=391.01 tg=48.23 acc=66.1 vramP=13.711 vramD=14.953 pages=8553.3 needle=3
+[01:40:35] ROW CAND3-n23ub1024bs  p2 retrieval2 retrieval pp=480.44 tg=56.37 acc=77.2 vramP=13.711 vramD=14.93 pages=12223.6 needle=3
+[01:40:46] ROW CAND3-n23ub1024bs  p2 json1  json      pp=406.7 tg=62.86 acc=91.0 vramP=13.713 vramD=14.932 pages=1139.2 needle=3
+[01:40:57] ROW CAND3-n23ub1024bs  p2 json2  json      pp=407.23 tg=59.47 acc=86.2 vramP=13.713 vramD=14.948 pages=1410.9 needle=3
+[01:41:12] ROW CAND3-n23ub1024bs  p2 prose1 prose     pp=397.59 tg=35.78 acc=42.2 vramP=13.713 vramD=14.976 pages=5245.4 needle=3
+[01:41:27] ROW CAND3-n23ub1024bs  p2 prose2 prose     pp=407.18 tg=37.36 acc=45.5 vramP=13.713 vramD=14.945 pages=6371.8 needle=3
+[01:41:45] ROW CAND3-n23ub1024bs  p3 retrieval1 retrieval pp=480.71 tg=58.38 acc=77.2 vramP=13.713 vramD=14.937 pages=11041.5 needle=3
+[01:42:03] ROW CAND3-n23ub1024bs  p3 retrieval2 retrieval pp=464.67 tg=57.83 acc=77.2 vramP=13.713 vramD=14.937 pages=6107.1 needle=3
+[01:42:14] ROW CAND3-n23ub1024bs  p3 json1  json      pp=391.13 tg=63.66 acc=91.8 vramP=13.713 vramD=14.937 pages=1985.6 needle=3
+[01:42:24] ROW CAND3-n23ub1024bs  p3 json2  json      pp=409.45 tg=62.99 acc=88.1 vramP=13.713 vramD=14.925 pages=1110.4 needle=3
+[01:42:37] ROW CAND3-n23ub1024bs  p3 prose1 prose     pp=416.5 tg=42.87 acc=53.4 vramP=13.713 vramD=14.925 pages=3388.3 needle=3
+[01:42:49] ROW CAND3-n23ub1024bs  p3 prose2 prose     pp=417.49 tg=51.24 acc=66.4 vramP=13.713 vramD=14.925 pages=2938.7 needle=0
+[01:44:04] loaded CAND4-n22ub512bs ncmoe=22 ub=512 bs=True loadVRAM=13.74 served=102400
+[01:44:13] warm100 done rate=1236.96 MB/s
+[01:45:04] ROW CAND4-n22ub512bs   p1 retrieval1 retrieval pp=179.51 tg=52.33 acc=78.6 vramP=13.826 vramD=15.013 pages=43168.0 needle=3
+[01:45:32] ROW CAND4-n22ub512bs   p1 retrieval2 retrieval pp=291.49 tg=60.66 acc=78.6 vramP=13.828 vramD=15.015 pages=4066.1 needle=3
+[01:45:45] ROW CAND4-n22ub512bs   p1 json1  json      pp=235.37 tg=68.63 acc=94.9 vramP=13.828 vramD=15.015 pages=17649.7 needle=3
+[01:45:58] ROW CAND4-n22ub512bs   p1 json2  json      pp=259.61 tg=69.85 acc=97.7 vramP=13.828 vramD=15.05 pages=2796.2 needle=3
+[01:46:12] ROW CAND4-n22ub512bs   p1 prose1 prose     pp=239.43 tg=51.57 acc=62.1 vramP=13.828 vramD=15.036 pages=2236.5 needle=0
+[01:46:26] ROW CAND4-n22ub512bs   p1 prose2 prose     pp=251.83 tg=57.42 acc=72.6 vramP=13.828 vramD=15.032 pages=626.8 needle=0
+[01:46:54] ROW CAND4-n22ub512bs   p2 retrieval1 retrieval pp=299.33 tg=60.66 acc=78.6 vramP=13.828 vramD=15.032 pages=256.0 needle=3
+[01:47:22] ROW CAND4-n22ub512bs   p2 retrieval2 retrieval pp=300.07 tg=60.43 acc=78.6 vramP=13.828 vramD=15.047 pages=3571.4 needle=3
+[01:47:34] ROW CAND4-n22ub512bs   p2 json1  json      pp=260.13 tg=71.06 acc=96.7 vramP=13.828 vramD=15.047 pages=5061.6 needle=3
+[01:47:47] ROW CAND4-n22ub512bs   p2 json2  json      pp=256.9 tg=59.13 acc=84.4 vramP=13.828 vramD=15.093 pages=3163.9 needle=3
+[01:48:01] ROW CAND4-n22ub512bs   p2 prose1 prose     pp=254.51 tg=54.42 acc=69.9 vramP=13.828 vramD=15.068 pages=2659.7 needle=0
+[01:48:14] ROW CAND4-n22ub512bs   p2 prose2 prose     pp=251.29 tg=68.56 acc=97.4 vramP=13.828 vramD=15.053 pages=1524.3 needle=1
+[01:48:41] ROW CAND4-n22ub512bs   p3 retrieval1 retrieval pp=299.76 tg=60.37 acc=78.6 vramP=13.828 vramD=15.053 pages=652.0 needle=3
+[01:49:10] ROW CAND4-n22ub512bs   p3 retrieval2 retrieval pp=294.32 tg=58.21 acc=78.6 vramP=13.828 vramD=15.053 pages=39545.9 needle=3
+[01:49:23] ROW CAND4-n22ub512bs   p3 json1  json      pp=251.28 tg=57.66 acc=79.4 vramP=13.828 vramD=15.053 pages=5648.3 needle=3
+[01:49:36] ROW CAND4-n22ub512bs   p3 json2  json      pp=245.07 tg=70.41 acc=94.9 vramP=13.828 vramD=15.053 pages=23348.3 needle=3
+[01:49:52] ROW CAND4-n22ub512bs   p3 prose1 prose     pp=250.19 tg=44.15 acc=56.0 vramP=13.828 vramD=15.053 pages=3152.9 needle=3
+[01:50:05] ROW CAND4-n22ub512bs   p3 prose2 prose     pp=254.27 tg=58.83 acc=75.7 vramP=13.828 vramD=15.053 pages=2487.6 needle=0
+[01:50:07] VERIFY34 DONE
+=== CAND3/CAND4 N=3 SUMMARY (vs locked BASE) ===
+BASE locked: r2pp=298.06 mean-tg=52.33 peakP=13.83 peakD=14.82
+--- CAND3-n23ub1024bs (ncmoe=23 d3 ub=1024 bs=True) runs=18 ---
+  retrieval1 pp=391.01 [232.51..480.71]  tg=48.23 [43.7..58.38]  acc=70.0 [66.1..77.2]  ttft=20.51s
+  retrieval2 pp=464.67 [391.85..480.44]  tg=56.37 [40.07..57.83]  acc=77.2 [66.1..77.2]  ttft=17.25s
+  json1  pp=391.13 [277.08..406.7]  tg=62.86 [58.59..63.66]  acc=91.0 [88.4..91.8]  ttft=4.4s
+  json2  pp=407.23 [386.96..409.45]  tg=59.47 [57.71..62.99]  acc=86.2 [79.8..88.1]  ttft=4.23s
+  prose1 pp=397.59 [368.56..416.5]  tg=42.87 [35.78..48.5]  acc=53.4 [42.2..68.2]  ttft=4.23s
+  prose2 pp=407.18 [399.03..417.49]  tg=37.36 [36.9..51.24]  acc=48.4 [45.5..66.4]  ttft=4.13s
+  peakVRAM proc=13.71 GiB  dedicated=14.98 GiB
+--- CAND4-n22ub512bs (ncmoe=22 d3 ub=512 bs=True) runs=18 ---
+  retrieval1 pp=299.33 [179.51..299.76]  tg=60.37 [52.33..60.66]  acc=78.6 [78.6..78.6]  ttft=26.78s
+  retrieval2 pp=294.32 [291.49..300.07]  tg=60.43 [58.21..60.66]  acc=78.6 [78.6..78.6]  ttft=27.23s
+  json1  pp=251.28 [235.37..260.13]  tg=68.63 [57.66..71.06]  acc=94.9 [79.4..96.7]  ttft=6.84s
+  json2  pp=256.9 [245.07..259.61]  tg=69.85 [59.13..70.41]  acc=94.9 [84.4..97.7]  ttft=6.69s
+  prose1 pp=250.19 [239.43..254.51]  tg=51.57 [44.15..54.42]  acc=62.1 [56.0..69.9]  ttft=6.69s
+  prose2 pp=251.83 [251.29..254.27]  tg=58.83 [57.42..68.56]  acc=75.7 [72.6..97.4]  ttft=6.64s
+  peakVRAM proc=13.83 GiB  dedicated=15.09 GiB
+CAND3-n23ub1024bs: peakP=13.71 peakD=14.98 r2pp_med=464.67 mean-tg=51.79 -> VRAM FAIL  r2pp>=460 OK  mean-tg>=55 FAIL => keep
+CAND4-n22ub512bs: peakP=13.83 peakD=15.09 r2pp_med=294.32 mean-tg=61.86 -> VRAM FAIL  mean-tg>=55 OK  r2pp>=290 OK => keep

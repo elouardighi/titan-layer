@@ -1,0 +1,20 @@
+=== CAND3/CAND4 N=3 SUMMARY (vs locked BASE) ===
+BASE locked: r2pp=298.06 mean-tg=52.33 peakP=13.83 peakD=14.82
+--- CAND3-n23ub1024bs (ncmoe=23 d3 ub=1024 bs=True) runs=18 ---
+  retrieval1 pp=391.01 [232.51..480.71]  tg=48.23 [43.7..58.38]  acc=70.0 [66.1..77.2]  ttft=20.51s
+  retrieval2 pp=464.67 [391.85..480.44]  tg=56.37 [40.07..57.83]  acc=77.2 [66.1..77.2]  ttft=17.25s
+  json1  pp=391.13 [277.08..406.7]  tg=62.86 [58.59..63.66]  acc=91.0 [88.4..91.8]  ttft=4.4s
+  json2  pp=407.23 [386.96..409.45]  tg=59.47 [57.71..62.99]  acc=86.2 [79.8..88.1]  ttft=4.23s
+  prose1 pp=397.59 [368.56..416.5]  tg=42.87 [35.78..48.5]  acc=53.4 [42.2..68.2]  ttft=4.23s
+  prose2 pp=407.18 [399.03..417.49]  tg=37.36 [36.9..51.24]  acc=48.4 [45.5..66.4]  ttft=4.13s
+  peakVRAM proc=13.71 GiB  dedicated=14.98 GiB
+--- CAND4-n22ub512bs (ncmoe=22 d3 ub=512 bs=True) runs=18 ---
+  retrieval1 pp=299.33 [179.51..299.76]  tg=60.37 [52.33..60.66]  acc=78.6 [78.6..78.6]  ttft=26.78s
+  retrieval2 pp=294.32 [291.49..300.07]  tg=60.43 [58.21..60.66]  acc=78.6 [78.6..78.6]  ttft=27.23s
+  json1  pp=251.28 [235.37..260.13]  tg=68.63 [57.66..71.06]  acc=94.9 [79.4..96.7]  ttft=6.84s
+  json2  pp=256.9 [245.07..259.61]  tg=69.85 [59.13..70.41]  acc=94.9 [84.4..97.7]  ttft=6.69s
+  prose1 pp=250.19 [239.43..254.51]  tg=51.57 [44.15..54.42]  acc=62.1 [56.0..69.9]  ttft=6.69s
+  prose2 pp=251.83 [251.29..254.27]  tg=58.83 [57.42..68.56]  acc=75.7 [72.6..97.4]  ttft=6.64s
+  peakVRAM proc=13.83 GiB  dedicated=15.09 GiB
+CAND3-n23ub1024bs: peakP=13.71 peakD=14.98 r2pp_med=464.67 mean-tg=51.79 -> VRAM FAIL  r2pp>=460 OK  mean-tg>=55 FAIL => keep
+CAND4-n22ub512bs: peakP=13.83 peakD=15.09 r2pp_med=294.32 mean-tg=61.86 -> VRAM FAIL  mean-tg>=55 OK  r2pp>=290 OK => keep

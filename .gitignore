@@ -1,0 +1,28 @@
+# TITAN LAYER - do not commit models, binaries, caches or secrets
+*.gguf
+*.gguf.part
+models/
+vendor/
+littlebit/.venv/
+web/node_modules/
+web/dist/
+build/
+dist/
+__pycache__/
+*.pyc
+*.key
+data/bench/monitor.key
+data/bench/monitor.console.log
+data/bench/monitor.supervisor.log
+data/logs/
+data/*.db
+data/*.sqlite*
+*.db-journal
+TITAN LAYER.exe
+screenshot.jpeg
+*.png
+
+# local runtime db / wal
+data/titan.db
+data/titan.db-wal
+data/titan.db-shm

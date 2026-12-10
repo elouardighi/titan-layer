@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'"
+    />
+    <meta name="color-scheme" content="dark" />
+    <title>Titan Launcher</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-accent="gold">
+    <div class="ambient" aria-hidden="true">
+      <div class="ambient-orb ambient-orb-a"></div>
+      <div class="ambient-orb ambient-orb-b"></div>
+      <div class="ambient-grid"></div>
+      <div class="ambient-noise"></div>
+    </div>
+
+    <div class="app">
+      <header class="titlebar">
+        <div class="titlebar-brand">
+          <span class="titlebar-mark" id="titleMark"></span>
+          <span class="titlebar-word">TITAN <em>LAUNCHER</em></span>
+        </div>
+        <div class="titlebar-center">
+          <span class="live-pill" id="titleStatus"><span class="status-dot"></span> Starting…</span>
+          <span class="saved-pill" id="saveState"></span>
+        </div>
+        <div class="window-controls">
+          <button class="win-btn" data-action="win:minimize" title="Minimize" aria-label="Minimize">
+            <svg viewBox="0 0 16 16"><path d="M3 8h10" /></svg>
+          </button>
+          <button class="win-btn" data-action="win:maximize" title="Maximize" aria-label="Maximize" id="maxBtn">
+            <svg viewBox="0 0 16 16" class="max-icon"><rect x="3.5" y="3.5" width="9" height="9" rx="1" /></svg>
+            <svg viewBox="0 0 16 16" class="restore-icon"><rect x="3" y="5" width="8" height="8" rx="1" /><path d="M6 5V3.5h6.5V10H11" /></svg>
+          </button>
+          <button class="win-btn win-close" data-action="win:close" title="Close" aria-label="Close">
+            <svg viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="shell">
+        <aside class="sidebar">
+          <div class="brand">
+            <div class="brand-mark" id="brandMark"></div>
+            <div class="brand-text">
+              <strong>TITAN</strong>
+              <span>LAUNCHER</span>
+            </div>
+          </div>
+
+          <nav class="nav" id="nav" aria-label="Sections">
+            <div class="nav-group">
+              <div class="nav-label">Play</div>
+              <button class="nav-item" data-nav="overview" data-action="nav" data-page="overview"><span class="nav-ico"></span><span class="nav-text">Overview</span></button>
+              <button class="nav-item" data-nav="setup" data-action="nav" data-page="setup"><span class="nav-ico"></span><span class="nav-text">Setup &amp; paths</span></button>
+            </div>
+            <div class="nav-group">
+              <div class="nav-label">Tune</div>
+              <button class="nav-item" data-nav="performance" data-action="nav" data-page="performance"><span class="nav-ico"></span><span class="nav-text">Performance</span></button>
+              <button class="nav-item" data-nav="input" data-action="nav" data-page="input"><span class="nav-ico"></span><span class="nav-text">Input &amp; audio</span></button>
+            </div>
+            <div class="nav-group">
+              <div class="nav-label">Utility</div>
+              <button class="nav-item" data-nav="tools" data-action="nav" data-page="tools"><span class="nav-ico"></span><span class="nav-text">Tools</span></button>
+              <button class="nav-item" data-nav="logs" data-action="nav" data-page="logs"><span class="nav-ico"></span><span class="nav-text">Logs</span></button>
+            </div>
+            <div class="nav-group">
+              <div class="nav-label">System</div>
+              <button class="nav-item" data-nav="settings" data-action="nav" data-page="settings"><span class="nav-ico"></span><span class="nav-text">Settings</span></button>
+            </div>
+          </nav>
+
+          <div class="sidebar-foot">
+            <button class="sys-card" data-action="nav" data-page="setup">
+              <span class="sys-dot" id="sysDot"></span>
+              <span class="sys-copy">
+                <strong id="sysLabel">Checking install…</strong>
+                <span id="sysSub">bin\larp.exe</span>
+              </span>
+              <span class="sys-arrow"></span>
+            </button>
+            <div class="sidebar-meta">
+              <span id="appVersion">v1.0.0</span>
+              <span class="meta-sep"></span>
+              <button class="link-btn" data-action="about">About</button>
+            </div>
+          </div>
+        </aside>
+
+        <main class="view" id="view" tabindex="-1"></main>
+      </div>
+    </div>
+
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+    <div class="modal-layer" id="modalRoot"></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

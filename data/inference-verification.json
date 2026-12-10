@@ -1,0 +1,78 @@
+{
+ "checks": [
+  {
+   "check": "greedy decoding is deterministic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "logits are finite and confident on a factual continuation",
+   "ok": true,
+   "detail": "mean logprob -0.817847060970962"
+  },
+  {
+   "check": "output is not degenerate",
+   "ok": true,
+   "detail": "trigram repetition 0.00"
+  },
+  {
+   "check": "streaming matches non-streaming",
+   "ok": true,
+   "detail": "157 vs 157 chars"
+  },
+  {
+   "check": "16K prompt ingested",
+   "ok": true,
+   "detail": "16404 tokens"
+  },
+  {
+   "check": "secret from the earliest context is retrievable",
+   "ok": true,
+   "detail": "answer: 'KESTREL-915965'"
+  },
+  {
+   "check": "long-context decode produced tokens",
+   "ok": true,
+   "detail": "44.53 tok/s"
+  }
+ ],
+ "passed": true,
+ "results": {
+  "greedy": {
+   "text": "\n\n<think>\n\n</think>\n\nA mixture-of-experts layer dynamically routes each input to a subset of specialized sub-networks (experts) and combines their outputs to",
+   "hash": "e8973dd69a49eb2d",
+   "tokens": 32,
+   "tps": 12.465859629595077
+  },
+  "mean_logprob": -0.817847060970962,
+  "logprob_text": " it ensures that:\nA. All transactions are committed before they are written to",
+  "repetition_score": 0.0,
+  "stream_text": "\n\n<think>\n\n</think>\n\nA mixture-of-experts layer dynamically routes each input to a subset of specialized sub-networks (experts) and combines their outputs to",
+  "context": {
+   "config_id": "verify",
+   "phase": "context",
+   "ctx_target": 16384,
+   "prompt_tokens": 16404,
+   "generated_tokens": 11,
+   "prefill_tps": 422.53649554659825,
+   "decode_tps": 44.53470143936155,
+   "ttft_ms": 38822.682,
+   "total_s": 39.08962559700012,
+   "peak_vram": 0,
+   "peak_ram_used": 0,
+   "peak_disk_read_bps": 0.0,
+   "kv_mib": 0.0,
+   "nvme_read_bytes": 0,
+   "cache_hit_rate": 1.0,
+   "output": " KESTREL-915965",
+   "output_hash": "731a47e61abc34aa",
+   "needle_ok": true,
+   "ok": true,
+   "error": "",
+   "ts": 1796503922.952647,
+   "secret": "KESTREL-915965",
+   "prompt_tokens_measured": 16368
+  }
+ },
+ "timestamp": 1796503962.04673
+}
