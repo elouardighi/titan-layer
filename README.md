@@ -121,15 +121,31 @@ around it**, all measured on this machine:
 
 ---
 
-## 🚀 Quick start
+## 🚀 Quick start — step by step
 
+**Path A — release exe (fastest):**
+1. Download `TITAN.LAYER.exe` from the **[v1.0 release](https://github.com/elouardighi/titan-layer/releases/tag/v1.0)** into a folder (e.g. `C:\TITAN\`).
+2. Double-click it — a console opens and the dashboard starts. Keep it open.
+3. Open [http://127.0.0.1:1234](http://127.0.0.1:1234) → **Models**.
+4. Get the model: **Download new models → Qwen4-35B-A3B UD-Q4_K_M → Download**
+   (live progress, auto-resume) — or drop both shards from
+   [huggingface.co/unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF)
+   into `<exe folder>\models\titan\`.
+5. **Installed models → Qwen4 shard → Use** (marks it active permanently).
+6. Leave **Context 102,400** + the **★ Best context+speed** preset → **Load model**
+   (auto-warms all experts, ~10–20 s; BRAIN page shows it filling).
+7. **Chat tab** → send `Reply with exactly: TITAN_OK` → answers `TITAN_OK`.
+   First reply is slower (cold tax) — that's normal.
+
+**Path B — from git:**
 ```powershell
-# 1) Put Qwen4-35B-A3B UD-Q4_K_M (split GGUF) in models/titan/ and select it
-#    on the Models page (llama-server ships in vendor/llama.cpp/b13016).
-# 2) Run the gateway — defaults already carry the tuned profile + auto-warm:
-python titan.py serve --host 127.0.0.1 --port 1234
-# 3) Open http://127.0.0.1:1234  ->  Models -> Load model
+git clone https://github.com/elouardighi/titan-layer.git; cd titan-layer
+pip install -r requirements.txt
+cd web; npm install; npm run build; cd ..
+python titan.py serve --host 127.0.0.1 --port 1234   # then Path A steps 3–7
 ```
+
+Full walkthrough + troubleshooting: **[REPRODUCE.md §6](REPRODUCE.md#6-step-by-step-from-zero-to-running-exe-or-git)**
 
 **Tuned on:** RX 7800 XT 16 GB · Ryzen 7 8700F · 16 GB DDR5 · PCIe NVMe.
 Every flag, gate, and raw result: **[REPRODUCE.md](REPRODUCE.md)**

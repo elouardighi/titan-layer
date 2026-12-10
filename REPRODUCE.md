@@ -205,7 +205,84 @@ that's why `--parallel 1` is mandatory with MTP on.
 - `--spec-draft-mtp-vocab` does **not** exist in b13016. `--moe-cache-mib`
   exists but duplicates mmap page cache in VRAM — skipped on 16 GB RAM.
 
-## 6. Re-run it yourself
+## 6. Step-by-step: from zero to running (exe or git)
+
+You need: Windows 10/11 x64, ~40 GB free disk (model) + ~2 GB (app),
+and a Vulkan GPU. The model file is **not** in this repo (too large for Git) —
+you download it in step 3 below either way.
+
+### Path A — release exe (fastest, no build)
+
+```powershell
+# 1) Download the release asset (TITAN.LAYER.exe) from
+#    https://github.com/elouardighi/titan-layer/releases/tag/v1.0
+#    Put it in a folder, e.g. C:\TITAN\
+mkdir C:\TITAN; cd C:\TITAN
+# 2) Double-click TITAN.LAYER.exe
+#    -> a console opens and the dashboard starts. Keep that window open.
+# 3) Open http://127.0.0.1:1234  ->  Models page
+# 4) Get the model (pick ONE):
+#    a) Models -> "Download new models" -> Qwen4-35B-A3B UD-Q4_K_M -> Download
+#       (shows live progress/speed; resumes automatically), or
+#    b) manually download both shards from
+#       https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF
+#       (Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf  ~22 GB + shard 2 ~11 GB)
+#       into  <exe folder>\models\titan\
+# 5) On the Models page: Installed models -> your Qwen4 shard -> "Use"
+#    (marks it active; persists across restarts in active-model.txt)
+# 6) Leave Context=102,400, Saved profile = ★ Best context+speed preset,
+#    press "Load model". The gateway auto-warms all experts (~10-20 s).
+#    BRAIN page shows VRAM/RAM going green; engine badge must say "ready".
+# 7) Test: Chat tab -> send "Reply with exactly: TITAN_OK"
+#    -> answers TITAN_OK.  (First reply is slower — that's the cold tax.)
+```
+
+### Path B — from git (build it yourself)
+
+```powershell
+# Prerequisites: Python 3.12+, Node 18+, Git
+git clone https://github.com/elouardighi/titan-layer.git
+cd titan-layer
+pip install -r requirements.txt
+cd web; npm install; npm run build; cd ..
+# llama.cpp binaries ship in vendor/llama.cpp/b13016/ (Vulkan build).
+# If missing, drop a llama.cpp Vulkan release there (llama-server.exe + DLLs).
+python titan.py serve --host 127.0.0.1 --port 1234
+# -> open http://127.0.0.1:1234 and continue at Path A step 4.
+```
+
+Optional: build your own exe instead of downloading one:
+
+```powershell
+.\build_exe.bat   # builds web UI + PyInstaller exe with the TITAN icon
+.\dist\"TITAN LAYER.exe"
+```
+
+### Path C — no TITAN at all (raw llama-server)
+
+```powershell
+cd vendor\llama.cpp\b13016
+.\llama-server.exe -m <path>\Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf `
+  -c 102400 -ctk q4_0 -ctv q4_0 -fa on -np 1 -ncmoe 22 -ngl 99 `
+  --spec-type draft-mtp --spec-draft-n-max 3 --backend-sampling `
+  -b 2048 -ub 512 -t 8 --threads-batch 8 --lazy-mode on --cache-ram 0 `
+  -ot ".*per_layer_token_embd.*=CPU" --host 127.0.0.1 --port 1235
+# test: curl http://127.0.0.1:1235/v1/models
+```
+
+### Troubleshooting the first run
+
+| symptom | fix |
+|---|---|
+| `model not found` | shards must sit in `models\titan\` with exact names; select via Models → Use |
+| Load spins forever | check the Logs tab; kill stray `llama-server.exe` (TITAN does this automatically on Load) |
+| pp ~140 on first prompt | normal cold tax — second prompt hits ~290 pp; wait for auto-warm to finish |
+| Page looks old | hard-refresh `Ctrl+Shift+R` (the UI is rebuilt into the exe) |
+| OpenCode model missing | TITAN gateway must be running (`python titan.py serve` or the exe) before `/models` lists it |
+
+---
+
+## 7. Re-run it yourself
 
 ```powershell
 # 1) get the model (unsloth/Qwen4-35B-A3B-GGUF, UD-Q4_K_M split) into models/titan/
