@@ -57,6 +57,16 @@ to ~40%, erasing the gain); `-ub 1024` prefill (494 pp) costs +0.34 GiB and
 needs ncmoe23 to stay in budget; 256k+MTP is still unproven. LM Studio remains
 nicer for one-click model browsing — TITAN wins on speed, context, and proof.
 
+### Charts (measured, medians)
+
+![Prefill speed by profile](docs/assets/pp-by-profile.svg)
+
+![Decode speed by profile](docs/assets/tg-by-profile.svg)
+
+![Best decode by context](docs/assets/tg-by-context.svg)
+
+![Cold vs warmed prefill](docs/assets/warm-vs-cold.svg)
+
 ---
 
 # HyperCore Gaming - Advanced Windows Virtualization Platform

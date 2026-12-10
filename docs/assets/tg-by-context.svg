@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="414" viewBox="0 0 980 414">
+<rect width="980" height="414" rx="12" fill="#0d1117"/>
+<rect x="10" y="10" width="960" height="394" rx="10" fill="none" stroke="#30363d"/>
+<text x="36" y="44" font-family="Segoe UI,Arial" font-size="26" font-weight="700" fill="#e6edf3">Best decode (tg tok/s) by context size</text>
+<text x="36" y="72" font-family="Segoe UI,Arial" font-size="16" fill="#8b949e">main matrix, best PASS row per context · MTP d3 ≤102k, off above</text>
+<line x1="300" y1="90" x2="300" y2="360" stroke="#30363d" stroke-width="1"/>
+<text x="300" y="384" font-family="Segoe UI,Arial" font-size="13" fill="#8b949e" text-anchor="middle">0</text>
+<line x1="432" y1="90" x2="432" y2="360" stroke="#30363d" stroke-width="1"/>
+<text x="432" y="384" font-family="Segoe UI,Arial" font-size="13" fill="#8b949e" text-anchor="middle">17.5</text>
+<line x1="565" y1="90" x2="565" y2="360" stroke="#30363d" stroke-width="1"/>
+<text x="565" y="384" font-family="Segoe UI,Arial" font-size="13" fill="#8b949e" text-anchor="middle">35</text>
+<line x1="698" y1="90" x2="698" y2="360" stroke="#30363d" stroke-width="1"/>
+<text x="698" y="384" font-family="Segoe UI,Arial" font-size="13" fill="#8b949e" text-anchor="middle">52.5</text>
+<line x1="830" y1="90" x2="830" y2="360" stroke="#30363d" stroke-width="1"/>
+<text x="830" y="384" font-family="Segoe UI,Arial" font-size="13" fill="#8b949e" text-anchor="middle">70</text>
+<text x="286" y="128" font-family="Segoe UI,Arial" font-size="16" fill="#e6edf3" text-anchor="end">32k</text>
+<rect x="300" y="104" width="462" height="26" rx="6" fill="#3fb950"/>
+<text x="772" y="124" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#3fb950">61</text>
+<text x="286" y="172" font-family="Segoe UI,Arial" font-size="16" fill="#e6edf3" text-anchor="end">51k</text>
+<rect x="300" y="148" width="427" height="26" rx="6" fill="#3fb950"/>
+<text x="737" y="168" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#3fb950">56.4</text>
+<text x="286" y="216" font-family="Segoe UI,Arial" font-size="16" fill="#e6edf3" text-anchor="end">102k</text>
+<rect x="300" y="192" width="463" height="26" rx="6" fill="#3fb950"/>
+<text x="773" y="212" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#3fb950">61.1</text>
+<text x="286" y="260" font-family="Segoe UI,Arial" font-size="16" fill="#e6edf3" text-anchor="end">153k</text>
+<rect x="300" y="236" width="226" height="26" rx="6" fill="#58a6ff"/>
+<text x="536" y="256" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#58a6ff">29.8</text>
+<text x="286" y="304" font-family="Segoe UI,Arial" font-size="16" fill="#e6edf3" text-anchor="end">204k</text>
+<rect x="300" y="280" width="235" height="26" rx="6" fill="#58a6ff"/>
+<text x="545" y="300" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#58a6ff">31.1</text>
+<text x="286" y="348" font-family="Segoe UI,Arial" font-size="16" fill="#e6edf3" text-anchor="end">256k</text>
+<rect x="300" y="324" width="219" height="26" rx="6" fill="#58a6ff"/>
+<text x="529" y="344" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#58a6ff">28.9</text>
+<text x="36" y="398" font-family="Segoe UI,Arial" font-size="13" fill="#8b949e">RX 7800 XT 16 GB · Qwen4-35B-A3B UD-Q4_K_M · llama.cpp b13016 Vulkan · medians, N=3</text>
+</svg>

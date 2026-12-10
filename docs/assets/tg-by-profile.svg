@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="326" viewBox="0 0 980 326">
+<rect width="980" height="326" rx="12" fill="#0d1117"/>
+<rect x="10" y="10" width="960" height="306" rx="10" fill="none" stroke="#30363d"/>
+<text x="36" y="44" font-family="Segoe UI,Arial" font-size="26" font-weight="700" fill="#e6edf3">Decode speed (tg tok/s) — mean of r2/json/prose medians</text>
+<text x="36" y="72" font-family="Segoe UI,Arial" font-size="16" fill="#8b949e">ctx 102400 · q4_0 · higher is better · BASE = 52.3</text>
+<line x1="300" y1="90" x2="300" y2="272" stroke="#30363d" stroke-width="1"/>
+<text x="300" y="296" font-family="Segoe UI,Arial" font-size="13" fill="#8b949e" text-anchor="middle">0</text>
+<line x1="432" y1="90" x2="432" y2="272" stroke="#30363d" stroke-width="1"/>
+<text x="432" y="296" font-family="Segoe UI,Arial" font-size="13" fill="#8b949e" text-anchor="middle">17.5</text>
+<line x1="565" y1="90" x2="565" y2="272" stroke="#30363d" stroke-width="1"/>
+<text x="565" y="296" font-family="Segoe UI,Arial" font-size="13" fill="#8b949e" text-anchor="middle">35</text>
+<line x1="698" y1="90" x2="698" y2="272" stroke="#30363d" stroke-width="1"/>
+<text x="698" y="296" font-family="Segoe UI,Arial" font-size="13" fill="#8b949e" text-anchor="middle">52.5</text>
+<line x1="830" y1="90" x2="830" y2="272" stroke="#30363d" stroke-width="1"/>
+<text x="830" y="296" font-family="Segoe UI,Arial" font-size="13" fill="#8b949e" text-anchor="middle">70</text>
+<text x="286" y="128" font-family="Segoe UI,Arial" font-size="16" fill="#e6edf3" text-anchor="end">BASE (no -bs)</text>
+<rect x="300" y="104" width="396" height="26" rx="6" fill="#58a6ff"/>
+<text x="706" y="124" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#58a6ff">52.3</text>
+<text x="286" y="172" font-family="Segoe UI,Arial" font-size="16" fill="#e6edf3" text-anchor="end">CAND1 ub1024</text>
+<rect x="300" y="148" width="400" height="26" rx="6" fill="#bc8cff"/>
+<text x="710" y="168" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#bc8cff">52.8</text>
+<text x="286" y="216" font-family="Segoe UI,Arial" font-size="16" fill="#e6edf3" text-anchor="end">CAND2 ub1024+-bs</text>
+<rect x="300" y="192" width="435" height="26" rx="6" fill="#d29922"/>
+<text x="745" y="212" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#d29922">57.4</text>
+<text x="286" y="260" font-family="Segoe UI,Arial" font-size="16" fill="#e6edf3" text-anchor="end">★ CAND4 -bs</text>
+<rect x="300" y="236" width="469" height="26" rx="6" fill="#3fb950"/>
+<text x="779" y="256" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#3fb950">61.9</text>
+<text x="36" y="310" font-family="Segoe UI,Arial" font-size="13" fill="#8b949e">RX 7800 XT 16 GB · Qwen4-35B-A3B UD-Q4_K_M · llama.cpp b13016 Vulkan · medians, N=3</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="282" viewBox="0 0 980 282">
+<rect width="980" height="282" rx="12" fill="#0d1117"/>
+<rect x="10" y="10" width="960" height="262" rx="10" fill="none" stroke="#30363d"/>
+<text x="36" y="44" font-family="Segoe UI,Arial" font-size="26" font-weight="700" fill="#e6edf3">Prefill: cold vs warmed (ctx 102400, q4_0, MTP off)</text>
+<text x="36" y="72" font-family="Segoe UI,Arial" font-size="16" fill="#8b949e">retrieval 8k prompt · residency A/B/C quick check</text>
+<line x1="300" y1="90" x2="300" y2="228" stroke="#30363d" stroke-width="1"/>
+<text x="300" y="252" font-family="Segoe UI,Arial" font-size="13" fill="#8b949e" text-anchor="middle">0</text>
+<line x1="432" y1="90" x2="432" y2="228" stroke="#30363d" stroke-width="1"/>
+<text x="432" y="252" font-family="Segoe UI,Arial" font-size="13" fill="#8b949e" text-anchor="middle">80</text>
+<line x1="565" y1="90" x2="565" y2="228" stroke="#30363d" stroke-width="1"/>
+<text x="565" y="252" font-family="Segoe UI,Arial" font-size="13" fill="#8b949e" text-anchor="middle">160</text>
+<line x1="698" y1="90" x2="698" y2="228" stroke="#30363d" stroke-width="1"/>
+<text x="698" y="252" font-family="Segoe UI,Arial" font-size="13" fill="#8b949e" text-anchor="middle">240</text>
+<line x1="830" y1="90" x2="830" y2="228" stroke="#30363d" stroke-width="1"/>
+<text x="830" y="252" font-family="Segoe UI,Arial" font-size="13" fill="#8b949e" text-anchor="middle">320</text>
+<text x="286" y="128" font-family="Segoe UI,Arial" font-size="16" fill="#e6edf3" text-anchor="end">A cold</text>
+<rect x="300" y="104" width="230" height="26" rx="6" fill="#f85149"/>
+<text x="540" y="124" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#f85149">139</text>
+<text x="286" y="172" font-family="Segoe UI,Arial" font-size="16" fill="#e6edf3" text-anchor="end">C warm 100%</text>
+<rect x="300" y="148" width="444" height="26" rx="6" fill="#58a6ff"/>
+<text x="754" y="168" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#58a6ff">268</text>
+<text x="286" y="216" font-family="Segoe UI,Arial" font-size="16" fill="#e6edf3" text-anchor="end">B warm 50%</text>
+<rect x="300" y="192" width="479" height="26" rx="6" fill="#3fb950"/>
+<text x="789" y="212" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#3fb950">289</text>
+<text x="36" y="266" font-family="Segoe UI,Arial" font-size="13" fill="#8b949e">RX 7800 XT 16 GB · Qwen4-35B-A3B UD-Q4_K_M · llama.cpp b13016 Vulkan · medians, N=3</text>
+</svg>
