@@ -103,7 +103,91 @@ progress at time of writing.
 
 ---
 
-## 4. Gotchas that cost us hours ( Dy-or knowledge)
+## 4. Connect TITAN to OpenCode and other platforms
+
+TITAN exposes a standard OpenAI-compatible API, so any client works.
+Gateway: `http://127.0.0.1:1234/v1` · Model id sent by the gateway:
+`qwen3.5-35b-a3b-titan` (the gateway's legacy id — the underlying weights are
+Qwen4-35B-A3B UD-Q4_K_M). No API key needed (local only).
+
+### OpenCode (verified on this PC)
+
+Add this provider to your global `~/.config/opencode/opencode.jsonc`
+(or a project `opencode.jsonc` in your repo root):
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "titan-layer": {
+      "name": "TITAN LAYER (local Qwen4-35B-A3B)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:1234/v1",
+        "headerTimeout": 600000,
+        "chunkTimeout": false
+      },
+      "body": { "chat_template_kwargs": { "enable_thinking": false } },
+      "models": {
+        "qwen4-35b-a3b-titan": {
+          "modelID": "qwen3.5-35b-a3b-titan",
+          "name": "Qwen4 35B A3B UD-Q4_K_M (TITAN, 100K, MTP)",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "limit": { "context": 102400, "output": 8192 }
+        }
+      }
+    }
+  }
+}
+```
+
+Then pick it in `/models`, or run headless:
+
+```powershell
+opencode run -m titan-layer/qwen4-35b-a3b-titan "Reply with exactly: TITAN_OK"
+# -> TITAN_OK   (verified end-to-end on this machine)
+```
+
+Notes that matter: keep `chat_template_kwargs.enable_thinking=false` in the
+provider `body` (Qwen thinking tokens otherwise eat your generation budget),
+keep the long `headerTimeout`/`chunkTimeout` (102k prefills take minutes),
+and set `limit.context` to what you actually loaded (102400 default;
+lower it if you load a smaller context).
+
+### LM Studio
+
+LM Studio cannot serve TITAN's gateway, but you can point it at the *same*
+llama.cpp flags (LM Studio → model → load settings): context 102400,
+KV cache Q4_0, GPU offload with ~22 MoE layers on CPU, `--parallel 1`,
+flash attention on. You lose TITAN's expert warming, orphan hygiene, and
+`--cache-ram 0` — expect the cold numbers in §3 until it warms up.
+
+### Ollama / llama.cpp direct
+
+If you skip TITAN entirely, run the server command in §1 directly and use
+`http://127.0.0.1:1235/v1` as the base URL (model id = the GGUF filename).
+Ollama users: `ollama` serves its own registry models; to use this GGUF,
+create a Modelfile pointing at the local file, or simply use llama-server.
+
+### Any OpenAI-compatible client (curl)
+
+```powershell
+curl http://127.0.0.1:1234/v1/chat/completions `
+  -H "Content-Type: application/json" `
+  -d '{ "model": "qwen3.5-35b-a3b-titan",
+        "messages": [{"role":"user","content":"Hello"}],
+        "max_tokens": 512, "stream": false,
+        "chat_template_kwargs": {"enable_thinking": false} }'
+```
+
+Endpoints: `/v1/models`, `/v1/chat/completions`, `/v1/completions`,
+`/health`, `/status`, `/metrics`. Requests are serialised (single permit)
+so shared SSM/KV state can never be corrupted by concurrent clients —
+that's why `--parallel 1` is mandatory with MTP on.
+
+---
+
+## 5. Gotchas that cost us hours
 
 - **`per_layer_token_embd` (10.7 GiB IQ4_NL table)** must stay off VRAM:
   `-ot ".*per_layer_token_embd.*=CPU"` + `--lazy-mode on`. Default placement
@@ -121,7 +205,7 @@ progress at time of writing.
 - `--spec-draft-mtp-vocab` does **not** exist in b13016. `--moe-cache-mib`
   exists but duplicates mmap page cache in VRAM — skipped on 16 GB RAM.
 
-## 5. Re-run it yourself
+## 6. Re-run it yourself
 
 ```powershell
 # 1) get the model (unsloth/Qwen4-35B-A3B-GGUF, UD-Q4_K_M split) into models/titan/

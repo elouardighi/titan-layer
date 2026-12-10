@@ -134,6 +134,32 @@ python titan.py serve --host 127.0.0.1 --port 1234
 **Tuned on:** RX 7800 XT 16 GB · Ryzen 7 8700F · 16 GB DDR5 · PCIe NVMe.
 Every flag, gate, and raw result: **[REPRODUCE.md](REPRODUCE.md)**
 
+---
+
+## 🔌 Use TITAN from OpenCode & other clients
+
+TITAN serves an OpenAI-compatible API at `http://127.0.0.1:1234/v1`
+(model id `qwen3.5-35b-a3b-titan`, no key needed). Full copy-paste configs
+for **OpenCode, LM Studio, Ollama/llama.cpp direct, and curl** are in
+**[REPRODUCE.md §4](REPRODUCE.md#4-connect-titan-to-opencode-and-other-platforms)**.
+Short version for OpenCode (`~/.config/opencode/opencode.jsonc`):
+
+```jsonc
+{ "providers": { "titan-layer": {
+  "name": "TITAN LAYER (local Qwen4-35B-A3B)",
+  "package": "@opencode/ai/providers/openai-compatible",
+  "settings": { "baseURL": "http://127.0.0.1:1234/v1", "headerTimeout": 600000, "chunkTimeout": false },
+  "body": { "chat_template_kwargs": { "enable_thinking": false } },
+  "models": { "qwen4-35b-a3b-titan": {
+    "modelID": "qwen3.5-35b-a3b-titan", "name": "Qwen4 35B A3B (TITAN, 100K, MTP)",
+    "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+    "limit": { "context": 102400, "output": 8192 } } } } }
+```
+
+```text
+opencode run -m titan-layer/qwen4-35b-a3b-titan "Reply with exactly: TITAN_OK"
+```
+
 ## License
 
 MIT — see `LICENSE` where present; model weights belong to their respective
