@@ -1,3 +1,20 @@
+## TITAN LAYER — measured Qwen4 speeds (RX 7800 XT 16 GB)
+
+Promoted default (246 measured runs, full tables in **[REPRODUCE.md](REPRODUCE.md)**):
+
+```text
+llama-server -c 102400 -ctk q4_0 -ctv q4_0 -fa on -np 1 -ncmoe 22 -ngl 99
+  --spec-type draft-mtp --spec-draft-n-max 3 --backend-sampling
+  -b 2048 -ub 512 -t 8 --threads-batch 8 --lazy-mode on --cache-ram 0
+  -ot ".*per_layer_token_embd.*=CPU"
+```
+
+Measured (N=3 medians, warm): **pp 294 tok/s · tg 60–70 tok/s · VRAM 13.83 GiB**.
+Max-prefill variant (`-ub 1024`): **pp 492 tok/s**. Max context 256k: pp 229 / tg 29.
+(Reproduce every number: `REPRODUCE.md`; raw rows in `data/bench/**/*.jsonl`.)
+
+---
+
 # HyperCore Gaming - Advanced Windows Virtualization Platform
 
 A production-grade virtualization application designed for running Windows VMs with GPU passthrough and gaming optimization.

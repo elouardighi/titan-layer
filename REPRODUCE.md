@@ -1,0 +1,138 @@
+# Reproduce TITAN LAYER speeds — exact configs + full results
+
+Qwen4-35B-A3B (UD-Q4_K_M, split GGUF) on an **RX 7800 XT 16 GB**,
+Ryzen 7 8700F (8c/16t), **16 GB DDR5**, PCIe NVMe, llama.cpp **b13016 Vulkan**.
+Every number below was measured on this PC. Raw rows: `data/bench/**/*.jsonl`.
+
+VRAM here means **process peak VRAM** unless marked “dedicated” (system-wide
+incl. desktop). Caps used throughout: ≤14.5 GiB target.
+
+---
+
+## 1. The winning default (promoted CANDIDATE-4)
+
+```text
+llama-server -m Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf \
+  -c 102400 -ctk q4_0 -ctv q4_0 \
+  -fa on -np 1 -ncmoe 22 -ngl 99 \
+  --spec-type draft-mtp --spec-draft-n-max 3 --spec-draft-p-min -1 \
+  --backend-sampling \
+  -b 2048 -ub 512 -t 8 --threads-batch 8 \
+  --lazy-mode on --cache-ram 0 \
+  -ot ".*per_layer_token_embd.*=CPU" \
+  --host 127.0.0.1 --port 1235 --jinja --metrics --slots --no-webui
+```
+
+Environment: `HIP_VISIBLE_DEVICES=-1` (AMD: keeps ROCm/HIP off the Vulkan path).
+
+**Measured (N=3 medians, full warm):**
+
+| cell | pp tok/s | tg tok/s | accept % |
+|---|---|---|---|
+| retrieval2 (8k doc) | 294.3 [291..300] | 60.4 [58..61] | 78.6 |
+| json1 / json2 (2k/400) | 251.3 / 256.9 | **68.6 / 69.9** | 94.9 |
+| prose1 / prose2 | 250.2 / 251.8 | 51.6 / 58.8 | 62.1 / 75.7 |
+
+Mean tg **61.86** (+18% vs the pre-`-bs` BASE). Process VRAM **13.83 GiB**.
+
+Two things you must do to see these numbers (cold first requests are ~half):
+
+1. **Full expert warm** after load — page all CPU-resident MoE tensors
+   (the `-ncmoe 22` layers, 10.57 GiB) into the OS cache. TITAN does this
+   automatically on Load; manually: read those file ranges sequentially
+   (or warm via the BRAIN page). Takes ~10–20 s at ~500–1300 MB/s.
+2. **Stage-2 synthetic warmup** — one tiny completion + one ~2k-token
+   mixed-vocab prefill right after the server is healthy (compiles shaders,
+   pre-faults hot expert/table rows). First real retrieval still dips
+   (pp ~140–185) but steady state is reached from request #2.
+
+And never run two `llama-server` processes: an orphan competes for VRAM
+and the page cache and collapsed prefill from ~290 to ~50 tok/s when we
+measured it. TITAN kills orphans before every spawn and on shutdown.
+
+---
+
+## 2. The other profiles worth knowing
+
+| profile | flags (delta from §1) | measured | use when |
+|---|---|---|---|
+| **Max prefill** | `-ub 1024` (ncmoe22, `-bs`) | r2 pp **491.7** [482..495], tg ~52.7 | ingesting huge docs; costs +0.34 GiB process VRAM (14.17) |
+| **Max prefill + VRAM trim** | `ncmoe 23`, `-ub 1024`, `-bs` | r2 pp **464.7**, proc 13.71 GiB | pp speed with tighter VRAM; prose decode weaker |
+| **MTP off** | remove `--spec-type…`, `-bs` off | pp up to **289.2** (warm50), tg ~33 | pure prefill / retrieval, needle checks |
+| **Pure speed 32k** | `-c 32768 -ctk q8_0 -ncmoe 21` + MTP d3 | tg **61.0**, acc 86% | small-context chat |
+| **Max context 256k** | `-c 256000 -ctk q4_0 -ncmoe 26`, MTP off | pp 229.1, tg 28.9, needle 3/3, 14.16 GiB | longest stable context (MTP-on 256k not yet beaten) |
+| **Gated MTP** | `--spec-draft-p-min 0.70` | acc **97–99%**, tg ~50 | when draft quality matters more than raw tg |
+
+Threading: `-t 8 -tb 8` beat `-t 8 -tb 16` on this 8c/16t CPU
+(mean-tg 61.3 vs 55.2) — SMT contention hurts both phases. Don't oversubscribe.
+
+---
+
+## 3. Full results archive (246 measured runs)
+
+### Main matrix — 67 rows (`data/bench/benchmark_runs.jsonl`)
+Contexts 32k→256k × KV q8_0/q4_0 × MTP off/d2/d3 × workloads
+(retrieval/needle, JSON, prose), 90%-filled prompts, 512 out, needle 10/50/90%.
+
+Best tg per context (PASS): 32k **61.0** · 51k **56.4** · 102k **61.1** ·
+153k 29.8 · 204k 31.1 · 256k 28.9. Best pp: 51k q4_0 **269.9** (MTP off).
+
+### Fast suite — 21 rows (`data/bench/fast_suite/`)
+PP check, residency A/B/C (cold pp139 → warm50% **pp289.2** → warm100% pp267.9),
+peak-TK MTP variants (gating → 97–99% acceptance), first max-context steps
+(131072: pp224.9/tg22.2 needle 3/3).
+
+### A/B/C sweep — 30 runs (`data/bench/ab_sweep/`)
+d2 < d3 on retrieval tg (50.5 vs 57.0); ncmoe23 trims VRAM to 13.37 GiB free;
+**ub1024 prefill breakthrough: 489.5 pp/s**.
+
+### N=3 verification — 54 runs (`data/bench/verify3/`)
+BASE / CAND1 (ub1024) / CAND2 (ub1024+`-bs`): medians in §1–2 above;
+both ub1024 candidates failed only the VRAM gates (proc 14.17).
+
+### CAND3/CAND4 — 36 runs (`data/bench/verify34/`)
+CAND4 (the promoted default) medians in §1. CAND3 prose acceptance collapsed
+(48%) — context/workload sensitivity is real; use medians, never single runs.
+
+### Threads A/B — 36 runs (`data/bench/threads_ab/`)
+tb16 rejected (see §2).
+
+### 256k MTP — partial (`data/bench/mtp256/`)
+256k q4_0 off: JSON pp137.5/tg27.3, prose pp175.9/tg25.4. MTP variants in
+progress at time of writing.
+
+---
+
+## 4. Gotchas that cost us hours ( Dy-or knowledge)
+
+- **`per_layer_token_embd` (10.7 GiB IQ4_NL table)** must stay off VRAM:
+  `-ot ".*per_layer_token_embd.*=CPU"` + `--lazy-mode on`. Default placement
+  eats the whole card before KV.
+- **`--cache-ram 0`** — the default 8 GiB host prompt cache will fill your RAM.
+- **Context guard**: always confirm served `n_ctx` (via `/props`) matches the
+  request; a silent shrink poisons labels.
+- **MTP needs `--parallel 1`** and is workload-sensitive: JSON/code grounded
+  in a document accepts 67–98%; free-form prose 37–70%. Measure acceptance,
+  don't assume the headline speedup.
+- **First-request tax is real**: cold pp ~140 vs warm ~290. Warm experts
+  before benchmarking, discard warmup iterations.
+- **Process VRAM ≠ dedicated VRAM**: dedicated includes desktop/other apps.
+  Gate on process peak; report both.
+- `--spec-draft-mtp-vocab` does **not** exist in b13016. `--moe-cache-mib`
+  exists but duplicates mmap page cache in VRAM — skipped on 16 GB RAM.
+
+## 5. Re-run it yourself
+
+```powershell
+# 1) get the model (unsloth/Qwen4-35B-A3B-GGUF, UD-Q4_K_M split) into models/titan/
+# 2) point TITAN at it (or just run the server command in §1 directly)
+python titan.py serve --host 127.0.0.1 --port 1234   # TITAN LAYER gateway
+# 3) suites (each resume-safe, writes JSONL + summary under data/bench/<suite>/):
+python scripts/bench_matrix.py --profile everything --contexts 32768,51200,102400,153600,204800,256000 --port 1235
+python scripts/fast_suite.py
+python scripts/ab_sweep.py
+python scripts/verify3.py
+python scripts/verify34.py
+python scripts/threads_ab.py
+python scripts/mtp256.py
+```
