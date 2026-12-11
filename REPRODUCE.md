@@ -59,16 +59,21 @@ measured it. TITAN kills orphans before every spawn and on shutdown.
 | **Max prefill** | `-ub 1024` (ncmoe22, `-bs`) | r2 pp **491.7** [482..495], tg ~52.7 | ingesting huge docs; costs +0.34 GiB process VRAM (14.17) |
 | **Max prefill + VRAM trim** | `ncmoe 23`, `-ub 1024`, `-bs` | r2 pp **464.7**, proc 13.71 GiB | pp speed with tighter VRAM; prose decode weaker |
 | **MTP off** | remove `--spec-type…`, `-bs` off | pp up to **289.2** (warm50), tg ~33 | pure prefill / retrieval, needle checks |
-| **Pure speed 32k** | `-c 32768 -ctk q8_0 -ncmoe 21` + MTP d3 | tg **61.0**, acc 86% | small-context chat |
+| **Pure speed 32k** | `-c 32768 -ctk q8_0 -ncmoe 21` + MTP d3 + `-bs` | mean-tg **62.2** (r2 66.4), acc 84.9% | small-context chat (32K gate winner) |
+| **Fast prefill 32k** | `-c 32768 -ctk q8_0 -ncmoe 21` + MTP d3 `-ub 1024` `-bs` | r2 pp **524.6**, mean-tg 58.5 | 32k ingestion at max speed |
 | **Max context 256k** | `-c 256000 -ctk q4_0 -ncmoe 26`, MTP off | pp 229.1, tg 28.9, needle 3/3, 14.16 GiB | longest stable context (MTP-on 256k not yet beaten) |
+| **Max context + ub1024** | same + `-ub 1024` | r2 pp **418.0** (+66%), tg ~31, VRAM 12.73 GiB | 256k prefill, stable (64k check pp383 needle 3/3) |
+| **F16 KV (asym.)** | `K=f16 V=q8_0` ncmoe24 @102k + MTP d3 | pp 275.5, tg 52.6, 14.21 GiB | best F16 tradeoff on 16 GB RAM |
+| **F16 KV (full)** | `K=V=f16` ncmoe26–28 @102k | pp 190–233, tg 43–46 | quality/variance play; needs heavy offload |
 | **Gated MTP** | `--spec-draft-p-min 0.70` | acc **97–99%**, tg ~50 | when draft quality matters more than raw tg |
+| **MoE-cache ❌** | `--moe-cache-mib 512` | tg collapses to **~15** | never enable (measured disaster) |
 
 Threading: `-t 8 -tb 8` beat `-t 8 -tb 16` on this 8c/16t CPU
 (mean-tg 61.3 vs 55.2) — SMT contention hurts both phases. Don't oversubscribe.
 
 ---
 
-## 3. Full results archive (246 measured runs)
+## 3. Full results archive (468 measured runs)
 
 ### Main matrix — 67 rows (`data/bench/benchmark_runs.jsonl`)
 Contexts 32k→256k × KV q8_0/q4_0 × MTP off/d2/d3 × workloads
@@ -100,6 +105,21 @@ tb16 rejected (see §2).
 ### 256k MTP — partial (`data/bench/mtp256/`)
 256k q4_0 off: JSON pp137.5/tg27.3, prose pp175.9/tg25.4. MTP variants in
 progress at time of writing.
+
+### 32K gate — 111 rows (`data/bench/engine32/`)
+BASE32 / UB1024 / MOECACHE512 / NC17 / Q8BASE / Q8UB1024 + batch aggregate.
+Medians: Q8BASE mean-tg **62.20** (tg winner) · Q8UB1024 r2pp **524.6**
+(pp winner) · moe-cache tg **15.74** (rejected) · batch agg only
+**22.1 / 25.8 tok/s** at conc 8/16 (rejected — slower than single-stream).
+
+### F16 KV + ub1024@256k — 39 rows (`data/bench/f16_ub256/`)
+F16 needs ncmoe24–28 on 16 GB RAM (pp 190–279); asymmetric K=f16/V=q8_0
+best (275.5/52.6). ub1024@256k: retrieval pp **252→418** (+66%), stable.
+
+### TITAN ENGINE Phase 1 — 72 rows (`data/bench/titan_engine/`)
+Draft-path tweaks (dub256 / poll100 / psplit25): mean-tg 53.6–56.3, pp
+513–528 — **none beats Q8BASE 62.20; no promotion.** See
+`docs/TITAN-ENGINE-AUDIT.md`.
 
 ---
 

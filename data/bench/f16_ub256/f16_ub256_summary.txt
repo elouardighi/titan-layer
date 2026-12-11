@@ -1,0 +1,8 @@
+=== F16 KV + ub1024@256k SUMMARY ===
+A1-f16-51k-n24         r2pp=278.65 r2tg=59.42 json-tg=58.95 prose-tg=49.83 peakP=13.22 peakD=13.78 needle=3/3 runs=6
+A2-f16-51k-n26         r2pp=243.13 r2tg=52.16 json-tg=60.5 prose-tg=44.53 peakP=12.31 peakD=12.88 needle=3/3 runs=6
+A3-f16-102k-n26        r2pp=233.45 r2tg=45.85 json-tg=52.11 prose-tg=44.2 peakP=13.76 peakD=14.33 needle=3/3 runs=6
+A4-f16-102k-n28        r2pp=190.1 r2tg=43.01 json-tg=50.43 prose-tg=48.23 peakP=12.85 peakD=13.41 needle=3/3 runs=6
+A5-Kf16Vq8-102k-n24    r2pp=275.5 r2tg=52.64 json-tg=59.48 prose-tg=54.95 peakP=14.21 peakD=14.77 needle=3/3 runs=6
+B0-256k-ub512          r2pp=252.33 r2tg=29.5 json-tg=31.18 prose-tg=31.31 peakP=12.14 peakD=12.89 needle=3/3 runs=4
+B1-256k-ub1024         r2pp=417.99 r2tg=31.08 json-tg=31.91 prose-tg=31.71 peakP=12.73 peakD=13.32 needle=3/3 runs=5

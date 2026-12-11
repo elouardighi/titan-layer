@@ -1,0 +1,119 @@
+[14:07:34] loaded Q8UB1024 loadVRAM=13.34 served=32768 extra=[]
+[14:07:43] warm100 done rate=1202.04 MB/s
+[14:08:21] ROW Q8UB1024           p1 retrieval1 retrieval pp=253.12 tg=43.32 acc=68.9 vramP=13.939 pages=57584.6 needle=3
+[14:08:38] ROW Q8UB1024           p1 retrieval2 retrieval pp=524.01 tg=55.64 acc=68.9 vramP=13.939 pages=17730.7 needle=3
+[14:08:49] ROW Q8UB1024           p1 json1  json      pp=332.37 tg=63.09 acc=96.1 vramP=13.939 pages=5735.3 needle=3
+[14:09:01] ROW Q8UB1024           p1 json2  json      pp=427.49 tg=52.29 acc=68.7 vramP=13.939 pages=10002.1 needle=0
+[14:09:14] ROW Q8UB1024           p1 prose1 prose     pp=425.72 tg=44.17 acc=56.9 vramP=13.941 pages=14310.7 needle=0
+[14:09:25] ROW Q8UB1024           p1 prose2 prose     pp=443.73 tg=52.44 acc=69.0 vramP=13.941 pages=7285.0 needle=0
+[14:09:42] ROW Q8UB1024           p2 retrieval1 retrieval pp=518.88 tg=55.11 acc=75.4 vramP=13.941 pages=4470.9 needle=3
+[14:09:58] ROW Q8UB1024           p2 retrieval2 retrieval pp=527.28 tg=58.75 acc=74.1 vramP=13.941 pages=4549.1 needle=3
+[14:10:11] ROW Q8UB1024           p2 json1  json      pp=452.27 tg=46.26 acc=60.6 vramP=13.941 pages=5704.2 needle=0
+[14:10:21] ROW Q8UB1024           p2 json2  json      pp=455.31 tg=58.48 acc=88.4 vramP=13.941 pages=1472.4 needle=3
+[14:10:33] ROW Q8UB1024           p2 prose1 prose     pp=440.16 tg=49.11 acc=64.6 vramP=13.941 pages=1686.1 needle=0
+[14:10:45] ROW Q8UB1024           p2 prose2 prose     pp=419.17 tg=54.22 acc=69.3 vramP=13.941 pages=2715.6 needle=0
+[14:11:01] ROW Q8UB1024           p3 retrieval1 retrieval pp=529.66 tg=56.31 acc=68.9 vramP=13.941 pages=194.9 needle=3
+[14:11:17] ROW Q8UB1024           p3 retrieval2 retrieval pp=528.55 tg=60.08 acc=74.1 vramP=13.941 pages=116.6 needle=3
+[14:11:29] ROW Q8UB1024           p3 json1  json      pp=455.19 tg=49.38 acc=61.3 vramP=13.941 pages=710.3 needle=0
+[14:11:39] ROW Q8UB1024           p3 json2  json      pp=453.74 tg=67.83 acc=93.6 vramP=13.941 pages=603.4 needle=3
+[14:11:49] ROW Q8UB1024           p3 prose1 prose     pp=441.49 tg=59.61 acc=76.3 vramP=13.941 pages=421.2 needle=0
+[14:12:00] ROW Q8UB1024           p3 prose2 prose     pp=444.81 tg=53.48 acc=67.2 vramP=13.941 pages=489.0 needle=0
+[14:13:25] loaded Q8UB1024-dub256 loadVRAM=13.34 served=32768 extra=['--spec-draft-n-ubatch', '256']
+[14:13:34] warm100 done rate=1188.5 MB/s
+[14:14:11] ROW Q8UB1024-dub256    p1 retrieval1 retrieval pp=261.82 tg=43.37 acc=66.7 vramP=13.768 pages=52571.6 needle=3
+[14:14:28] ROW Q8UB1024-dub256    p1 retrieval2 retrieval pp=512.92 tg=45.02 acc=62.5 vramP=13.768 pages=17916.3 needle=3
+[14:14:42] ROW Q8UB1024-dub256    p1 json1  json      pp=343.76 tg=43.5 acc=54.5 vramP=13.768 pages=7231.2 needle=0
+[14:14:53] ROW Q8UB1024-dub256    p1 json2  json      pp=430.29 tg=56.47 acc=87.3 vramP=13.768 pages=2507.7 needle=3
+[14:15:05] ROW Q8UB1024-dub256    p1 prose1 prose     pp=424.83 tg=53.11 acc=69.9 vramP=13.768 pages=4929.9 needle=0
+[14:15:17] ROW Q8UB1024-dub256    p1 prose2 prose     pp=437.06 tg=45.01 acc=55.6 vramP=13.77 pages=19737.4 needle=0
+[14:15:34] ROW Q8UB1024-dub256    p2 retrieval1 retrieval pp=518.79 tg=54.34 acc=75.4 vramP=13.77 pages=7371.4 needle=3
+[14:15:50] ROW Q8UB1024-dub256    p2 retrieval2 retrieval pp=520.48 tg=56.3 acc=68.9 vramP=13.77 pages=1225.4 needle=3
+[14:16:02] ROW Q8UB1024-dub256    p2 json1  json      pp=446.92 tg=53.45 acc=68.7 vramP=13.77 pages=1523.4 needle=0
+[14:16:12] ROW Q8UB1024-dub256    p2 json2  json      pp=446.32 tg=65.4 acc=93.6 vramP=13.77 pages=13296.6 needle=3
+[14:16:24] ROW Q8UB1024-dub256    p2 prose1 prose     pp=440.53 tg=49.14 acc=63.0 vramP=13.77 pages=8422.3 needle=0
+[14:16:35] ROW Q8UB1024-dub256    p2 prose2 prose     pp=441.59 tg=54.94 acc=72.8 vramP=13.77 pages=1528.7 needle=0
+[14:16:51] ROW Q8UB1024-dub256    p3 retrieval1 retrieval pp=520.09 tg=58.69 acc=74.1 vramP=13.77 pages=2971.1 needle=3
+[14:17:08] ROW Q8UB1024-dub256    p3 retrieval2 retrieval pp=501.7 tg=57.71 acc=74.1 vramP=13.77 pages=33549.3 needle=3
+[14:17:18] ROW Q8UB1024-dub256    p3 json1  json      pp=409.97 tg=66.12 acc=90.4 vramP=13.77 pages=2875.2 needle=3
+[14:17:28] ROW Q8UB1024-dub256    p3 json2  json      pp=431.98 tg=65.13 acc=92.1 vramP=13.77 pages=7164.3 needle=3
+[14:17:39] ROW Q8UB1024-dub256    p3 prose1 prose     pp=439.82 tg=57.57 acc=74.5 vramP=13.77 pages=717.3 needle=0
+[14:17:50] ROW Q8UB1024-dub256    p3 prose2 prose     pp=443.89 tg=53.6 acc=68.4 vramP=13.77 pages=1529.1 needle=0
+[14:19:12] loaded Q8UB1024-poll100 loadVRAM=13.34 served=32768 extra=['--poll', '100', '--poll-batch', '1']
+[14:19:21] warm100 done rate=1135.81 MB/s
+[14:19:58] ROW Q8UB1024-poll100   p1 retrieval1 retrieval pp=259.06 tg=44.72 acc=68.9 vramP=13.939 pages=52858.8 needle=3
+[14:20:15] ROW Q8UB1024-poll100   p1 retrieval2 retrieval pp=515.44 tg=53.62 acc=68.9 vramP=13.939 pages=7986.7 needle=3
+[14:20:28] ROW Q8UB1024-poll100   p1 json1  json      pp=341.04 tg=49.56 acc=65.4 vramP=13.939 pages=9608.9 needle=0
+[14:20:38] ROW Q8UB1024-poll100   p1 json2  json      pp=429.0 tg=61.78 acc=91.2 vramP=13.941 pages=4493.7 needle=3
+[14:20:50] ROW Q8UB1024-poll100   p1 prose1 prose     pp=429.9 tg=52.64 acc=64.8 vramP=13.941 pages=1748.8 needle=0
+[14:21:01] ROW Q8UB1024-poll100   p1 prose2 prose     pp=448.28 tg=53.43 acc=68.4 vramP=13.941 pages=1562.3 needle=0
+[14:21:17] ROW Q8UB1024-poll100   p2 retrieval1 retrieval pp=527.45 tg=57.73 acc=75.4 vramP=13.941 pages=14855.7 needle=3
+[14:21:33] ROW Q8UB1024-poll100   p2 retrieval2 retrieval pp=528.77 tg=58.51 acc=74.1 vramP=13.941 pages=7693.5 needle=3
+[14:21:45] ROW Q8UB1024-poll100   p2 json1  json      pp=453.26 tg=48.88 acc=57.5 vramP=13.941 pages=1198.2 needle=0
+[14:21:55] ROW Q8UB1024-poll100   p2 json2  json      pp=458.06 tg=69.4 acc=95.8 vramP=13.941 pages=2547.3 needle=3
+[14:22:06] ROW Q8UB1024-poll100   p2 prose1 prose     pp=445.17 tg=52.6 acc=67.5 vramP=13.941 pages=13069.7 needle=0
+[14:22:21] ROW Q8UB1024-poll100   p2 prose2 prose     pp=447.51 tg=37.69 acc=44.2 vramP=13.941 pages=5443.5 needle=3
+[14:22:37] ROW Q8UB1024-poll100   p3 retrieval1 retrieval pp=523.27 tg=56.67 acc=68.9 vramP=13.941 pages=3878.7 needle=3
+[14:22:54] ROW Q8UB1024-poll100   p3 retrieval2 retrieval pp=514.27 tg=58.17 acc=74.1 vramP=13.941 pages=743.8 needle=3
+[14:23:05] ROW Q8UB1024-poll100   p3 json1  json      pp=438.16 tg=52.98 acc=62.5 vramP=13.941 pages=508.4 needle=0
+[14:23:15] ROW Q8UB1024-poll100   p3 json2  json      pp=448.1 tg=67.6 acc=88.4 vramP=13.941 pages=2957.6 needle=3
+[14:23:26] ROW Q8UB1024-poll100   p3 prose1 prose     pp=446.67 tg=53.39 acc=63.0 vramP=13.941 pages=1072.4 needle=0
+[14:23:37] ROW Q8UB1024-poll100   p3 prose2 prose     pp=448.96 tg=58.96 acc=73.3 vramP=13.941 pages=536.3 needle=0
+[14:24:23] loaded Q8UB1024-psplit25 loadVRAM=13.82 served=32768 extra=['--spec-draft-p-split', '0.25']
+[14:24:35] warm100 done rate=1068.58 MB/s
+[14:25:22] ROW Q8UB1024-psplit25  p1 retrieval1 retrieval pp=281.64 tg=50.37 acc=68.9 vramP=13.939 pages=50974.2 needle=3
+[14:25:38] ROW Q8UB1024-psplit25  p1 retrieval2 retrieval pp=525.05 tg=55.35 acc=68.9 vramP=13.939 pages=6784.1 needle=3
+[14:25:49] ROW Q8UB1024-psplit25  p1 json1  json      pp=388.91 tg=64.43 acc=91.5 vramP=13.939 pages=6007.8 needle=3
+[14:25:59] ROW Q8UB1024-psplit25  p1 json2  json      pp=437.75 tg=68.41 acc=92.4 vramP=13.939 pages=913.9 needle=3
+[14:26:11] ROW Q8UB1024-psplit25  p1 prose1 prose     pp=434.3 tg=47.22 acc=56.8 vramP=13.939 pages=2997.7 needle=0
+[14:26:22] ROW Q8UB1024-psplit25  p1 prose2 prose     pp=445.96 tg=52.38 acc=63.7 vramP=13.939 pages=1251.4 needle=0
+[14:26:38] ROW Q8UB1024-psplit25  p2 retrieval1 retrieval pp=528.74 tg=57.65 acc=75.4 vramP=13.941 pages=889.6 needle=3
+[14:26:55] ROW Q8UB1024-psplit25  p2 retrieval2 retrieval pp=527.84 tg=58.57 acc=74.1 vramP=13.941 pages=1788.7 needle=3
+[14:27:06] ROW Q8UB1024-psplit25  p2 json1  json      pp=454.26 tg=53.72 acc=64.9 vramP=13.941 pages=14035.5 needle=0
+[14:27:17] ROW Q8UB1024-psplit25  p2 json2  json      pp=455.68 tg=54.72 acc=69.5 vramP=13.941 pages=6383.8 needle=0
+[14:27:28] ROW Q8UB1024-psplit25  p2 prose1 prose     pp=443.96 tg=57.65 acc=72.2 vramP=13.941 pages=3263.2 needle=0
+[14:27:39] ROW Q8UB1024-psplit25  p2 prose2 prose     pp=446.07 tg=55.99 acc=70.8 vramP=13.941 pages=1691.4 needle=0
+[14:27:55] ROW Q8UB1024-psplit25  p3 retrieval1 retrieval pp=528.72 tg=59.88 acc=74.1 vramP=13.941 pages=244.1 needle=3
+[14:28:11] ROW Q8UB1024-psplit25  p3 retrieval2 retrieval pp=528.03 tg=59.53 acc=74.1 vramP=13.941 pages=3121.9 needle=3
+[14:28:22] ROW Q8UB1024-psplit25  p3 json1  json      pp=455.07 tg=52.0 acc=62.1 vramP=13.941 pages=958.8 needle=0
+[14:28:34] ROW Q8UB1024-psplit25  p3 json2  json      pp=457.29 tg=51.11 acc=60.8 vramP=13.941 pages=1223.3 needle=1
+[14:28:46] ROW Q8UB1024-psplit25  p3 prose1 prose     pp=446.17 tg=48.57 acc=58.7 vramP=13.941 pages=18550.0 needle=0
+[14:29:00] ROW Q8UB1024-psplit25  p3 prose2 prose     pp=446.05 tg=37.41 acc=41.6 vramP=13.941 pages=4161.6 needle=3
+[14:29:02] TITAN ENGINE PHASE1 DONE
+=== TITAN ENGINE PHASE 1 (32K gate, medians) ===
+Locked refs: {'Q8BASE': {'mean_tg': 62.2, 'r2pp': 308.55, 'peakP': 13.7}, 'BASE32': {'mean_tg': 54.92, 'r2pp': 300.61, 'peakP': 13.5}}
+--- Q8UB1024 runs=18 ---
+  retrieval1 pp=518.88 [253.12..529.66]  tg=55.11 [43.32..56.31]  acc=68.9
+  retrieval2 pp=527.28 [524.01..528.55]  tg=58.75 [55.64..60.08]  acc=74.1
+  json1  pp=452.27 [332.37..455.19]  tg=49.38 [46.26..63.09]  acc=61.3
+  json2  pp=453.74 [427.49..455.31]  tg=58.48 [52.29..67.83]  acc=88.4
+  prose1 pp=440.16 [425.72..441.49]  tg=49.11 [44.17..59.61]  acc=64.6
+  prose2 pp=443.73 [419.17..444.81]  tg=53.48 [52.44..54.22]  acc=69.0
+  peakVRAM proc=13.94 GiB  dedicated=15.47 GiB
+--- Q8UB1024-dub256 runs=18 ---
+  retrieval1 pp=518.79 [261.82..520.09]  tg=54.34 [43.37..58.69]  acc=74.1
+  retrieval2 pp=512.92 [501.7..520.48]  tg=56.3 [45.02..57.71]  acc=68.9
+  json1  pp=409.97 [343.76..446.92]  tg=53.45 [43.5..66.12]  acc=68.7
+  json2  pp=431.98 [430.29..446.32]  tg=65.13 [56.47..65.4]  acc=92.1
+  prose1 pp=439.82 [424.83..440.53]  tg=53.11 [49.14..57.57]  acc=69.9
+  prose2 pp=441.59 [437.06..443.89]  tg=53.6 [45.01..54.94]  acc=68.4
+  peakVRAM proc=13.77 GiB  dedicated=15.13 GiB
+--- Q8UB1024-poll100 runs=18 ---
+  retrieval1 pp=523.27 [259.06..527.45]  tg=56.67 [44.72..57.73]  acc=68.9
+  retrieval2 pp=515.44 [514.27..528.77]  tg=58.17 [53.62..58.51]  acc=74.1
+  json1  pp=438.16 [341.04..453.26]  tg=49.56 [48.88..52.98]  acc=62.5
+  json2  pp=448.1 [429.0..458.06]  tg=67.6 [61.78..69.4]  acc=91.2
+  prose1 pp=445.17 [429.9..446.67]  tg=52.64 [52.6..53.39]  acc=64.8
+  prose2 pp=448.28 [447.51..448.96]  tg=53.43 [37.69..58.96]  acc=68.4
+  peakVRAM proc=13.94 GiB  dedicated=15.16 GiB
+--- Q8UB1024-psplit25 runs=18 ---
+  retrieval1 pp=528.72 [281.64..528.74]  tg=57.65 [50.37..59.88]  acc=74.1
+  retrieval2 pp=527.84 [525.05..528.03]  tg=58.57 [55.35..59.53]  acc=74.1
+  json1  pp=454.26 [388.91..455.07]  tg=53.72 [52.0..64.43]  acc=64.9
+  json2  pp=455.68 [437.75..457.29]  tg=54.72 [51.11..68.41]  acc=69.5
+  prose1 pp=443.96 [434.3..446.17]  tg=48.57 [47.22..57.65]  acc=58.7
+  prose2 pp=446.05 [445.96..446.07]  tg=52.38 [37.41..55.99]  acc=63.7
+  peakVRAM proc=13.94 GiB  dedicated=15.13 GiB
+Q8UB1024: mean-tg=53.84 r2pp=527.28 peakP=13.94 -> no-promote (research only)
+Q8UB1024-dub256: mean-tg=56.32 r2pp=512.92 peakP=13.77 -> no-promote (research only)
+Q8UB1024-poll100: mean-tg=56.28 r2pp=515.44 peakP=13.94 -> no-promote (research only)
+Q8UB1024-psplit25: mean-tg=53.59 r2pp=527.84 peakP=13.94 -> no-promote (research only)

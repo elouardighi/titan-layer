@@ -1,0 +1,38 @@
+=== TITAN ENGINE PHASE 1 (32K gate, medians) ===
+Locked refs: {'Q8BASE': {'mean_tg': 62.2, 'r2pp': 308.55, 'peakP': 13.7}, 'BASE32': {'mean_tg': 54.92, 'r2pp': 300.61, 'peakP': 13.5}}
+--- Q8UB1024 runs=18 ---
+  retrieval1 pp=518.88 [253.12..529.66]  tg=55.11 [43.32..56.31]  acc=68.9
+  retrieval2 pp=527.28 [524.01..528.55]  tg=58.75 [55.64..60.08]  acc=74.1
+  json1  pp=452.27 [332.37..455.19]  tg=49.38 [46.26..63.09]  acc=61.3
+  json2  pp=453.74 [427.49..455.31]  tg=58.48 [52.29..67.83]  acc=88.4
+  prose1 pp=440.16 [425.72..441.49]  tg=49.11 [44.17..59.61]  acc=64.6
+  prose2 pp=443.73 [419.17..444.81]  tg=53.48 [52.44..54.22]  acc=69.0
+  peakVRAM proc=13.94 GiB  dedicated=15.47 GiB
+--- Q8UB1024-dub256 runs=18 ---
+  retrieval1 pp=518.79 [261.82..520.09]  tg=54.34 [43.37..58.69]  acc=74.1
+  retrieval2 pp=512.92 [501.7..520.48]  tg=56.3 [45.02..57.71]  acc=68.9
+  json1  pp=409.97 [343.76..446.92]  tg=53.45 [43.5..66.12]  acc=68.7
+  json2  pp=431.98 [430.29..446.32]  tg=65.13 [56.47..65.4]  acc=92.1
+  prose1 pp=439.82 [424.83..440.53]  tg=53.11 [49.14..57.57]  acc=69.9
+  prose2 pp=441.59 [437.06..443.89]  tg=53.6 [45.01..54.94]  acc=68.4
+  peakVRAM proc=13.77 GiB  dedicated=15.13 GiB
+--- Q8UB1024-poll100 runs=18 ---
+  retrieval1 pp=523.27 [259.06..527.45]  tg=56.67 [44.72..57.73]  acc=68.9
+  retrieval2 pp=515.44 [514.27..528.77]  tg=58.17 [53.62..58.51]  acc=74.1
+  json1  pp=438.16 [341.04..453.26]  tg=49.56 [48.88..52.98]  acc=62.5
+  json2  pp=448.1 [429.0..458.06]  tg=67.6 [61.78..69.4]  acc=91.2
+  prose1 pp=445.17 [429.9..446.67]  tg=52.64 [52.6..53.39]  acc=64.8
+  prose2 pp=448.28 [447.51..448.96]  tg=53.43 [37.69..58.96]  acc=68.4
+  peakVRAM proc=13.94 GiB  dedicated=15.16 GiB
+--- Q8UB1024-psplit25 runs=18 ---
+  retrieval1 pp=528.72 [281.64..528.74]  tg=57.65 [50.37..59.88]  acc=74.1
+  retrieval2 pp=527.84 [525.05..528.03]  tg=58.57 [55.35..59.53]  acc=74.1
+  json1  pp=454.26 [388.91..455.07]  tg=53.72 [52.0..64.43]  acc=64.9
+  json2  pp=455.68 [437.75..457.29]  tg=54.72 [51.11..68.41]  acc=69.5
+  prose1 pp=443.96 [434.3..446.17]  tg=48.57 [47.22..57.65]  acc=58.7
+  prose2 pp=446.05 [445.96..446.07]  tg=52.38 [37.41..55.99]  acc=63.7
+  peakVRAM proc=13.94 GiB  dedicated=15.13 GiB
+Q8UB1024: mean-tg=53.84 r2pp=527.28 peakP=13.94 -> no-promote (research only)
+Q8UB1024-dub256: mean-tg=56.32 r2pp=512.92 peakP=13.77 -> no-promote (research only)
+Q8UB1024-poll100: mean-tg=56.28 r2pp=515.44 peakP=13.94 -> no-promote (research only)
+Q8UB1024-psplit25: mean-tg=53.59 r2pp=527.84 peakP=13.94 -> no-promote (research only)

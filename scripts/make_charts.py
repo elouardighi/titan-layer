@@ -173,4 +173,62 @@ def ctx_line():
 
 
 ctx_line()
+
+# --- grouped full-result charts (pp bar + tg/VRAM text) ---
+def grouped(fname, title, sub, groups, xmax, note):
+    W, rowH, topH, botH = 1500, 176, 150, 84
+    H = topH + rowH * len(groups) + botH
+    x0, x1 = 470, W - 430
+    L = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">', DEFS,
+         f'<rect width="{W}" height="{H}" rx="16" fill="{BG}"/>',
+         f'<rect x="10" y="10" width="{W-20}" height="{H-20}" rx="14" fill="none" stroke="{GRID}"/>',
+         f'<rect x="10" y="10" width="{W-20}" height="6" rx="3" fill="url(#heroG)"/>',
+         f'<text x="44" y="52" font-family="Segoe UI,Arial" font-size="36" font-weight="700" fill="{TXT}">{esc(title)}</text>',
+         f'<text x="44" y="92" font-family="Segoe UI,Arial" font-size="22" fill="{MUT}">{esc(sub)}</text>']
+    plotBot = topH + rowH * len(groups)
+    for i in range(5):
+        x = x0 + (x1 - x0) * i / 4
+        L.append(f'<line x1="{x:.0f}" y1="{topH}" x2="{x:.0f}" y2="{plotBot}" stroke="{GRID}"/>')
+        L.append(f'<text x="{x:.0f}" y="{plotBot + 24}" font-family="Segoe UI,Arial" font-size="18" fill="{MUT}" text-anchor="middle">{xmax*i/4:g}</text>')
+    y = topH + 16
+    for glabel, bars in groups:
+        L.append(f'<text x="44" y="{y + 30}" font-family="Segoe UI,Arial" font-size="25" font-weight="700" fill="{TXT}">{esc(glabel)}</text>')
+        by = y + 44
+        for slab, val, col, meta in bars:
+            w = max(6, (x1 - x0) * float(val) / xmax)
+            L.append(f'<rect x="{x0}" y="{by}" width="{w:.0f}" height="34" rx="9" fill="{col}"/>')
+            L.append(f'<text x="{x0 + w + 12:.0f}" y="{by + 26}" font-family="Segoe UI,Arial" font-size="23" font-weight="700" fill="{col}">{val:g}</text>')
+            L.append(f'<text x="{x0 + w + 95:.0f}" y="{by + 26}" font-family="Segoe UI,Arial" font-size="19" fill="{MUT}">{esc(meta)}</text>')
+            L.append(f'<text x="{x0 + 4}" y="{by + 52}" font-family="Segoe UI,Arial" font-size="17" fill="{MUT}">{esc(slab)}</text>')
+            by += 80
+        y += rowH
+    L.append(f'<text x="44" y="{H - 24}" font-family="Segoe UI,Arial" font-size="19" fill="{MUT}">{esc(note)}</text>')
+    L.append("</svg>")
+    save(fname, L)
+
+
+grouped("ub1024-256k-full.svg",
+        "ubatch 1024 at 256k - full results",
+        "ctx 256000 | q4_0 | ncmoe 26 | MTP off | full warm | bars = pp tok/s, text = tg tok/s",
+        [("retrieval (16k prompt)", [("ub 512", 252, BLUE, "tg 29.5 | VRAM 12.14"), ("ub 1024", 418, GREEN, "tg 31.1 | VRAM 12.73")]),
+         ("JSON (2k prompt)", [("ub 512", 205, BLUE, "tg 31.2"), ("ub 1024", 301, GREEN, "tg 31.9")]),
+         ("prose (2k prompt)", [("ub 512", 204, BLUE, "tg 31.3"), ("ub 1024", 353, GREEN, "tg 31.7")]),
+         ("64k-prompt check", [("ub 1024", 383, GREEN, "tg 28.1 | needle 3/3")])], 500,
+        "retrieval pp +66% | decode ~30 tg unchanged | VRAM +0.59 GiB | needle 3/3, no instability")
+grouped("f16-kv-full.svg",
+        "F16 KV on 16 GB RAM - full results",
+        "UD-Q4_K_M | MTP d3 | full warm | bars = retrieval2 pp, text = tg / VRAM",
+        [("51k K+V f16", [("ncmoe 24", 279, GREEN, "tg 59.4 | 13.22 GiB"), ("ncmoe 26", 243, BLUE, "tg 52.2 | 12.31 GiB")]),
+         ("102k K+V f16", [("ncmoe 26", 233, ORANGE, "tg 45.9 | 13.76 GiB"), ("ncmoe 28", 190, RED, "tg 43.0 | 12.85 GiB")]),
+         ("102k K f16 / V q8_0", [("ncmoe 24", 276, PURPLE, "tg 52.6 | 14.21 GiB")])], 320,
+        "q4_0 default: 294 pp / 61.9 tg mean | F16 needs higher ncmoe on 16 GB RAM")
+bar("engine32-gate.svg", "32K gate - mean tg by config",
+    "N=3 medians · full warm · Q8BASE is the 32k tg winner",
+    [("BASE32 q4 ub512", 54.9, BLUE), ("UB1024 q4", 55.6, PURPLE),
+     ("★ Q8BASE q8 ub512", 62.2, GREEN), ("Q8UB1024", 58.5, ORANGE),
+     ("MOECACHE512", 15.7, RED), ("NC17", 48.7, RED)], 70)
+bar("phase1-draft.svg", "Phase 1 draft-path tweaks (32K, mean tg)",
+    "none beats Q8BASE 62.2 — research only, no promotion",
+    [("Q8UB1024 plain", 53.8, BLUE), ("dub256", 56.3, GREEN),
+     ("poll100", 56.3, ORANGE), ("psplit25", 53.6, PURPLE)], 70)
 print("polished charts done")

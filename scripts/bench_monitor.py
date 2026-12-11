@@ -207,6 +207,89 @@ def _rows(limit: int = 400) -> list[dict]:
     return rows
 
 
+# Sidecar suites (engine32 / titan_engine / verify* / ...) each append their own
+# JSONL under data/bench/<suite>/. The STATUS page merges the newest rows from
+# the main matrix + the newest sidecar suite so live runs are actually visible.
+SUITE_JSONL = (
+    "titan_engine/titan_engine.jsonl",
+    "engine32/engine32.jsonl",
+    "verify34/verify34.jsonl",
+    "verify3/verify3.jsonl",
+    "threads_ab/threads_ab.jsonl",
+    "ab_sweep/ab_sweep.jsonl",
+    "f16_ub256/f16_ub256.jsonl",
+    "fast_suite/fast_suite.jsonl",
+    "mtp256/mtp256.jsonl",
+)
+
+
+def _suite_rows(limit: int = 120) -> tuple[list[dict], str]:
+    """Newest sidecar suite rows (by file mtime), normalised for display."""
+    best_path, best_mtime = None, -1.0
+    for rel in SUITE_JSONL:
+        p = os.path.join(OUT, *rel.split("/"))
+        try:
+            mt = os.path.getmtime(p)
+        except OSError:
+            continue
+        if mt > best_mtime:
+            best_mtime, best_path = mt, p
+    if not best_path:
+        return [], ""
+    name = os.path.relpath(best_path, OUT).replace("\\", "/")
+    raw = _read_text(best_path, 4_000_000)
+    if not raw:
+        return [], name
+    out: list[dict] = []
+    for line in raw.splitlines()[-limit:]:
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        if not isinstance(r, dict):
+            continue
+        # normalise the many suite schemas into one display shape
+        pp = r.get("pp_tps", r.get("prefill_tps"))
+        tg = r.get("tg_tps", r.get("decode_tps"))
+        nf = r.get("needle_found")
+        out.append({
+            "suite": name,
+            "run_key": r.get("run_key", ""),
+            "config": r.get("config") or r.get("variant") or "",
+            "cell": r.get("cell", ""),
+            "ctx": r.get("ctx"),
+            "kv": r.get("kv"),
+            "mtp": r.get("mtp"),
+            "p_min": r.get("p_min"),
+            "ncmoe": r.get("ncmoe"),
+            "ubatch": r.get("ubatch"),
+            "backend_sampling": r.get("backend_sampling"),
+            "moe_cache_mib": r.get("moe_cache_mib"),
+            "pass_n": r.get("pass"),
+            "workload": r.get("workload"),
+            "pp": pp,
+            "tg": tg,
+            "ttft_s": r.get("ttft_s"),
+            "accept_pct": r.get("accept_pct"),
+            "peak_vram_gib": r.get("peak_vram_gib"),
+            "peak_vram_ded_gib": r.get("peak_vram_ded_gib"),
+            "peak_ram_gib": r.get("peak_ram_gib"),
+            "pages_in_s": r.get("pages_in_s", r.get("pages_input_per_sec")),
+            "disk_mbps": r.get("disk_mbps", r.get("disk_read_mbps")),
+            "prompt_tokens": r.get("prompt_tokens"),
+            "output_tokens": r.get("output_tokens"),
+            "needle": ("%s/3" % nf) if nf is not None else "?",
+            "needle_found": nf,
+            "ok": bool(r.get("ok")),
+            "stability": r.get("stability") or ("PASS" if r.get("ok") else "FAIL"),
+            "error": (str(r.get("error"))[:200] if r.get("error") else None),
+        })
+    return out, name
+
+
 def _tail(path: str, n: int = 22) -> list[str]:
     raw = _read_text(path, 60_000)
     if not raw:
@@ -291,6 +374,63 @@ def _live_log() -> dict:
         return {"name": "", "lines": []}
 
 
+# Mirrors scripts/titan_engine.py CONFIGS (keep in sync): the runner executes
+# these in order, 3 passes x 6 cells each = 72 cells. Used only to render the
+# "still waiting" queue view; if they drift, the queue is still derived from
+# which run_keys are actually present in the JSONL.
+LIVE_PLAN = [
+    ("Q8UB1024", []),
+    ("Q8UB1024-dub256", ["--spec-draft-n-ubatch", "256"]),
+    ("Q8UB1024-poll100", ["--poll", "100", "--poll-batch", "1"]),
+    ("Q8UB1024-psplit25", ["--spec-draft-p-split", "0.25"]),
+]
+LIVE_CELLS = ["retrieval1", "retrieval2", "json1", "json2", "prose1", "prose2"]
+
+
+def _live_queue(suite_rows: list[dict], hb_detail: str) -> dict:
+    """Derive still-waiting cells for the titan_engine plan from done run_keys.
+
+    States: done (in JSONL) · running (the cell named in the heartbeat detail)
+    · waiting (everything else, in plan order). Falls back to empty when the
+    live suite is not titan_engine.
+    """
+    keys = {r.get("run_key") for r in suite_rows if r.get("run_key")}
+    # current cell: heartbeat detail looks like
+    # "Q8UB1024-dub256 pass3 retrieval2 ctx=..." (handover text may vary)
+    cur_cfg, cur_pass, cur_cell = "", 0, ""
+    m = re.search(r"(\S+)\s+pass(\d+)\s+(\S+)", hb_detail or "")
+    if m:
+        cur_cfg, cur_pass, cur_cell = m.group(1), int(m.group(2)), m.group(3)
+    plan, done_n, wait_n = [], 0, 0
+    for cfg_key, _extra in LIVE_PLAN:
+        for p in (1, 2, 3):
+            for cell in LIVE_CELLS:
+                # run_key shape in titan_engine.py:
+                # "{key} pass{p} {cell} ctx=... (tag differs per extra args)"
+                state = "waiting"
+                for k in keys:
+                    if k.startswith(f"{cfg_key} pass{p} {cell} "):
+                        state = "done"
+                        break
+                if cfg_key == cur_cfg and p == cur_pass and cell == cur_cell and state != "done":
+                    state = "running"
+                if state == "done":
+                    done_n += 1
+                elif state == "waiting":
+                    wait_n += 1
+                plan.append({"config": cfg_key, "pass": p, "cell": cell, "state": state})
+    # first waiting/running in plan order = "next up"
+    nxt = next((x for x in plan if x["state"] in ("running", "waiting")), None)
+    return {
+        "total": len(plan),
+        "done": done_n,
+        "waiting": wait_n,
+        "current": {"config": cur_cfg, "pass": cur_pass, "cell": cur_cell} if cur_cfg else None,
+        "next": nxt,
+        "queue": plan,
+    }
+
+
 def status() -> dict:
     rows = _rows()
     latest = []
@@ -302,6 +442,16 @@ def status() -> dict:
             "needle": "%s/3" % (r.get("needle_found") if r.get("needle_found") is not None else "?"),
             "stability": r.get("stability"),
         })
+    suite_rows, suite_name = _suite_rows()
+    # Live = newest sidecar suite (incl. the in-flight titan_engine/32K runs) when
+    # it has rows; otherwise fall back to the main matrix tail.
+    live_latest = suite_rows[-16:] if suite_rows else latest
+    passed = sum(1 for r in suite_rows if r.get("ok"))
+    failed = sum(1 for r in suite_rows if not r.get("ok"))
+    done_cells = len({r.get("run_key") for r in suite_rows if r.get("run_key")})
+    hb_now = _heartbeat() or {}
+    queue = _live_queue(suite_rows, hb_now.get("detail") or "") if suite_name == "titan_engine/titan_engine.jsonl" else {
+        "total": 0, "done": done_cells, "waiting": 0, "current": None, "next": None, "queue": []}
     ip = lan_ip()
     pc_state = {}
     try:
@@ -316,6 +466,12 @@ def status() -> dict:
         "runner": runner_state(),
         "rows": len(rows),
         "latest": latest,
+        "live_latest": live_latest,
+        "live_suite": suite_name,
+        "live_passed": passed,
+        "live_failed": failed,
+        "live_done": done_cells,
+        "queue": queue,
         "best": _best(rows),
         "report_ready": os.path.isfile(os.path.join(OUT, "BENCHMARK_REPORT.md")),
         "log": _tail(os.path.join(OUT, "bench.log")),

@@ -1,0 +1,62 @@
+[17:03:23] loaded A1-f16-51k-n24 ctx=51200 kv=f16/f16 ncmoe=24 ub=512 loadVRAM=12.73 served=51200
+[17:03:32] warm100 done bytes=11542724608 rate=1492.06 MB/s
+[17:04:27] ROW A1-f16-51k-n24         retrieval1 retrieval pp=166.5 tg=40.96 acc=67.7 vramP=13.222 vramD=13.781 pages=48455.5 needle=3
+[17:04:57] ROW A1-f16-51k-n24         retrieval2 retrieval pp=278.65 tg=59.42 acc=84.9 vramP=13.222 vramD=13.781 pages=10985.8 needle=3
+[17:05:13] ROW A1-f16-51k-n24         json1  json      pp=195.4 tg=55.75 acc=86.2 vramP=13.222 vramD=13.781 pages=5861.3 needle=3
+[17:05:26] ROW A1-f16-51k-n24         json2  json      pp=241.8 tg=62.14 acc=93.3 vramP=13.222 vramD=13.781 pages=55575.4 needle=3
+[17:05:42] ROW A1-f16-51k-n24         prose1 prose     pp=216.01 tg=50.55 acc=67.5 vramP=13.222 vramD=13.781 pages=25622.7 needle=0
+[17:05:57] ROW A1-f16-51k-n24         prose2 prose     pp=238.4 tg=49.1 acc=63.0 vramP=13.222 vramD=13.781 pages=6109.7 needle=0
+[17:07:04] loaded A2-f16-51k-n26 ctx=51200 kv=f16/f16 ncmoe=26 ub=512 loadVRAM=11.84 served=51200
+[17:07:13] warm100 done bytes=12515803136 rate=1822.67 MB/s
+[17:08:15] ROW A2-f16-51k-n26         retrieval1 retrieval pp=144.75 tg=39.57 acc=67.7 vramP=12.312 vramD=12.87 pages=44659.4 needle=3
+[17:08:49] ROW A2-f16-51k-n26         retrieval2 retrieval pp=243.13 tg=52.16 acc=84.9 vramP=12.312 vramD=12.877 pages=21303.4 needle=3
+[17:09:06] ROW A2-f16-51k-n26         json1  json      pp=171.27 tg=58.67 acc=93.3 vramP=12.312 vramD=12.874 pages=7875.4 needle=3
+[17:09:20] ROW A2-f16-51k-n26         json2  json      pp=223.82 tg=62.32 acc=93.6 vramP=12.312 vramD=12.87 pages=954.3 needle=3
+[17:09:36] ROW A2-f16-51k-n26         prose1 prose     pp=220.6 tg=50.2 acc=72.8 vramP=12.312 vramD=12.87 pages=7882.0 needle=0
+[17:09:54] ROW A2-f16-51k-n26         prose2 prose     pp=207.96 tg=38.86 acc=65.5 vramP=12.312 vramD=12.874 pages=34286.3 needle=0
+[17:11:08] loaded A3-f16-102k-n26 ctx=102400 kv=f16/f16 ncmoe=26 ub=512 loadVRAM=13.06 served=102400
+[17:11:20] warm100 done bytes=12515803136 rate=1240.19 MB/s
+[17:12:22] ROW A3-f16-102k-n26        retrieval1 retrieval pp=146.76 tg=36.98 acc=67.7 vramP=13.762 vramD=14.321 pages=45195.8 needle=3
+[17:12:57] ROW A3-f16-102k-n26        retrieval2 retrieval pp=233.45 tg=45.85 acc=84.9 vramP=13.762 vramD=14.321 pages=24970.0 needle=3
+[17:13:16] ROW A3-f16-102k-n26        json1  json      pp=153.05 tg=53.65 acc=93.0 vramP=13.762 vramD=14.326 pages=9184.1 needle=3
+[17:13:31] ROW A3-f16-102k-n26        json2  json      pp=223.67 tg=50.58 acc=72.8 vramP=13.762 vramD=14.321 pages=2043.5 needle=0
+[17:13:50] ROW A3-f16-102k-n26        prose1 prose     pp=217.98 tg=37.06 acc=52.7 vramP=13.762 vramD=14.321 pages=12320.9 needle=3
+[17:14:06] ROW A3-f16-102k-n26        prose2 prose     pp=207.4 tg=51.34 acc=68.4 vramP=13.762 vramD=14.321 pages=3568.7 needle=0
+[17:15:11] loaded A4-f16-102k-n28 ctx=102400 kv=f16/f16 ncmoe=28 ub=512 loadVRAM=12.15 served=102400
+[17:15:23] warm100 done bytes=13488881664 rate=1281.07 MB/s
+[17:16:30] ROW A4-f16-102k-n28        retrieval1 retrieval pp=133.7 tg=34.59 acc=67.7 vramP=12.851 vramD=13.409 pages=44067.9 needle=3
+[17:17:14] ROW A4-f16-102k-n28        retrieval2 retrieval pp=190.1 tg=43.01 acc=84.9 vramP=12.851 vramD=13.414 pages=24596.4 needle=3
+[17:17:37] ROW A4-f16-102k-n28        json1  json      pp=114.28 tg=49.29 acc=94.6 vramP=12.851 vramD=13.409 pages=30019.7 needle=3
+[17:17:53] ROW A4-f16-102k-n28        json2  json      pp=200.69 tg=51.57 acc=88.1 vramP=12.851 vramD=13.409 pages=4986.1 needle=3
+[17:18:12] ROW A4-f16-102k-n28        prose1 prose     pp=157.75 tg=46.43 acc=67.6 vramP=12.851 vramD=13.41 pages=15429.4 needle=0
+[17:18:28] ROW A4-f16-102k-n28        prose2 prose     pp=204.57 tg=50.04 acc=74.1 vramP=12.851 vramD=13.409 pages=9714.2 needle=0
+[17:19:32] loaded A5-Kf16Vq8-102k-n24 ctx=102400 kv=f16/q8_0 ncmoe=24 ub=512 loadVRAM=13.51 served=102400
+[17:19:41] warm100 done bytes=11542724608 rate=1293.09 MB/s
+[17:20:33] ROW A5-Kf16Vq8-102k-n24    retrieval1 retrieval pp=174.77 tg=45.96 acc=67.7 vramP=14.207 vramD=14.765 pages=48587.3 needle=3
+[17:21:03] ROW A5-Kf16Vq8-102k-n24    retrieval2 retrieval pp=275.5 tg=52.64 acc=72.9 vramP=14.209 vramD=14.767 pages=34233.0 needle=3
+[17:21:19] ROW A5-Kf16Vq8-102k-n24    json1  json      pp=212.2 tg=56.96 acc=85.4 vramP=14.209 vramD=14.772 pages=8142.8 needle=3
+[17:21:32] ROW A5-Kf16Vq8-102k-n24    json2  json      pp=230.07 tg=62.01 acc=85.4 vramP=14.209 vramD=14.767 pages=10516.1 needle=3
+[17:21:47] ROW A5-Kf16Vq8-102k-n24    prose1 prose     pp=235.08 tg=55.42 acc=72.0 vramP=14.209 vramD=14.767 pages=685.8 needle=0
+[17:22:01] ROW A5-Kf16Vq8-102k-n24    prose2 prose     pp=235.64 tg=54.47 acc=71.6 vramP=14.209 vramD=14.767 pages=12232.3 needle=0
+[17:23:04] loaded B0-256k-ub512 ctx=256000 kv=q4_0/q4_0 ncmoe=26 ub=512 loadVRAM=12.03 served=256000
+[17:23:16] warm100 done bytes=12515803136 rate=1274.81 MB/s
+[17:24:47] ROW B0-256k-ub512          retrieval1 retrieval pp=196.17 tg=30.1 acc=None vramP=12.14 vramD=12.724 pages=45715.7 needle=3
+[17:25:54] ROW B0-256k-ub512          retrieval2 retrieval pp=252.33 tg=29.5 acc=None vramP=12.14 vramD=12.888 pages=42659.0 needle=3
+[17:26:15] ROW B0-256k-ub512          json1  json      pp=205.22 tg=31.18 acc=None vramP=12.14 vramD=12.683 pages=9236.8 needle=3
+[17:26:36] ROW B0-256k-ub512          prose1 prose     pp=204.08 tg=31.31 acc=None vramP=12.14 vramD=12.738 pages=35015.5 needle=0
+[17:27:11] loaded B1-256k-ub1024 ctx=256000 kv=q4_0/q4_0 ncmoe=26 ub=1024 loadVRAM=12.49 served=256000
+[17:27:23] warm100 done bytes=12515803136 rate=1101.15 MB/s
+[17:28:27] ROW B1-256k-ub1024         retrieval1 retrieval pp=285.56 tg=29.09 acc=None vramP=12.632 vramD=13.251 pages=51234.4 needle=3
+[17:29:09] ROW B1-256k-ub1024         retrieval2 retrieval pp=417.99 tg=31.08 acc=None vramP=12.632 vramD=13.241 pages=19877.9 needle=3
+[17:29:27] ROW B1-256k-ub1024         json1  json      pp=301.22 tg=31.91 acc=None vramP=12.632 vramD=13.241 pages=8294.6 needle=0
+[17:29:44] ROW B1-256k-ub1024         prose1 prose     pp=352.93 tg=31.71 acc=None vramP=12.633 vramD=13.241 pages=4357.3 needle=0
+[17:32:38] ROW B1-256k-ub1024         retrieval64k retrieval pp=383.18 tg=28.08 acc=None vramP=12.727 vramD=13.321 pages=33400.2 needle=3
+[17:32:39] F16UB DONE
+=== F16 KV + ub1024@256k SUMMARY ===
+A1-f16-51k-n24         r2pp=278.65 r2tg=59.42 json-tg=58.95 prose-tg=49.83 peakP=13.22 peakD=13.78 needle=3/3 runs=6
+A2-f16-51k-n26         r2pp=243.13 r2tg=52.16 json-tg=60.5 prose-tg=44.53 peakP=12.31 peakD=12.88 needle=3/3 runs=6
+A3-f16-102k-n26        r2pp=233.45 r2tg=45.85 json-tg=52.11 prose-tg=44.2 peakP=13.76 peakD=14.33 needle=3/3 runs=6
+A4-f16-102k-n28        r2pp=190.1 r2tg=43.01 json-tg=50.43 prose-tg=48.23 peakP=12.85 peakD=13.41 needle=3/3 runs=6
+A5-Kf16Vq8-102k-n24    r2pp=275.5 r2tg=52.64 json-tg=59.48 prose-tg=54.95 peakP=14.21 peakD=14.77 needle=3/3 runs=6
+B0-256k-ub512          r2pp=252.33 r2tg=29.5 json-tg=31.18 prose-tg=31.31 peakP=12.14 peakD=12.89 needle=3/3 runs=4
+B1-256k-ub1024         r2pp=417.99 r2tg=31.08 json-tg=31.91 prose-tg=31.71 peakP=12.73 peakD=13.32 needle=3/3 runs=5

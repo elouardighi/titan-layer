@@ -1,0 +1,59 @@
+=== 32K GATE SUITE (medians) ===
+Locked main-matrix refs: q8 d3 json tg61.0 (nc21) · q4 off retrieval pp260.0 (nc19)
+--- BASE32 runs=18 ---
+  retrieval1 pp=290.21 [198.82..300.76]  tg=57.3 [52.81..60.75]  acc=70.0
+  retrieval2 pp=300.61 [297.33..301.01]  tg=57.66 [52.08..57.97]  acc=70.0
+  json1  pp=261.91 [245.44..264.65]  tg=56.89 [56.4..57.15]  acc=69.2
+  json2  pp=262.39 [257.56..264.98]  tg=53.82 [52.12..55.71]  acc=63.7
+  prose1 pp=255.95 [254.78..260.54]  tg=50.63 [45.46..51.67]  acc=57.5
+  prose2 pp=261.76 [258.84..262.63]  tg=55.58 [51.34..56.48]  acc=67.5
+  peakVRAM proc=13.50 GiB  dedicated=14.28 GiB
+--- UB1024 runs=18 ---
+  retrieval1 pp=515.84 [280.66..519.98]  tg=56.64 [51.85..56.97]  acc=68.9
+  retrieval2 pp=520.42 [520.03..522.47]  tg=57.21 [56.88..57.58]  acc=68.9
+  json1  pp=453.43 [404.75..453.68]  tg=58.6 [53.39..59.27]  acc=71.8
+  json2  pp=453.24 [450.75..454.52]  tg=57.88 [49.82..67.86]  acc=69.5
+  prose1 pp=443.04 [438.67..445.92]  tg=49.87 [49.38..55.34]  acc=55.1
+  prose2 pp=443.55 [443.17..443.69]  tg=54.44 [53.04..58.6]  acc=63.0
+  peakVRAM proc=13.68 GiB  dedicated=14.45 GiB
+--- MOECACHE512 runs=18 ---
+  retrieval1 pp=311.88 [193.14..314.62]  tg=17.0 [15.78..18.67]  acc=72.9
+  retrieval2 pp=315.76 [306.43..317.33]  tg=19.68 [19.65..20.24]  acc=90.2
+  json1  pp=270.87 [246.2..273.27]  tg=14.95 [14.8..15.27]  acc=66.4
+  json2  pp=270.22 [258.61..271.24]  tg=15.09 [14.42..15.71]  acc=66.4
+  prose1 pp=267.2 [255.79..269.54]  tg=14.5 [13.77..15.15]  acc=59.0
+  prose2 pp=263.85 [260.24..268.55]  tg=14.49 [14.23..14.71]  acc=63.1
+  peakVRAM proc=14.01 GiB  dedicated=14.78 GiB
+--- NC17 runs=18 ---
+  retrieval1 pp=318.71 [216.8..320.9]  tg=49.89 [47.44..51.79]  acc=70.0
+  retrieval2 pp=320.82 [320.45..321.01]  tg=50.3 [47.85..54.53]  acc=70.0
+  json1  pp=282.62 [260.97..284.44]  tg=50.15 [44.25..50.79]  acc=69.5
+  json2  pp=282.68 [282.01..283.13]  tg=46.58 [45.24..47.15]  acc=63.0
+  prose1 pp=278.97 [277.0..279.0]  tg=48.01 [46.02..50.04]  acc=65.4
+  prose2 pp=279.42 [279.16..279.43]  tg=48.56 [48.11..48.75]  acc=66.1
+  peakVRAM proc=14.36 GiB  dedicated=15.13 GiB
+--- Q8BASE runs=18 ---
+  retrieval1 pp=311.19 [203.23..312.15]  tg=64.89 [62.73..66.83]  acc=84.9
+  retrieval2 pp=308.55 [299.4..312.15]  tg=66.41 [66.1..66.6]  acc=84.9
+  json1  pp=271.16 [245.24..272.77]  tg=66.55 [57.42..70.63]  acc=87.3
+  json2  pp=273.87 [268.62..274.24]  tg=68.28 [53.26..69.96]  acc=87.8
+  prose1 pp=270.18 [267.82..270.78]  tg=55.63 [54.34..55.68]  acc=65.7
+  prose2 pp=269.99 [263.65..270.01]  tg=54.15 [51.8..57.3]  acc=63.0
+  peakVRAM proc=13.70 GiB  dedicated=14.47 GiB
+--- Q8UB1024 runs=18 ---
+  retrieval1 pp=526.99 [278.17..527.48]  tg=57.52 [51.32..59.92]  acc=68.9
+  retrieval2 pp=524.65 [523.23..527.41]  tg=60.36 [57.41..60.49]  acc=74.1
+  json1  pp=454.67 [401.57..454.83]  tg=51.63 [49.37..58.71]  acc=58.5
+  json2  pp=453.12 [446.21..453.88]  tg=70.66 [65.75..72.13]  acc=95.8
+  prose1 pp=446.64 [441.13..447.47]  tg=54.19 [52.21..55.55]  acc=63.3
+  prose2 pp=446.0 [445.24..448.08]  tg=55.48 [54.14..56.54]  acc=65.3
+  peakVRAM proc=13.88 GiB  dedicated=14.65 GiB
+BASE32 mean-tg=54.92
+UB1024: mean-tg=55.60 (101.2% of BASE32) r2pp=520.42 (BASE32 300.61) peakP=13.68 -> FASTER
+MOECACHE512: mean-tg=15.74 (28.7% of BASE32) r2pp=315.76 (BASE32 300.61) peakP=14.01 -> no-promote
+NC17: mean-tg=48.72 (88.7% of BASE32) r2pp=320.82 (BASE32 300.61) peakP=14.36 -> no-promote
+Q8BASE: mean-tg=62.20 (113.3% of BASE32) r2pp=308.55 (BASE32 300.61) peakP=13.70 -> FASTER
+Q8UB1024: mean-tg=58.46 (106.5% of BASE32) r2pp=524.65 (BASE32 300.61) peakP=13.88 -> FASTER
+BATCH conc=8: agg=22.1 tok/s per-stream=2.8 wall=92.8s errs=0 vramP=14.29
+BATCH conc=16: agg=25.8 tok/s per-stream=1.6 wall=159.0s errs=0 vramP=14.292
+BATCH conc=None: agg=None tok/s per-stream=None wall=Nones errs=None vramP=None

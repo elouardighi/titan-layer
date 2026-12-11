@@ -14,9 +14,15 @@ const PRESETS = [
   },
   {
     id: "preset:fastest-32k",
-    label: "Fastest decode — 32K · q4_0 · MTP d3 · tg 58.3",
-    result: "tg 58.3 tok/s · acc 92% · VRAM 14.38 GiB · needle 3/3 · ctx 32768 kv q4_0 mtp draft-mtp d3 p_min -1 ncmoe 22",
-    ctx: 32768, kv: "q4_0", mtp: "draft-mtp", dn: 3, pmin: -1, ncmoe: 22,
+    label: "Fastest decode — 32K · q8_0 · MTP d3 + -bs · tg 62.2 median",
+    result: "32K gate N=3 medians: mean-tg 62.20 (113% of BASE32) · r2 pp 308.6 · json 66.6/68.3 · acc 84.9-87.8% · proc VRAM 13.70 GiB · needle 3/3 · ctx 32768 kv q8_0 mtp draft-mtp d3 p_min -1 ncmoe 21 ub512 -bs",
+    ctx: 32768, kv: "q8_0", mtp: "draft-mtp", dn: 3, pmin: -1, ncmoe: 21, ub: 512,
+  },
+  {
+    id: "preset:fastprefill-32k",
+    label: "Fastest prefill — 32K · q8_0 · ub1024 -bs · pp 524.7",
+    result: "32K gate N=3 medians: r2 pp 524.65 · mean-tg 58.46 (106% of BASE32) · json tg 51.6/70.7 · proc VRAM 13.88 GiB · needle 3/3 · ctx 32768 kv q8_0 mtp draft-mtp d3 p_min -1 ncmoe 21 ub1024 -bs",
+    ctx: 32768, kv: "q8_0", mtp: "draft-mtp", dn: 3, pmin: -1, ncmoe: 21, ub: 1024,
   },
   {
     id: "preset:balanced-51k",
@@ -191,6 +197,8 @@ export default function Models() {
     setKvK(p.kv); setKvV(p.kv);
     setNcmoe(p.ncmoe);
     setMtpMode(p.mtp); setDraftN(p.dn); setDraftPmin(p.pmin);
+    if (p.ub != null) setUbatch(p.ub);
+    if (p.bs != null) setBackendSampling(!!p.bs);
   };
   const applySaved = (c: any) => {
     try {

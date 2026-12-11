@@ -102,6 +102,49 @@ textarea{width:100%;min-height:52px;max-height:150px;resize:vertical;background:
 #gate.on{display:flex}
 #gate input{font:inherit;font-size:20px;letter-spacing:.3em;text-align:center;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0a0d12;color:var(--fg);width:200px;text-transform:uppercase}
 .tag{font-size:10px;padding:2px 6px;border-radius:6px;background:#1a2130;color:#9fb0c6;font-weight:700}
+/* --- remote v2: pass/running clarity + tap-for-detail --- */
+.hero{border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 11px;background:linear-gradient(160deg,#101623,#0d1016 55%,#0d1420)}
+.hero .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hero .big{font-size:27px}
+.hero .sub{font-size:13px;color:var(--dim);margin-top:3px;word-break:break-word}
+.pill.pass{border-color:#1d4132;color:#7ddaa8;background:#0e1a13}
+.pill.run{border-color:#23406b;color:#8fc4ff;background:#0d1524}
+.pill.fail{border-color:#57202a;color:#ff8d99;background:#1a0d12}
+.prog{display:flex;gap:8px;margin-top:12px}
+.prog .seg{flex:1;text-align:center;border:1px solid var(--line);border-radius:12px;padding:8px 4px;background:#0a0d12}
+.prog .seg b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.prog .seg span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.prog .seg.ok{border-color:#1d4132}.prog .seg.ok b{color:#7ddaa8}
+.prog .seg.bad{border-color:#57202a}.prog .seg.bad b{color:#ff8d99}
+.prog .seg.live{border-color:#23406b}.prog .seg.live b{color:#8fc4ff}
+.prog .seg.wait{border-color:#3a3320}.prog .seg.wait b{color:#f2b33d}
+.queue{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.queue .qrow{display:flex;justify-content:space-between;gap:8px;padding:5px 7px;border-radius:8px;font-size:12px}
+.queue .qrow.run{background:#0d1524;border:1px solid #23406b}
+.queue .qrow.done{color:var(--dim)}
+.queue .qrow.done .qs{color:#7ddaa8}
+.queue .qs{font-weight:800;font-size:10px;letter-spacing:.06em;white-space:nowrap}
+.queue .qs.run{color:#8fc4ff}.queue .qs.wait{color:#f2b33d}.queue .qs.done{color:#7ddaa8}
+.livebar{height:9px;border-radius:99px;background:#0a0d12;border:1px solid var(--line);overflow:hidden;margin-top:10px}
+.livebar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2b7fff,#35d07f);transition:width .6s}
+table.results{width:100%}
+table.results tbody tr.rrow{cursor:pointer}
+table.results tbody tr.rrow:active{background:#141a24}
+table.results tbody tr.rrow td{padding:8px 4px}
+.badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:999px;border:1px solid var(--line);background:#141a24;color:#9fb0c6}
+.badge.pass{border-color:#1d4132;color:#7ddaa8;background:#0e1a13}
+.badge.fail{border-color:#57202a;color:#ff8d99;background:#1a0d12}
+.badge.run{border-color:#23406b;color:#8fc4ff;background:#0d1524}
+tr.st-pass td:first-child{border-left:3px solid var(--ok)}
+tr.st-fail td:first-child{border-left:3px solid var(--bad)}
+tr.st-run td:first-child{border-left:3px solid var(--acc)}
+.detail{display:none;background:#0a0d12}
+.detail.open{display:table-cell}
+.detail .inner{padding:10px 11px 12px;border-top:1px dashed var(--line)}
+.detail .grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin-top:6px}
+.detail .dk{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.detail .dv{font-size:13px;font-variant-numeric:tabular-nums}
+.refreshhint{font-size:11px;color:var(--dim);margin-top:6px}
 </style>
 </head>
 <body>
@@ -124,15 +167,27 @@ textarea{width:100%;min-height:52px;max-height:150px;resize:vertical;background:
 
 <!-- ============================ STATUS ============================ -->
 <section id="tab-status">
-  <div class="card">
-    <div class="row">
+  <div class="hero" id="heroCard">
+    <div class="top">
       <span id="pill" class="pill"><span class="dot"></span><span id="stateTxt">connecting…</span></span>
       <span class="mut mono" id="clock">--:--:--</span>
     </div>
     <div style="margin-top:10px">
       <div class="big" id="headline">Waiting for status…</div>
-      <div class="mut" id="subline">Polls the PC every 4 seconds.</div>
+      <div class="sub" id="subline">Polls the PC every 4 seconds.</div>
     </div>
+    <div class="prog">
+      <div class="seg ok"><b id="progPass">—</b><span>passed</span></div>
+      <div class="seg live"><b id="progLive">—</b><span>running now</span></div>
+      <div class="seg wait"><b id="progWait">—</b><span>still waiting</span></div>
+      <div class="seg bad"><b id="progFail">—</b><span>failed</span></div>
+    </div>
+    <div class="livebar" id="liveBar"><i></i></div>
+    <div class="mut mono" id="liveSuite" style="margin-top:7px;font-size:11px">—</div>
+    <details id="queueBox" open style="border-top:1px dashed var(--line);padding-top:9px;margin-top:9px">
+      <summary id="queueTitle">⏳ STILL WAITING — queue</summary>
+      <div class="queue" id="queueList" style="border-top:0;margin-top:4px;padding-top:4px"><div class="mut">—</div></div>
+    </details>
   </div>
 
   <div class="card">
@@ -173,15 +228,16 @@ textarea{width:100%;min-height:52px;max-height:150px;resize:vertical;background:
 
   <div class="card" style="margin-top:11px">
     <div class="row" style="margin-bottom:5px">
-      <span class="mut" style="font-weight:700;letter-spacing:.12em">LATEST RESULTS</span>
+      <span class="mut" style="font-weight:700;letter-spacing:.12em">LIVE RESULTS — TAP A ROW FOR DETAIL</span>
       <a href="#" id="reportLink" style="font-size:12px" hidden>report</a>
     </div>
     <div class="scroll">
-      <table>
-        <thead><tr><th>ctx</th><th>kv</th><th>mtp</th><th>work</th><th>pp</th><th>tg</th><th>needle</th><th>state</th></tr></thead>
-        <tbody id="tbody"><tr><td colspan="8" class="mut">no runs yet</td></tr></tbody>
+      <table class="results">
+        <thead><tr><th>cell</th><th>ctx·kv·mtp</th><th>pp</th><th>tg</th><th>needle</th><th>state</th></tr></thead>
+        <tbody id="tbody"><tr><td colspan="6" class="mut">no runs yet</td></tr></tbody>
       </table>
     </div>
+    <div class="refreshhint">● green = passed · blue edge = just finished/running · red = failed · tap any row for full numbers, VRAM, pages-in and errors.</div>
     <div class="three" style="margin-top:9px">
       <a class="ghost" style="text-align:center;padding:10px;border-radius:10px" href="/api/download?name=benchmark_results.csv">CSV</a>
       <a class="ghost" style="text-align:center;padding:10px;border-radius:10px" href="/api/download?name=benchmark_results.json">JSON</a>
@@ -472,10 +528,30 @@ $("#alarmStop").onclick = () => { stopAlarm(); armed = false; localStorage.setIt
 
 /* ---------------- status ---------------- */
 function setState(st) {
-  $("#pill").className = "pill s-" + st;
-  const label = {waiting:"WAITING FOR DOWNLOAD", running:"BENCHMARKING", finished:"FINISHED",
-                 failed:"FAILED", stalled:"STOPPED", idle:"NOT STARTED"}[st] || String(st).toUpperCase();
+  const kind = (st === "running" || st === "waiting") ? "run" : (st === "finished" ? "pass" : (st === "failed" || st === "stalled") ? "fail" : "");
+  $("#pill").className = "pill s-" + st + (kind ? " " + kind : "");
+  const label = {waiting:"WAITING FOR DOWNLOAD", running:"● BENCHMARKING", finished:"✓ FINISHED",
+                 failed:"✗ FAILED", stalled:"■ STOPPED", idle:"NOT STARTED"}[st] || String(st).toUpperCase();
   $("#stateTxt").textContent = label;
+}
+/* esc() already defined above — reuse it */
+const fmtN = v => (v == null || v === "") ? "—" : (typeof v === "number" ? (Number.isInteger(v) ? v.toLocaleString() : v.toFixed(1)) : v);
+function detailRow(x) {
+  const bits = [];
+  const add = (k, v) => { if (v != null && v !== "") bits.push(`<div><div class="dk">${k}</div><div class="dv">${esc(fmtN(v))}</div></div>`); };
+  add("config", x.config); add("suite", x.suite); add("ctx / kv / mtp", [x.ctx, x.kv, x.mtp].filter(Boolean).join(" · "));
+  add("ncmoe / ubatch", [x.ncmoe != null ? "ncmoe " + x.ncmoe : "", x.ubatch != null ? "ub " + x.ubatch : "", x.backend_sampling ? "-bs" : "", x.moe_cache_mib ? "moe-cache " + x.moe_cache_mib : ""].filter(Boolean).join(" · "));
+  add("pp tok/s", x.pp); add("tg tok/s", x.tg); add("TTFT s", x.ttft_s); add("accept %", x.accept_pct);
+  add("VRAM proc GiB", x.peak_vram_gib); add("VRAM ded. GiB", x.peak_vram_ded_gib);
+  add("RAM GiB", x.peak_ram_gib); add("pages-in/s", x.pages_in_s); add("disk MB/s", x.disk_mbps);
+  add("prompt tokens", x.prompt_tokens); add("output tokens", x.output_tokens);
+  add("needle", x.needle_found != null ? x.needle_found + "/3" : null);
+  add("pass", x.pass_n != null ? "pass " + x.pass_n : null);
+  return `<tr class="detail"><td colspan="6"><div class="inner">` +
+    `<div class="mono mut" style="font-size:11px;word-break:break-all">${esc(x.run_key || x.config || "")}</div>` +
+    `<div class="grid2">${bits.join("")}</div>` +
+    (x.error ? `<div class="notice" style="color:#ff8d99">error: ${esc(x.error)}</div>` : "") +
+    `</div></td></tr>`;
 }
 function render(s) {
   const d = s.download, r = s.runner;
@@ -522,14 +598,57 @@ function render(s) {
       if ($("#stGpu")) $("#stGpu").textContent = (gpu.util != null ? (gpu.util + "%") : "-");
       if ($("#stRam")) $("#stRam").textContent = (ram.used_gib != null ? (ram.used_gib + " / " + (ram.total_gib ?? "?") + " GiB") : "-");
   const tb = $("#tbody");
-  if (s.latest && s.latest.length) {
-    tb.innerHTML = s.latest.slice().reverse().map(x => {
-      const st = x.stability || "";
-      const cls = st === "PASS" ? "g" : (st === "CHECK_FAIL" ? "y" : "r");
-      return `<tr><td>${x.ctx ?? ""}</td><td>${x.kv ?? ""}</td><td>${x.mtp ?? ""}</td>` +
-             `<td>${x.workload ?? ""}</td><td>${x.pp ?? ""}</td><td>${x.tg ?? ""}</td>` +
-             `<td>${x.needle ?? ""}</td><td class="${cls}">${st.replace("WDDM_SPILL","SPILL")}</td></tr>`;
+  const liveRows = (s.live_latest && s.live_latest.length) ? s.live_latest : (s.latest || []);
+  const isLive = !!(s.live_latest && s.live_latest.length && s.live_suite);
+  if ($("#progPass")) $("#progPass").textContent = s.live_passed != null ? s.live_passed : "—";
+  if ($("#progFail")) $("#progFail").textContent = s.live_failed != null ? s.live_failed : "—";
+  const q = s.queue || {};
+  if ($("#progWait")) $("#progWait").textContent = (q.total ? (q.waiting ?? "—") : "—");
+  if ($("#progLive")) $("#progLive").textContent = (r.state === "running" || r.state === "waiting") ? "●" : "—";
+  if ($("#liveSuite")) $("#liveSuite").textContent = isLive ? ("suite: " + s.live_suite + " · done " + (q.total ? (q.done + "/" + q.total) : (s.live_done ?? "—"))) : "main matrix";
+  if ($("#liveBar")) {
+    const tot = q.total || ((s.live_passed || 0) + (s.live_failed || 0));
+    const dn = q.total ? (q.done || 0) : (s.live_passed || 0);
+    $("#liveBar").querySelector("i").style.width = tot ? Math.round(100 * dn / tot) + "%" : "0%";
+  }
+  if ($("#queueList")) {
+    const items = (q.queue || []);
+    const pend = items.filter(x => x.state !== "done");
+    if ($("#queueTitle")) $("#queueTitle").textContent = pend.length ? ("⏳ STILL WAITING — " + pend.length + " cell" + (pend.length === 1 ? "" : "s") + " left (running + queued)") : "✓ QUEUE CLEAR — all cells done";
+    const show = pend.length ? pend : items.slice(-6);
+    $("#queueList").innerHTML = show.length ? show.map(x => {
+      const st = x.state === "done" ? "done" : (x.state === "running" ? "run" : "wait");
+      const lbl = x.state === "done" ? "✓ DONE" : (x.state === "running" ? "● RUNNING" : "⏳ WAITING");
+      return `<div class="qrow ${st}"><span class="mono">${esc(x.config)} · pass ${esc(x.pass)} · ${esc(x.cell)}</span><span class="qs ${st}">${lbl}</span></div>`;
+    }).join("") + (pend.length && items.length > pend.length ? `<div class="mut" style="margin-top:6px">+ ${(q.done ?? 0)} finished · ${q.total} total</div>` : "") : '<div class="mut">no live queue</div>';
+  }
+  if (liveRows && liveRows.length) {
+    tb.innerHTML = liveRows.slice().reverse().map(x => {
+      const st = x.stability || (x.ok ? "PASS" : "FAIL");
+      const isPass = st === "PASS" || x.ok === true;
+      const cls = isPass ? "pass" : "fail";
+      const edge = isPass ? "st-pass" : "st-fail";
+      const cfg = [x.ctx != null ? Number(x.ctx).toLocaleString() : "", x.kv || "", x.mtp || ""].filter(Boolean).join("·");
+      const cell = esc(x.cell || x.workload || x.config || "run");
+      return `<tr class="rrow ${edge}" data-run="${esc(x.run_key || "")}">` +
+        `<td><b>${cell}</b><div class="mut" style="font-size:10.5px">${esc(x.config || x.workload || "")}</div></td>` +
+        `<td>${esc(cfg)}</td>` +
+        `<td style="font-weight:800">${fmtN(x.pp)}</td>` +
+        `<td style="font-weight:800">${fmtN(x.tg)}</td>` +
+        `<td>${esc(x.needle ?? "—")}</td>` +
+        `<td><span class="badge ${cls}">${isPass ? "✓ PASS" : "✗ FAIL"}</span></td></tr>` +
+        detailRow(x);
     }).join("");
+    tb.querySelectorAll("tr.rrow").forEach(tr => {
+      tr.onclick = () => {
+        const det = tr.nextElementSibling;
+        const was = det && det.classList.contains("open");
+        tb.querySelectorAll("tr.detail").forEach(d => d.classList.remove("open"));
+        if (det && !was) det.classList.add("open");
+      };
+    });
+  } else {
+    tb.innerHTML = '<tr><td colspan="6" class="mut">no runs yet</td></tr>';
   }
   $("#reportLink").hidden = !s.report_ready;
   $("#log").textContent = (s.log || []).join("\n") || "—";

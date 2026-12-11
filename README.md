@@ -4,11 +4,11 @@
 
 # TITAN LAYER
 
-**Qwen4-35B-A3B, tuned to the metal on an RX 7800 XT 16 GB — 246 measured runs.**
+**Qwen4-35B-A3B, tuned to the metal on an RX 7800 XT 16 GB — 468 measured runs.**
 
 [![Build](https://img.shields.io/badge/llama.cpp-b13016%20Vulkan-1f6feb)](https://github.com/ggml-org/llama.cpp)
 [![Model](https://img.shields.io/badge/Qwen4--35B--A3B-UD--Q4_K_M-8957e5)](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF)
-[![Runs](https://img.shields.io/badge/benchmark--runs-246-238636)](#-every-profile-measured)
+[![Runs](https://img.shields.io/badge/benchmark--runs-468-238636)](#-every-profile-measured)
 [![License](https://img.shields.io/badge/license-MIT-blue)](#license)
 
 [REPRODUCE.md](REPRODUCE.md) · [Raw data](data/bench/) · [Charts](docs/assets/)
@@ -51,9 +51,13 @@ llama-server -c 102400 -ctk q4_0 -ctv q4_0 -fa on -np 1 -ncmoe 22 -ngl 99
 | BASE (pre-`-bs`) | 102400 · q4_0 · 22 · d3 · 512 · — | 298.1 | 52.3 | 13.83 GiB | reference point |
 | MTP off | 102400 · q4_0 · 22 · off · 512 · — | 289.2 | ~33 | 14.02 GiB | pure prefill / needle checks |
 | Gated MTP | 51200 · q4_0 · 22 · d3 p₀.₇₀ | ~236 | ~50.8, acc **97–99%** | 14.52 GiB | acceptance quality first |
-| Fastest decode | 32768 · q8_0 · 21 · d3 | 43.2 cached | **61.0**, acc 86% | 13.78 GiB | small-context max tg |
+| Fastest decode (32K) | 32768 · q8_0 · 21 · d3 · 512 · **-bs** | 308.6 | **62.2 mean** (r2 66.4) | 13.70 GiB | small-context max tg |
+| Fastest prefill (32K) | 32768 · q8_0 · 21 · d3 · **1024** · -bs | **524.6** | 58.5 mean | 13.88 GiB | 32k ingestion at max speed |
 | Max context | 256000 · q4_0 · 26 · off | 229.1 | 28.9 | 14.16 GiB | longest stable context |
+| Max context + ub1024 | 256000 · q4_0 · 26 · off · **1024** | **418.0** | 31.1–31.9 | 12.73 GiB | 256k prefill +66%, stable |
+| F16 KV (102K) | 102400 · K f16/V q8_0 · 24 · d3 | 275.5 | 52.6 | 14.21 GiB | best F16 tradeoff on 16 GB RAM |
 | d2 ❌ rejected | 102400 · q4_0 · 22 · d2 | 289.6 | 50.5 | 13.82 GiB | never beat d3 here |
+| MoE-cache ❌ rejected | 32768 · q4_0 · 21 · d3 · moe-cache 512 | 315.8 | **15.7** | 14.01 GiB | cache thrash kills decode |
 | tb16 ❌ rejected | `-t 8 -tb 16` | ≈290 | 55.2 (−10%) | 13.83 GiB | SMT hurts; keep tb8 |
 
 <sub>pp = prompt processing (prefill) · tg = token generation (decode) · bs = backend sampling · N=3 medians unless noted. Raw rows: `data/bench/**/*.jsonl`.</sub>
@@ -86,6 +90,14 @@ llama-server -c 102400 -ctk q4_0 -ctv q4_0 -fa on -np 1 -ncmoe 22 -ngl 99
 
 ![Max-context prefill ladder](docs/assets/max-ctx-pp.svg)
 
+![ubatch 1024 at 256k — full results (pp + tg + VRAM)](docs/assets/ub1024-256k-full.svg)
+
+![F16 KV on 16 GB RAM — full results (pp + tg + VRAM)](docs/assets/f16-kv-full.svg)
+
+![32K gate — mean tg by config](docs/assets/engine32-gate.svg)
+
+![Phase 1 draft-path tweaks — none beats Q8BASE](docs/assets/phase1-draft.svg)
+
 ---
 
 ## 🏆 Why TITAN LAYER beats LM Studio for this model on this PC
@@ -109,9 +121,9 @@ around it**, all measured on this machine:
 5. **No RAM hoarding.** `--cache-ram 0` (llama.cpp's default host cache is
    8 GiB!) plus orphan-process hygiene — a single orphan server collapsed
    pp **290 → 50** when we measured it. LM Studio does neither.
-6. **Measured, not guessed.** 246 runs across 7 suites, median gates before
-   anything became default — rejected variants (d2, tb16, ub1024@ncmoe22)
-   kept in the data so you can see *why*.
+6. **Measured, not guessed.** 468 runs across 10 suites, median gates before
+   anything became default — rejected variants (d2, tb16, moe-cache,
+   ub1024@ncmoe22) kept in the data so you can see *why*.
 
 > **Honest limits:** MTP acceptance is workload-dependent (free-form prose can
 > drop to ~40%, erasing the gain); `-ub 1024` prefill (494 pp) costs +0.34 GiB

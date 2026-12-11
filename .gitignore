@@ -21,6 +21,11 @@ data/*.sqlite*
 TITAN LAYER.exe
 screenshot.jpeg
 *.png
+!data/reddit/*.png
+electron/node_modules/
+electron/release/
+electron/build-resources/
+hop.exe
 
 # local runtime db / wal
 data/titan.db
