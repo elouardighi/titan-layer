@@ -48,7 +48,7 @@ def hero():
          f'<rect x="12" y="12" width="{W-24}" height="{H-24}" rx="16" fill="none" stroke="url(#heroG)" stroke-width="3"/>',
          f'<text x="{W//2}" y="94" font-family="Segoe UI,Arial" font-size="58" font-weight="800" fill="url(#heroG)" text-anchor="middle">TITAN LAYER</text>',
          f'<text x="{W//2}" y="138" font-family="Segoe UI,Arial" font-size="24" fill="{TXT}" text-anchor="middle">Qwen4-35B-A3B on RX 7800 XT 16 GB — measured, not guessed</text>',
-         f'<text x="{W//2}" y="168" font-family="Segoe UI,Arial" font-size="16" fill="{MUT}" text-anchor="middle">246 benchmark runs · exact flags + raw data in this repo · llama.cpp b13016 Vulkan</text>']
+         f'<text x="{W//2}" y="168" font-family="Segoe UI,Arial" font-size="16" fill="{MUT}" text-anchor="middle">468 benchmark runs · exact flags + raw data in this repo · llama.cpp b13016 Vulkan</text>']
     x = x0
     for big, lab, sub, _g, color in cards:
         L.append(f'<rect x="{x}" y="{y}" width="{cw}" height="182" rx="16" fill="{PANEL}" stroke="{color}" stroke-width="2"/>')

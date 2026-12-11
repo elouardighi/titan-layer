@@ -26,6 +26,17 @@
 | Decode `tg` | **61.9 tok/s mean** (JSON 68.6 / 69.9) |
 | Process VRAM | **13.83 GiB** (cap 14.5) |
 | Needle retrieval | **3/3** at 10/50/90% depth |
+| Benchmarks | **468 measured runs** (10 suites, raw JSONL in `data/bench/`) |
+
+### 🆕 Latest tests (Dec 10–11) — full results
+
+![ubatch 1024 at 256k — full results (pp + tg + VRAM)](docs/assets/ub1024-256k-full.svg)
+
+![F16 KV on 16 GB RAM — full results (pp + tg + VRAM)](docs/assets/f16-kv-full.svg)
+
+![32K gate — mean tg by config](docs/assets/engine32-gate.svg)
+
+![Phase 1 draft-path tweaks — none beats Q8BASE](docs/assets/phase1-draft.svg)
 
 ```text
 llama-server -c 102400 -ctk q4_0 -ctv q4_0 -fa on -np 1 -ncmoe 22 -ngl 99
@@ -89,14 +100,6 @@ llama-server -c 102400 -ctk q4_0 -ctv q4_0 -fa on -np 1 -ncmoe 22 -ngl 99
 ![First-request cold penalty](docs/assets/cold-penalty.svg)
 
 ![Max-context prefill ladder](docs/assets/max-ctx-pp.svg)
-
-![ubatch 1024 at 256k — full results (pp + tg + VRAM)](docs/assets/ub1024-256k-full.svg)
-
-![F16 KV on 16 GB RAM — full results (pp + tg + VRAM)](docs/assets/f16-kv-full.svg)
-
-![32K gate — mean tg by config](docs/assets/engine32-gate.svg)
-
-![Phase 1 draft-path tweaks — none beats Q8BASE](docs/assets/phase1-draft.svg)
 
 ---
 
