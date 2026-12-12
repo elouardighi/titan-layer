@@ -1,0 +1,5 @@
+{
+  "validation_accuracy": 0.8212,
+  "train_rows": 891,
+  "model": "RandomForest 400 trees pipeline"
+}

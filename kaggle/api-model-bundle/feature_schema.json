@@ -1,0 +1,16 @@
+{
+  "features": [
+    "Pclass",
+    "Sex",
+    "Age",
+    "SibSp",
+    "Parch",
+    "Fare",
+    "Embarked",
+    "Title",
+    "FamilySize",
+    "IsAlone"
+  ],
+  "target": "Survived",
+  "feature_engineering": "Title/FamilySize/IsAlone in pipeline input preparation"
+}
