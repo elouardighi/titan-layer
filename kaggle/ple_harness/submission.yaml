@@ -1,0 +1,14 @@
+# TITAN PLE harness entry (SAKILABS). See README.md before submitting.
+# Rules: plain scalars must not be secrets; env values are quoted strings.
+name: titan-ple
+model_api: google-cloud/gemini-3.8-flash
+install: >-
+  uv venv --python 3.12 /opt/harness/venv
+  && uv pip install --python /opt/harness/venv/bin/python -r {src}/requirements.txt
+serve: /opt/harness/venv/bin/python {src}/serve.py
+env:
+  LOG_LEVEL: "info"
+  TITAN_VERIFY_ROUNDS: "2"
+  TITAN_MAX_STEPS: "400"
+  TITAN_WRAP_UP_SEC: "240"
+  MAX_OUTPUT_TOKENS: "32000"
