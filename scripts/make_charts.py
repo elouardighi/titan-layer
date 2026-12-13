@@ -17,8 +17,19 @@ DEFS = (
     '<defs>'
     '<linearGradient id="heroG" x1="0" y1="0" x2="1" y2="1">'
     '<stop offset="0" stop-color="#1f6feb"/><stop offset="0.55" stop-color="#8957e5"/><stop offset="1" stop-color="#39c5cf"/>'
+    '<animate attributeName="x1" values="0;0.4;0" dur="9s" repeatCount="indefinite"/>'
+    '<animate attributeName="x2" values="1;0.6;1" dur="9s" repeatCount="indefinite"/>'
     '</linearGradient>'
+    '<linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">'
+    '<stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.14"/>'
+    '<stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>'
     '<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>'
+    '<style>'
+    '@keyframes fu{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}'
+    '@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}'
+    '.fu{animation:fu .8s cubic-bezier(.2,.7,.3,1) both}'
+    '.bar{transform-box:fill-box;transform-origin:left center;animation:grow .9s cubic-bezier(.2,.7,.3,1) both}'
+    '</style>'
     '</defs>'
 )
 
@@ -60,23 +71,26 @@ def hero():
     y = 205
     L = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">', DEFS,
          f'<rect width="{W}" height="{H}" rx="18" fill="{BG}"/>',
-         f'<ellipse cx="320" cy="120" rx="360" ry="140" fill="#1f6feb" opacity="0.16" filter="url(#soft)"/>',
-         f'<ellipse cx="960" cy="150" rx="360" ry="140" fill="#8957e5" opacity="0.16" filter="url(#soft)"/>',
+         f'<ellipse cx="320" cy="120" rx="360" ry="140" fill="#1f6feb" opacity="0.16" filter="url(#soft)"><animate attributeName="opacity" values="0.16;0.30;0.16" dur="6s" repeatCount="indefinite"/></ellipse>',
+         f'<ellipse cx="960" cy="150" rx="360" ry="140" fill="#8957e5" opacity="0.16" filter="url(#soft)"><animate attributeName="opacity" values="0.16;0.30;0.16" dur="7s" begin="1.5s" repeatCount="indefinite"/></ellipse>',
          f'<rect x="12" y="12" width="{W-24}" height="{H-24}" rx="16" fill="none" stroke="url(#heroG)" stroke-width="3"/>',
-         f'<text x="{W//2}" y="94" font-family="Segoe UI,Arial" font-size="58" font-weight="800" fill="url(#heroG)" text-anchor="middle">TITAN LAYER</text>',
-         f'<text x="{W//2}" y="138" font-family="Segoe UI,Arial" font-size="24" fill="{TXT}" text-anchor="middle">Qwen4-35B-A3B on RX 7800 XT 16 GB — measured, not guessed</text>',
-         f'<text x="{W//2}" y="168" font-family="Segoe UI,Arial" font-size="16" fill="{MUT}" text-anchor="middle">{_count_runs()} benchmark runs · exact flags + raw data in this repo · llama.cpp b13016 Vulkan</text>']
+         f'<text class="fu" style="animation-delay:.05s" x="{W//2}" y="94" font-family="Segoe UI,Arial" font-size="58" font-weight="800" fill="url(#heroG)" text-anchor="middle">TITAN LAYER</text>',
+         f'<text class="fu" style="animation-delay:.18s" x="{W//2}" y="138" font-family="Segoe UI,Arial" font-size="24" fill="{TXT}" text-anchor="middle">Qwen4-35B-A3B on RX 7800 XT 16 GB — measured, not guessed</text>',
+         f'<text class="fu" style="animation-delay:.3s" x="{W//2}" y="168" font-family="Segoe UI,Arial" font-size="16" fill="{MUT}" text-anchor="middle">{_count_runs()} benchmark runs · exact flags + raw data in this repo · llama.cpp b13016 Vulkan</text>']
     x = x0
-    for big, lab, sub, _g, color in cards:
+    for ci, (big, lab, sub, _g, color) in enumerate(cards):
+        L.append(f'<g class="fu" style="animation-delay:{0.45 + ci * 0.14:.2f}s">')
         L.append(f'<rect x="{x}" y="{y}" width="{cw}" height="182" rx="16" fill="{PANEL}" stroke="{color}" stroke-width="2"/>')
         L.append(f'<rect x="{x}" y="{y}" width="{cw}" height="8" rx="4" fill="{color}"/>')
         L.append(f'<text x="{x+cw//2}" y="{y+92}" font-family="Segoe UI,Arial" font-size="56" font-weight="800" fill="{color}" text-anchor="middle">{big}</text>')
         L.append(f'<text x="{x+cw//2}" y="{y+128}" font-family="Segoe UI,Arial" font-size="19" fill="{TXT}" text-anchor="middle">{esc(lab)}</text>')
         L.append(f'<text x="{x+cw//2}" y="{y+154}" font-family="Segoe UI,Arial" font-size="15" fill="{MUT}" text-anchor="middle">{esc(sub)}</text>')
+        L.append('</g>')
         x += cw + gap
-    L.append(f'<text x="{W//2}" y="452" font-family="Segoe UI,Arial" font-size="21" font-weight="600" fill="{TXT}" text-anchor="middle">Median-gated defaults · expert warming · MTP + backend sampling</text>')
-    L.append(f'<text x="{W//2}" y="486" font-family="Segoe UI,Arial" font-size="16" fill="{MUT}" text-anchor="middle">Ryzen 7 8700F · 16 GB DDR5 · PCIe NVMe · DR05→256K contexts tested</text>')
-    L.append(f'<text x="{W//2}" y="{H-34}" font-family="Segoe UI,Arial" font-size="15" fill="{MUT}" text-anchor="middle">github.com/elouardighi/titan-layer</text>')
+    L.append(f'<g><animateTransform attributeName="transform" type="translate" from="-420 0" to="1620 0" dur="6s" begin="1.4s" repeatCount="indefinite"/><rect x="0" y="205" width="170" height="182" fill="url(#shine)" transform="skewX(-18)"/></g>')
+    L.append(f'<text class="fu" style="animation-delay:1.05s" x="{W//2}" y="452" font-family="Segoe UI,Arial" font-size="21" font-weight="600" fill="{TXT}" text-anchor="middle">Median-gated defaults · expert warming · MTP + backend sampling</text>')
+    L.append(f'<text class="fu" style="animation-delay:1.15s" x="{W//2}" y="486" font-family="Segoe UI,Arial" font-size="16" fill="{MUT}" text-anchor="middle">Ryzen 7 8700F · 16 GB DDR5 · PCIe NVMe · DR05→256K contexts tested</text>')
+    L.append(f'<text class="fu" style="animation-delay:1.25s" x="{W//2}" y="{H-34}" font-family="Segoe UI,Arial" font-size="15" fill="{MUT}" text-anchor="middle">github.com/elouardighi/titan-layer</text>')
     L.append("</svg>")
     save("hero-v3.svg", L)
 
@@ -89,19 +103,20 @@ def bar(fname, title, sub, rows, xmax, note=None):
          f'<rect width="{W}" height="{H}" rx="14" fill="{BG}"/>',
          f'<rect x="10" y="10" width="{W-20}" height="{H-20}" rx="12" fill="none" stroke="{GRID}"/>',
          f'<rect x="10" y="10" width="{W-20}" height="6" rx="3" fill="url(#heroG)"/>',
-         f'<text x="38" y="52" font-family="Segoe UI,Arial" font-size="27" font-weight="700" fill="{TXT}">{esc(title)}</text>',
-         f'<text x="38" y="80" font-family="Segoe UI,Arial" font-size="16" fill="{MUT}">{esc(sub)}</text>']
+         f'<text class="fu" x="38" y="52" font-family="Segoe UI,Arial" font-size="27" font-weight="700" fill="{TXT}">{esc(title)}</text>',
+         f'<text class="fu" style="animation-delay:.12s" x="38" y="80" font-family="Segoe UI,Arial" font-size="16" fill="{MUT}">{esc(sub)}</text>']
     for i in range(5):
         x = x0 + (x1 - x0) * i / 4
         L.append(f'<line x1="{x:.0f}" y1="{topH-8}" x2="{x:.0f}" y2="{topH + rowH*len(rows)}" stroke="{GRID}"/>')
         L.append(f'<text x="{x:.0f}" y="{topH + rowH*len(rows) + 26}" font-family="Segoe UI,Arial" font-size="13" fill="{MUT}" text-anchor="middle">{xmax*i/4:g}</text>')
     y = topH + 8
-    for label, val, color in rows:
+    for bi, (label, val, color) in enumerate(rows):
         w = max(3, (x1 - x0) * float(val) / xmax)
-        L.append(f'<text x="{x0-16}" y="{y+25}" font-family="Segoe UI,Arial" font-size="16" fill="{TXT}" text-anchor="end">{esc(label)}</text>')
-        L.append(f'<rect x="{x0}" y="{y}" width="{w:.0f}" height="27" rx="7" fill="{color}"/>')
-        L.append(f'<rect x="{x0}" y="{y}" width="{w:.0f}" height="9" rx="4" fill="#ffffff" opacity="0.18"/>')
-        L.append(f'<text x="{x0+w+12:.0f}" y="{y+21}" font-family="Segoe UI,Arial" font-size="17" font-weight="700" fill="{color}">{val:g}</text>')
+        dly = f"{bi * 0.09:.2f}s"
+        L.append(f'<text class="fu" style="animation-delay:{dly}" x="{x0-16}" y="{y+25}" font-family="Segoe UI,Arial" font-size="16" fill="{TXT}" text-anchor="end">{esc(label)}</text>')
+        L.append(f'<rect class="bar" style="animation-delay:{dly}" x="{x0}" y="{y}" width="{w:.0f}" height="27" rx="7" fill="{color}"/>')
+        L.append(f'<rect class="bar" style="animation-delay:{dly}" x="{x0}" y="{y}" width="{w:.0f}" height="9" rx="4" fill="#ffffff" opacity="0.18"/>')
+        L.append(f'<text class="fu" style="animation-delay:{bi * 0.09 + 0.3:.2f}s" x="{x0+w+12:.0f}" y="{y+21}" font-family="Segoe UI,Arial" font-size="17" font-weight="700" fill="{color}">{val:g}</text>')
         y += rowH
     foot = note or "RX 7800 XT 16 GB · Qwen4-35B-A3B UD-Q4_K_M · llama.cpp b13016 Vulkan · medians, N=3"
     L.append(f'<text x="38" y="{H-18}" font-family="Segoe UI,Arial" font-size="13" fill="{MUT}">{esc(foot)}</text>')
@@ -200,8 +215,8 @@ def grouped(fname, title, sub, groups, xmax, note):
          f'<rect width="{W}" height="{H}" rx="16" fill="{BG}"/>',
          f'<rect x="10" y="10" width="{W-20}" height="{H-20}" rx="14" fill="none" stroke="{GRID}"/>',
          f'<rect x="10" y="10" width="{W-20}" height="6" rx="3" fill="url(#heroG)"/>',
-         f'<text x="44" y="52" font-family="Segoe UI,Arial" font-size="36" font-weight="700" fill="{TXT}">{esc(title)}</text>',
-         f'<text x="44" y="92" font-family="Segoe UI,Arial" font-size="22" fill="{MUT}">{esc(sub)}</text>']
+         f'<text class="fu" x="44" y="52" font-family="Segoe UI,Arial" font-size="36" font-weight="700" fill="{TXT}">{esc(title)}</text>',
+         f'<text class="fu" style="animation-delay:.12s" x="44" y="92" font-family="Segoe UI,Arial" font-size="22" fill="{MUT}">{esc(sub)}</text>']
     plotBot = topH + rowH * len(groups)
     for i in range(5):
         x = x0 + (x1 - x0) * i / 4
