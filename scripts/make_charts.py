@@ -61,10 +61,10 @@ def _count_runs():
 def hero():
     W, H = 1280, 600
     cards = [
-        ("1,300", "pp tok/s · prefill", "IQ2-NC5-1024, needle fails", "linear-gradient", PURPLE),
-        ("61.9", "tg tok/s · decode", "promoted default", "linear-gradient", GREEN),
-        ("256,000", "context tokens", "max stable · q4_0 KV", "linear-gradient", BLUE),
-        ("12.74", "GiB process VRAM", "IQ2-NC5-1024 proc", "linear-gradient", ORANGE),
+        ("1,092", "pp tok/s · prefill", "ISTA-NC9 pass2 · needle ✓", "linear-gradient", PURPLE),
+        ("108.5", "tg tok/s · decode", "ISTA32-NC0 · needle 2/3", "linear-gradient", GREEN),
+        ("256,000", "context tokens", "UD + ISTA needle 3/3", "linear-gradient", BLUE),
+        ("12.81", "GiB process VRAM", "ISTA32-NC0 proc", "linear-gradient", ORANGE),
     ]
     cw, gap = 272, 22
     total = 4 * cw + 3 * gap
@@ -277,6 +277,19 @@ bar("iq-tg-speed.svg", "Decode tg @102K - best cells",
 bar("hunt256.svg", "256K hunt - retrieval2 pp",
     "ctx 256000 q4_0; MTP-on and ub2048 collapse (measured)",
     [("★ B1 nc26 ub1024 off", 418, GREEN), ("P1 nc24 ub1024 off", 405, BLUE),
-     ("B0 nc26 ub512 off", 252, PURPLE), ("P2 nc24 ub1024 d3", 82, RED),
-     ("P4 nc26 ub2048 off", 91, RED)], 500)
+     ("ISTA-NC9 needle256K", 292, ORANGE), ("B0 nc26 ub512 off", 252, PURPLE),
+     ("P2 nc24 ub1024 d3", 82, RED), ("P4 nc26 ub2048 off", 91, RED)], 500)
+bar("ista-pp-speed.svg", "ISTA IQ2_S prefill @102K - retrieval2 pp (medians)",
+    "clean GSQ IQ2_S; CAND4 UD ref 294; NC9 pass2 single-pass 1092",
+    [("CAND4 UD (ref)", 294, BLUE), ("ISTA-NC17", 601, PURPLE),
+     ("ISTA-NC13", 810, CYAN), ("ISTA-NC5", 757, ORANGE),
+     ("★ ISTA-NC9", 914, GREEN)], 1100)
+bar("ista-needle-gates.svg", "ISTA NC9 full-depth needle gates - pp by pass",
+    "100K prompt acc 88.2% and 250K prompt acc 71.7%; needle 3/3 both passes, both depths",
+    [("@100K pass1", 447, BLUE), ("@100K pass2", 547, GREEN),
+     ("@250K pass1", 141, ORANGE), ("@250K pass2", 292, PURPLE)], 600)
+bar("ista32k-tg.svg", "ISTA @32K sweep - mean tg by config (partial, operator-stopped)",
+    "NC0/3/5 ran clean first; NC9+ tg collapsed mid-run (contention); UD Q8BASE ref 62.2",
+    [("UD Q8BASE (ref)", 62.2, BLUE), ("ISTA32-NC3", 46.9, PURPLE),
+     ("ISTA32-NC5", 73.4, CYAN), ("★ ISTA32-NC0", 108.5, GREEN)], 120)
 print("polished charts done")

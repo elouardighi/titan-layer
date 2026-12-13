@@ -1,6 +1,6 @@
 ﻿<div align="center">
 
-![TITAN LAYER — 1,300 pp/s · 61.9 tg/s · 256,000 ctx · 12.74 GiB VRAM](docs/assets/hero-v3.svg)
+![TITAN LAYER — 1,092 pp/s · 108.5 tg/s · 256,000 ctx · 12.81 GiB VRAM](docs/assets/hero-v3.svg?v=3)
 
 # TITAN LAYER
 
@@ -27,7 +27,7 @@
 | Process VRAM | **13.83 GiB** (cap 14.5) |
 | Needle retrieval | **3/3** at 10/50/90% depth |
 | Prefill record ⚠️ | **1300.2 tok/s** (IQ2-NC5-1024 @102K — needle fails, see below) |
-| Decode record ⚠️ | ~74–78 tok/s (IQ2-NC5-1024, acceptance-capped) |
+| Decode record ⚠️ | **108.5 tok/s mean** (ISTA32-NC0 @32K — retrieval needle 2/3) |
 | Benchmarks | **787 measured runs** (raw JSONL in `data/bench/` + `phase*/results/`) |
 
 ### 🆕 Latest tests (Dec 10–13) — full results
@@ -45,6 +45,12 @@
 ![Decode @102K — IQ2 acceptance ~60% caps tg despite smaller bytes](docs/assets/iq-tg-speed.svg)
 
 ![256K hunt — B1 record stands; MTP-on and ub2048 collapse](docs/assets/hunt256.svg)
+
+![ISTA IQ2_S prefill @102K — NC9 median 914 pp, needle-safe](docs/assets/ista-pp-speed.svg)
+
+![ISTA NC9 needle gates — 3/3 at 100K and 250K prompt depths](docs/assets/ista-needle-gates.svg)
+
+![ISTA @32K sweep — NC0 mean tg 108.5 (partial, operator-stopped)](docs/assets/ista32k-tg.svg)
 
 ```text
 llama-server -c 102400 -ctk q4_0 -ctv q4_0 -fa on -np 1 -ncmoe 22 -ngl 99
