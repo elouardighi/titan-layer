@@ -1,6 +1,6 @@
 ﻿<div align="center">
 
-![TITAN LAYER — 1,300 pp/s · 61.9 tg/s · 256,000 ctx · 12.74 GiB VRAM](docs/assets/hero-main.svg)
+![TITAN LAYER — 1,300 pp/s · 61.9 tg/s · 256,000 ctx · 12.74 GiB VRAM](docs/assets/hero-main.svg?v=2)
 
 # TITAN LAYER
 
