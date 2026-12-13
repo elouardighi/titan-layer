@@ -49,10 +49,10 @@ def _count_runs():
 def hero():
     W, H = 1280, 600
     cards = [
-        ("494", "pp tok/s · prefill", "ub1024 profile", "linear-gradient", PURPLE),
+        ("1,300", "pp tok/s · prefill", "IQ2-NC5-1024, needle fails", "linear-gradient", PURPLE),
         ("61.9", "tg tok/s · decode", "promoted default", "linear-gradient", GREEN),
-        ("102,400", "context tokens", "q4_0 KV cache", "linear-gradient", BLUE),
-        ("13.83", "GiB process VRAM", "cap 14.5 GiB", "linear-gradient", ORANGE),
+        ("256,000", "context tokens", "max stable · q4_0 KV", "linear-gradient", BLUE),
+        ("12.74", "GiB process VRAM", "IQ2-NC5-1024 proc", "linear-gradient", ORANGE),
     ]
     cw, gap = 272, 22
     total = 4 * cw + 3 * gap
