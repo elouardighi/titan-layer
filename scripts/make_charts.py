@@ -78,7 +78,7 @@ def hero():
     L.append(f'<text x="{W//2}" y="486" font-family="Segoe UI,Arial" font-size="16" fill="{MUT}" text-anchor="middle">Ryzen 7 8700F · 16 GB DDR5 · PCIe NVMe · DR05→256K contexts tested</text>')
     L.append(f'<text x="{W//2}" y="{H-34}" font-family="Segoe UI,Arial" font-size="15" fill="{MUT}" text-anchor="middle">github.com/elouardighi/titan-layer</text>')
     L.append("</svg>")
-    save("hero-main.svg", L)
+    save("hero-v3.svg", L)
 
 
 def bar(fname, title, sub, rows, xmax, note=None):
