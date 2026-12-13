@@ -1,0 +1,6 @@
+=== ISTA IQ2_S FULL-DEPTH NEEDLE GATE @102K NC9 ===
+GATE: needle 3/3 both passes (~100k prompt, codes at 10/50/90%) | CAND4 known 3/3 @102K same builder
+--- ISTA-NC9-1024-NEEDLE runs=2 ---
+  retrieval1 pp=447.28 [447.28..447.28] tg=56.25 [56.25..56.25]
+  retrieval2 pp=546.95 [546.95..546.95] tg=15.11 [15.11..15.11]
+  peakP=12.49 GiB

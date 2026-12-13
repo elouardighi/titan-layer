@@ -1,0 +1,14 @@
+=== PHASE0 AD-IQ2_XS NC13-1024 tag=base MMVQDISABLED= (medians) ===
+Baseline known: AD-IQ2_XS nc13-1024 pp925 needle[3,3] acc~60% | CAND4 tg61.9 acc~85%
+--- AD2-base-NC13-1024-d3 runs=8 ---
+  retrieval1 pp=619.97 [487.84..752.1] tg=30.16 [25.86..34.46]
+  retrieval2 pp=741.26 [703.4..779.12] tg=28.07 [27.46..28.68]
+  json1  pp=578.88 [511.21..646.56] tg=31.62 [31.4..31.85]
+  prose1 pp=603.28 [571.17..635.4] tg=22.03 [21.03..23.03]
+  peakP=10.93 GiB
+--- AD2-base-NC13-1024-d1 runs=8 ---
+  retrieval1 pp=609.19 [483.92..734.45] tg=23.22 [11.4..35.05]
+  retrieval2 pp=760.15 [758.8..761.5] tg=26.88 [21.48..32.28]
+  json1  pp=601.16 [558.77..643.55] tg=26.13 [21.99..30.28]
+  prose1 pp=594.5 [564.54..624.46] tg=24.76 [24.32..25.19]
+  peakP=10.93 GiB

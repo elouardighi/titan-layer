@@ -71,6 +71,11 @@ the abliteration edit itself degrades MTP drafting. See section 7.
         ("256K probes (phase2k)", os.path.join(ROOT, "phase2k", "results", "suite256.jsonl")),
         ("IQ2_XS bench @102K (phase3k)", os.path.join(ROOT, "phase3k", "results", "bench_iq2.jsonl")),
         ("IQ3_S bench @102K (phase3k, partial)", os.path.join(ROOT, "phase3k", "results", "bench_iq3.jsonl")),
+        ("Phase0 AD-IQ2 MMVQ/d1 A/B @102K (phase4q)", os.path.join(ROOT, "phase4q", "results", "bench_phase0ad.jsonl")),
+        ("ISTA IQ2_S bench @102K (phase4q)", os.path.join(ROOT, "phase4q", "results", "bench_ista.jsonl")),
+        ("ISTA IQ2_S full bench @32K partial-stopped (phase4q)", os.path.join(ROOT, "phase4q", "results", "bench_ista32k.jsonl")),
+        ("ISTA needle gate @102K NC9 (phase4q)", os.path.join(ROOT, "phase4q", "results", "bench_ista_needle102k.jsonl")),
+        ("ISTA needle gate @256K NC9 (phase4q)", os.path.join(ROOT, "phase4q", "results", "bench_ista_needle256k.jsonl")),
         ("Server A/B shifts (abshift)", os.path.join(ROOT, "data", "bench", "abshift", "abshift.jsonl")),
     ]
     L.append("\n## 2. All tests, from day one (per-config medians)\n")

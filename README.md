@@ -4,11 +4,11 @@
 
 # TITAN LAYER
 
-**Qwen4-35B-A3B, tuned to the metal on an RX 7800 XT 16 GB — 671 measured runs.**
+**Qwen4-35B-A3B, tuned to the metal on an RX 7800 XT 16 GB — 787 measured runs.**
 
 [![Build](https://img.shields.io/badge/llama.cpp-b13016%20Vulkan-1f6feb)](https://github.com/ggml-org/llama.cpp)
 [![Model](https://img.shields.io/badge/Qwen4--35B--A3B-UD--Q4_K_M-8957e5)](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF)
-[![Runs](https://img.shields.io/badge/benchmark--runs-671-238636)](#-every-profile-measured)
+[![Runs](https://img.shields.io/badge/benchmark--runs-787-238636)](#-every-profile-measured)
 [![License](https://img.shields.io/badge/license-MIT-blue)](#license)
 
 [REPRODUCE.md](REPRODUCE.md) · [Raw data](data/bench/) · [Charts](docs/assets/)
@@ -28,7 +28,7 @@
 | Needle retrieval | **3/3** at 10/50/90% depth |
 | Prefill record ⚠️ | **1300.2 tok/s** (IQ2-NC5-1024 @102K — needle fails, see below) |
 | Decode record ⚠️ | ~74–78 tok/s (IQ2-NC5-1024, acceptance-capped) |
-| Benchmarks | **671 measured runs** (raw JSONL in `data/bench/` + `phase*/results/`) |
+| Benchmarks | **787 measured runs** (raw JSONL in `data/bench/` + `phase*/results/`) |
 
 ### 🆕 Latest tests (Dec 10–13) — full results
 
@@ -97,6 +97,10 @@ Production still runs **stock b13016** (fastest measured). Custom build is for r
 | IQ2 prefill king ⚠️ | 102400 · q4_0 · **5** · d3 · **1024** · -bs | **1300.2** | ~74 ⚠️ | 12.74 GiB | max prefill; **needle fails** — not for retrieval |
 | IQ2 balanced ⚠️ | 102400 · q4_0 · 13 · d3 · **1024** · -bs | **925.3** | ~62 ⚠️ | 10.93 GiB | pp speed; needle ✓ (r2) on this config only |
 | IQ3 prefill | 102400 · q4_0 · 17 · d3 · **1024** · -bs | **665.9** | 45.7 | 14.05 GiB | uncensored IQ3_S; needle ✓, tg acceptance-capped |
+| ISTA IQ2_S @102K | 102400 · q4_0 · 9 · d3 · **1024** · -bs | **914.5** med (1091.9 pass2) | 25.9-57.2 ⚠️ noisy | 12.13 GiB | clean GSQ IQ2_S; acc ~79%, retrieval needle 3/3 |
+| ISTA needle gate @102K | ~100140 prompt · q4_0 · 9 · d3 · **1024** | 547.0 | 15.1-56.3 ⚠️ | 12.49 GiB | full-depth needle **3/3** @10/50/90%, acc 88.2% |
+| ISTA needle gate @256K | ~250138 prompt · q4_0 · 9 · d3 · **1024** | 292.1 | 22.1 | 14.18 GiB | full-depth needle **3/3** @250K, acc 71.7%, paging-bound |
+| ISTA32 NC0 @32K ⚠️ | 32768 · q4_0 · **0** · d3 · **1024** · -bs | **1716.0** | **108.5 mean** | 12.81 GiB | fastest decode measured; retrieval needle 2/3 (partial suite, stopped by operator) |
 | d2 ❌ rejected | 102400 · q4_0 · 22 · d2 | 289.6 | 50.5 | 13.82 GiB | never beat d3 here |
 | MoE-cache ❌ rejected | 32768 · q4_0 · 21 · d3 · moe-cache 512 | 315.8 | **15.7** | 14.01 GiB | cache thrash kills decode |
 | tb16 ❌ rejected | `-t 8 -tb 16` | ≈290 | 55.2 (−10%) | 13.83 GiB | SMT hurts; keep tb8 |

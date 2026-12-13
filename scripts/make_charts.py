@@ -45,7 +45,8 @@ def _count_runs():
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     total = 0
     for pat in ("data/bench/**/*.jsonl", "phase2k/results/*.jsonl",
-                "phase3k/results/*.jsonl", "phase1b/results/*.jsonl"):
+                "phase3k/results/*.jsonl", "phase1b/results/*.jsonl",
+                "phase4q/results/*.jsonl"):
         for p in _glob.glob(os.path.join(root, pat), recursive=True):
             if "archive" in p:
                 continue

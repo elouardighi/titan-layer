@@ -247,3 +247,38 @@ Records: CAND4 UD-Q4KM r2pp 294.3 mean-tg 61.9 | target tg>=100 / pp>=500
 [14:26:30] ROW IQ3-NC5-1024     p2 retrieval1 pp=143.76 tg=11.95 acc=81.5 vramP=13.579 pages=7389.6 needle=0
 [14:27:37] ROW IQ3-NC5-1024     p2 retrieval2 pp=131.34 tg=10.68 acc=75.4 vramP=13.579 pages=19379.8 needle=0
 [14:28:34] ROW IQ3-NC5-1024     p2 json1  pp=123.88 tg=9.37 acc=60.1 vramP=13.579 pages=11683.7 needle=3
+[15:19:32] SCAN total=28.94 GiB roles={'expert': 15.29, 'engram': 10.75, 'shared': 1.01, 'ssm': 1.0, 'attention': 0.67, 'shared_expert': 0.13, 'router': 0.08, 'mtp': 0.01, 'norm': 0.0}
+[15:19:32] SCAN blk0 types={'blk.0.ffn_down_exps.weight': 'Q4_K', 'blk.0.ffn_gate_exps.weight': 'IQ4_XS', 'blk.0.ffn_up_exps.weight': 'IQ4_XS'} type_ids={'8': 433, '0': 335, '12': 10, '23': 50, '30': 23, '21': 60}
+[15:20:33] loaded IQ3-NC21-512 loadVRAM=11.43 served=102400
+[15:20:42] warm100 done rate=1054.57 MB/s
+[15:21:41] loaded IQ3-NC17-512 loadVRAM=12.82 served=102400
+[15:21:50] warm100 done rate=988.32 MB/s
+[15:22:54] loaded IQ3-NC13-512 loadVRAM=13.23 served=102400
+[15:23:00] warm100 done rate=1095.24 MB/s
+[15:23:41] loaded IQ3-NC13-1024 loadVRAM=13.58 served=102400
+[15:23:50] warm100 done rate=780.09 MB/s
+[15:24:50] loaded IQ3-NC17-1024 loadVRAM=13.42 served=102400
+[15:24:59] warm100 done rate=1013.96 MB/s
+[15:26:30] loaded IQ3-NC9-1024 loadVRAM=13.90 served=102400
+[15:26:36] warm100 done rate=874.05 MB/s
+[15:28:04] loaded IQ3-NC5-1024 loadVRAM=13.73 served=102400
+[15:28:07] warm100 done rate=858.15 MB/s
+[15:28:47] ROW IQ3-NC5-1024     p2 prose1 pp=110.39 tg=20.3 acc=50.3 vramP=14.011 pages=35449.8 needle=0
+[15:29:29] loaded IQ3-NC9-512 loadVRAM=13.83 served=102400
+[15:29:35] warm100 done rate=988.37 MB/s
+[15:31:13] ROW IQ3-NC9-512      p1 retrieval1 pp=99.04 tg=17.36 acc=48.1 vramP=14.135 pages=107575.9 needle=3
+[15:32:35] ROW IQ3-NC9-512      p1 retrieval2 pp=103.51 tg=16.88 acc=46.8 vramP=14.135 pages=37765.6 needle=3
+[15:33:17] ROW IQ3-NC9-512      p1 json1  pp=83.14 tg=18.0 acc=57.9 vramP=14.135 pages=22591.5 needle=1
+[15:33:57] ROW IQ3-NC9-512      p1 prose1 pp=84.34 tg=19.96 acc=58.0 vramP=14.135 pages=14158.0 needle=0
+[15:35:25] ROW IQ3-NC9-512      p2 retrieval1 pp=95.23 tg=16.45 acc=46.8 vramP=14.135 pages=6243.9 needle=3
+[15:36:48] ROW IQ3-NC9-512      p2 retrieval2 pp=101.81 tg=16.19 acc=46.8 vramP=14.135 pages=2957.3 needle=3
+[15:37:25] ROW IQ3-NC9-512      p2 json1  pp=96.09 tg=20.4 acc=65.7 vramP=14.135 pages=2585.0 needle=3
+[15:38:01] ROW IQ3-NC9-512      p2 prose1 pp=94.63 tg=22.43 acc=72.8 vramP=14.135 pages=12479.7 needle=1
+[15:39:25] loaded IQ3-NC3-1024 loadVRAM=13.96 served=102400
+[15:39:31] warm100 done rate=403.05 MB/s
+[15:40:45] ROW IQ3-NC3-1024     p1 retrieval1 pp=126.46 tg=15.37 acc=51.4 vramP=14.201 pages=50152.3 needle=0
+[15:41:50] ROW IQ3-NC3-1024     p1 retrieval2 pp=130.83 tg=16.16 acc=54.9 vramP=14.201 pages=20874.5 needle=0
+[15:42:34] ROW IQ3-NC3-1024     p1 json1  pp=123.22 tg=13.27 acc=40.1 vramP=14.201 pages=8283.8 needle=0
+[15:43:21] ROW IQ3-NC3-1024     p1 prose1 pp=130.95 tg=11.66 acc=33.3 vramP=14.201 pages=11498.8 needle=3
+[15:44:28] ROW IQ3-NC3-1024     p2 retrieval1 pp=128.29 tg=15.32 acc=54.9 vramP=14.201 pages=1749.0 needle=0
+[15:45:35] ROW IQ3-NC3-1024     p2 retrieval2 pp=127.65 tg=14.97 acc=54.9 vramP=14.201 pages=5439.9 needle=0

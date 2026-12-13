@@ -117,6 +117,11 @@ def main():
     add("256K probes (phase2k)", os.path.join(ROOT, "phase2k", "results", "suite256.jsonl"))
     add("IQ2_XS bench @102K (phase3k)", os.path.join(ROOT, "phase3k", "results", "bench_iq2.jsonl"))
     add("IQ3_S bench @102K (phase3k)", os.path.join(ROOT, "phase3k", "results", "bench_iq3.jsonl"))
+    add("Phase0 AD-IQ2 MMVQ/d1 A/B @102K (phase4q)", os.path.join(ROOT, "phase4q", "results", "bench_phase0ad.jsonl"))
+    add("ISTA IQ2_S bench @102K (phase4q)", os.path.join(ROOT, "phase4q", "results", "bench_ista.jsonl"))
+    add("ISTA IQ2_S full bench @32K partial-stopped (phase4q)", os.path.join(ROOT, "phase4q", "results", "bench_ista32k.jsonl"))
+    add("ISTA needle gate @102K NC9 (phase4q)", os.path.join(ROOT, "phase4q", "results", "bench_ista_needle102k.jsonl"))
+    add("ISTA needle gate @256K NC9 (phase4q)", os.path.join(ROOT, "phase4q", "results", "bench_ista_needle256k.jsonl"))
     add("Server A/B shifts (abshift)", os.path.join(OUT, "abshift", "abshift.jsonl"))
 
     L.append(f"\n## Totals\n\n- Measured rows across all suites: **{total}** (raw JSONL in data/bench/ + phase1a/2k/3k results/)\n")

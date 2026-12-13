@@ -56,6 +56,9 @@ ALARM_DELAY_S = 300          # the page waits 5 min before sounding the siren
 EXPECTED_SHARDS = {
     "Qwen4-35B-A3B-Uncensored-AD-IQ2_XS-00001-of-00002.gguf": 12_709_689_632,
     "Qwen4-35B-A3B-Uncensored-AD-IQ2_XS-00002-of-00002.gguf": 11_520_258_240,
+    # Phase4Q ISTA GSQ-RCO IQ2_S on D:\models (shard2 = byte-identical UD PLE copy).
+    "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf": 13_386_391_840,
+    "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00002-of-00002.gguf": 11_520_258_240,
 }
 MODEL_PREFIX = "Qwen4-35B-A3B"
 
@@ -75,7 +78,10 @@ def _read_text(path: str, limit: int = 2_000_000) -> str | None:
             f.seek(0, os.SEEK_END)
             size = f.tell()
             f.seek(max(0, size - limit))
-            return f.read().decode("utf-8", "replace")
+            raw = f.read()
+            if raw[:2] in (b"\xff\xfe", b"\xfe\xff"):
+                return raw.decode("utf-16", "replace")
+            return raw.decode("utf-8-sig", "replace")
     except OSError:
         return None
 
@@ -130,6 +136,33 @@ def _shards_present() -> list[dict]:
         except OSError:
             size = 0
         expected = EXPECTED_SHARDS.get(name)
+        out.append({
+            "name": name,
+            "bytes": size,
+            "expected": expected,
+            "complete": bool(expected and size >= expected),
+            "pct": round(100.0 * size / expected, 2) if expected else None,
+        })
+    # Phase4Q: ISTA GSQ files live on D:\models; shard1 grows in the hf cache
+    # (D:\models\.cache\huggingface\download\*.incomplete) while downloading.
+    dmodels = r"D:\models"
+    for name, expected in EXPECTED_SHARDS.items():
+        if "GSQ-RCO" not in name:
+            continue
+        try:
+            size = os.path.getsize(os.path.join(dmodels, name))
+        except OSError:
+            size = 0
+        if size == 0 and name.endswith("-00001-of-00002.gguf"):
+            inc = 0
+            for root, _dirs, files in os.walk(os.path.join(dmodels, ".cache", "huggingface", "download")):
+                for fn in files:
+                    if fn.endswith(".incomplete"):
+                        try:
+                            inc += os.path.getsize(os.path.join(root, fn))
+                        except OSError:
+                            pass
+            size = inc
         out.append({
             "name": name,
             "bytes": size,
@@ -211,6 +244,11 @@ def _rows(limit: int = 400) -> list[dict]:
 # JSONL under data/bench/<suite>/. The STATUS page merges the newest rows from
 # the main matrix + the newest sidecar suite so live runs are actually visible.
 SUITE_JSONL = (
+    "../../phase4q/results/bench_ista32k.jsonl",
+    "../../phase4q/results/bench_ista_needle256k.jsonl",
+    "../../phase4q/results/bench_ista_needle102k.jsonl",
+    "../../phase4q/results/bench_ista.jsonl",
+    "../../phase4q/results/bench_phase0ad.jsonl",
     "../../phase3k/results/bench_iq3.jsonl",
     "../../phase3k/results/bench_iq2.jsonl",
     "abshift/abshift.jsonl",
@@ -303,6 +341,41 @@ def _tail(path: str, n: int = 22) -> list[str]:
     return [ln.rstrip() for ln in raw.splitlines()[-n:]]
 
 
+def _phase4q_chain_state() -> dict | None:
+    """Live Phase4Q watcher/bench chains log under phase4q/ and write no
+    heartbeat while waiting for the GPU. Surface the newest chain log's last
+    line as runner state when the classic heartbeat is stale."""
+    base = os.path.join(ROOT, "phase4q")
+    best_path, best_mtime = None, -1.0
+    for fn in ("ISTA32K-CHAIN-LOG.md", "LOG32K.md", "ISTA-NEEDLE256-CHAIN-LOG.md", "NEEDLE256-LOG.md", "ISTA-NEEDLE-CHAIN-LOG.md", "NEEDLE-LOG.md", "ISTA-CHAIN-LOG.md", "PHASE0-CHAIN-LOG.md", "LOADTEST-LOG.md", "Q2-CHAIN-LOG.md", "LOG0.md", "LOG.md"):
+        p = os.path.join(base, fn)
+        try:
+            mt = os.path.getmtime(p)
+        except OSError:
+            continue
+        if mt > best_mtime:
+            best_mtime, best_path = mt, p
+    if not best_path:
+        return None
+    age = _now() - best_mtime
+    if age > 600:
+        return None
+    lines = [ln.strip() for ln in _tail(best_path, 6) if ln.strip()]
+    if not lines:
+        return None
+    last = lines[-1]
+    if "CHAIN DONE" in last or "CHAIN COMPLETE" in last:
+        return None
+    waiting = ("Waiting" in last) or ("still waiting" in last)
+    return {
+        "state": "running",
+        "stage": "phase4q-waiting" if waiting else "phase4q-chain",
+        "detail": last[:220],
+        "age_s": round(age, 1),
+        "log": os.path.basename(best_path),
+    }
+
+
 def runner_state() -> dict:
     hb = _heartbeat()
     done_m = _mtime(os.path.join(OUT, "AUTO_DONE.txt"))
@@ -328,10 +401,19 @@ def runner_state() -> dict:
         state = "idle"
     else:
         state = "stalled"
+    detail = (hb or {}).get("detail") or ""
+    if not fresh and not done_m:
+        chain = _phase4q_chain_state()
+        if chain:
+            state = chain["state"]
+            stage = chain["stage"]
+            detail = chain["detail"]
+            age = chain["age_s"]
+            step_age = chain["age_s"]
     return {
         "state": state,
         "stage": stage,
-        "detail": (hb or {}).get("detail") or "",
+        "detail": detail,
         "pid": (hb or {}).get("pid"),
         "heartbeat_age_s": round(age, 1) if age is not None else None,
         "step_age_s": round(step_age, 1) if step_age is not None else None,
@@ -370,6 +452,12 @@ def _live_log() -> dict:
                         cands.append((os.path.getmtime(p), p))
                     except OSError:
                         pass
+        for fn in ("ISTA32K-CHAIN-LOG.md", "LOG32K.md", "ISTA-NEEDLE256-CHAIN-LOG.md", "NEEDLE256-LOG.md", "ISTA-NEEDLE-CHAIN-LOG.md", "NEEDLE-LOG.md", "ISTA-CHAIN-LOG.md", "PHASE0-CHAIN-LOG.md", "LOADTEST-LOG.md", "Q2-CHAIN-LOG.md", "LOG0.md", "LOG.md"):
+            p = os.path.join(ROOT, "phase4q", fn)
+            try:
+                cands.append((os.path.getmtime(p), p))
+            except OSError:
+                pass
         if not cands:
             return {"name": "", "lines": []}
         cands.sort(reverse=True)
@@ -423,6 +511,25 @@ def _queue_spec(suite_name: str) -> list[tuple] | None:
                                    "IQ2-NC13-1024", "IQ2-NC17-1024", "IQ2-NC9-1024",
                                    "IQ2-NC5-1024", "IQ2-NC9-512", "IQ2-NC3-1024",
                                    "IQ2-NC0-1024")
+                for p in (1, 2) for c in ("retrieval1", "retrieval2", "json1", "prose1")]
+    if suite_name.endswith("bench_phase0ad.jsonl"):
+        return [(f"AD2-{tag}-NC13-1024-d{d}", p, c)
+                for tag in ("base", "nommvq") for d in (3, 1)
+                for p in (1, 2) for c in ("retrieval1", "retrieval2", "json1", "prose1")]
+    if suite_name.endswith("bench_ista32k.jsonl"):
+        return [(k, p, c) for k in ("ISTA32-NC0-1024", "ISTA32-NC3-1024", "ISTA32-NC5-1024",
+                                   "ISTA32-NC9-1024", "ISTA32-NC13-1024", "ISTA32-NC17-1024",
+                                   "ISTA32-NC9-512", "ISTA32-NC13-512")
+                for p in (1, 2) for c in ("retrieval1", "retrieval2", "json1", "prose1")]
+    if suite_name.endswith("bench_ista_needle256k.jsonl"):
+        return [("ISTA-NC9-1024-NEEDLE256K", 1, "retrieval1"),
+                ("ISTA-NC9-1024-NEEDLE256K", 2, "retrieval2")]
+    if suite_name.endswith("bench_ista_needle102k.jsonl"):
+        return [("ISTA-NC9-1024-NEEDLE", 1, "retrieval1"),
+                ("ISTA-NC9-1024-NEEDLE", 2, "retrieval2")]
+    if suite_name.endswith("bench_ista.jsonl"):
+        return [(k, p, c) for k in ("ISTA-NC5-1024", "ISTA-NC9-1024", "ISTA-NC13-1024",
+                                   "ISTA-NC17-1024")
                 for p in (1, 2) for c in ("retrieval1", "retrieval2", "json1", "prose1")]
     if suite_name.endswith("suite256.jsonl"):
         return [(k, p, c) for k in ("P1-nc24-ub1024-off", "P2-nc24-ub1024-d3",

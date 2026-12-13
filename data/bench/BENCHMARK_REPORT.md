@@ -1,6 +1,6 @@
 # TITAN LAYER — Qwen4-35B-A3B complete benchmark report
 
-- Generated: 2026-12-13 14:58:14
+- Generated: 2026-12-13 19:49:09
 - Sources: main matrix + all sidecar suites (engine32, verify, f16, titan_engine, ncmoe ladder, proc tuning, 256K probes, IQ2/IQ3 benches)
 - VRAM cap: 14.5 GiB proc (15.20 dedicated gate) | RAM: 15.385 GiB total (1×16 GB DDR5-6000 single-channel)
 
@@ -164,7 +164,7 @@
 | IQ2-NC9-1024 | 8 | 987.0 | 63.5 | 62.1 | 11.84 |
 | IQ2-NC9-512 | 8 | 638.7 | 65.7 | 66.7 | 11.30 |
 
-## IQ3_S bench @102K (phase3k) (55 rows)
+## IQ3_S bench @102K (phase3k) (70 rows)
 
 | config | n_ok | median pp | median tg | mean-tg | peakP GiB |
 |---|---|---|---|---|---|
@@ -173,8 +173,50 @@
 | IQ3-NC17-1024 | 8 | 592.8 | 45.7 | 47.0 | 14.05 |
 | IQ3-NC17-512 | 8 | 338.4 | 44.6 | 47.3 | 13.55 |
 | IQ3-NC21-512 | 8 | 299.2 | 40.3 | 41.9 | 12.14 |
-| IQ3-NC5-1024 | 7 | 131.3 | 10.3 | 9.8 | 13.97 |
+| IQ3-NC3-1024 | 6 | 128.0 | 15.1 | 13.5 | 14.20 |
+| IQ3-NC5-1024 | 8 | 129.4 | 10.5 | 11.7 | 14.01 |
 | IQ3-NC9-1024 | 8 | 120.9 | 23.7 | 23.5 | 14.19 |
+| IQ3-NC9-512 | 8 | 95.7 | 17.7 | 19.0 | 14.13 |
+
+## Phase0 AD-IQ2 MMVQ/d1 A/B @102K (phase4q) (23 rows)
+
+| config | n_ok | median pp | median tg | mean-tg | peakP GiB |
+|---|---|---|---|---|---|
+| AD2-base-NC13-1024-d1 | 8 | 634.0 | 24.8 | 25.9 | 10.93 |
+| AD2-base-NC13-1024-d3 | 8 | 641.0 | 28.1 | 27.2 | 10.93 |
+| AD2-nommvq-NC13-1024-d3 | 7 | 619.8 | 24.6 | 17.5 | 10.90 |
+
+## ISTA IQ2_S bench @102K (phase4q) (32 rows)
+
+| config | n_ok | median pp | median tg | mean-tg | peakP GiB |
+|---|---|---|---|---|---|
+| ISTA-NC13-1024 | 8 | 704.4 | 28.7 | 34.0 | 11.29 |
+| ISTA-NC17-1024 | 8 | 532.8 | 22.9 | 16.0 | 10.30 |
+| ISTA-NC5-1024 | 8 | 569.5 | 7.0 | 13.7 | 12.99 |
+| ISTA-NC9-1024 | 8 | 800.8 | 34.1 | 23.1 | 12.13 |
+
+## ISTA IQ2_S full bench @32K partial-stopped (phase4q) (42 rows)
+
+| config | n_ok | median pp | median tg | mean-tg | peakP GiB |
+|---|---|---|---|---|---|
+| ISTA32-NC0-1024 | 8 | 1558.8 | 108.5 | 103.1 | 12.81 |
+| ISTA32-NC13-1024 | 8 | 562.4 | 7.1 | 9.8 | 10.16 |
+| ISTA32-NC17-1024 | 2 | 347.8 | 9.3 | 10.1 | 9.23 |
+| ISTA32-NC3-1024 | 8 | 1136.7 | 46.9 | 47.9 | 12.27 |
+| ISTA32-NC5-1024 | 8 | 1083.4 | 73.4 | 61.3 | 11.86 |
+| ISTA32-NC9-1024 | 8 | 727.0 | 3.1 | 9.6 | 11.03 |
+
+## ISTA needle gate @102K NC9 (phase4q) (2 rows)
+
+| config | n_ok | median pp | median tg | mean-tg | peakP GiB |
+|---|---|---|---|---|---|
+| ISTA-NC9-1024-NEEDLE | 2 | 497.1 | 35.7 | 15.1 | 12.49 |
+
+## ISTA needle gate @256K NC9 (phase4q) (2 rows)
+
+| config | n_ok | median pp | median tg | mean-tg | peakP GiB |
+|---|---|---|---|---|---|
+| ISTA-NC9-1024-NEEDLE256K | 2 | 216.8 | 13.4 | 22.1 | 14.18 |
 
 ## Server A/B shifts (abshift) (9 rows)
 
@@ -186,7 +228,7 @@
 
 ## Totals
 
-- Measured rows across all suites: **671** (raw JSONL in data/bench/ + phase1a/2k/3k results/)
+- Measured rows across all suites: **787** (raw JSONL in data/bench/ + phase1a/2k/3k results/)
 
 ## Byte audit (summary — details in docs/BRIEF-FOR-AI.md)
 
