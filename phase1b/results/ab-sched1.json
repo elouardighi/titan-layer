@@ -1,0 +1,50 @@
+{
+ "label": "sched1",
+ "bindir": "vendor\\build-perf\\bin",
+ "measures": {
+  "short": {
+   "tg": 56.82249736874717,
+   "predicted_n": 200.0,
+   "draft_n": 149.0,
+   "draft_n_accepted": 149.0,
+   "tok_per_pass": 4.03,
+   "pass_ms": 70.9,
+   "pp_tps": 575.9102574300534
+  },
+  "long": {
+   "tg": 68.85073626285451,
+   "predicted_n": 400.0,
+   "draft_n": 299.0,
+   "draft_n_accepted": 299.0,
+   "tok_per_pass": 4.01,
+   "pass_ms": 58.3,
+   "pp_tps": 608.161578114362
+  }
+ },
+ "needle": {
+  "pp": 149.43,
+  "tg": 58.38,
+  "found": 3,
+  "of": 3
+ },
+ "vram": {
+  "dedicated_gib": 14.86,
+  "process_gib": 13.7
+ },
+ "perf_classes": {
+  "sum_ms": {
+   "9": 171.4,
+   "10": 253.0,
+   "11": 16987.0,
+   "13": 27830.0,
+   "17": 2.3
+  },
+  "count": {
+   "9": 65536,
+   "10": 65536,
+   "11": 21840,
+   "13": 43696,
+   "17": 65536
+  }
+ }
+}

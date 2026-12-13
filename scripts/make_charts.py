@@ -29,6 +29,23 @@ def save(fname, parts):
     print(p)
 
 
+def _count_runs():
+    import glob as _glob
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    total = 0
+    for pat in ("data/bench/**/*.jsonl", "phase2k/results/*.jsonl",
+                "phase3k/results/*.jsonl", "phase1b/results/*.jsonl"):
+        for p in _glob.glob(os.path.join(root, pat), recursive=True):
+            if "archive" in p:
+                continue
+            try:
+                with open(p, encoding="utf-8") as f:
+                    total += sum(1 for ln in f if ln.strip())
+            except OSError:
+                pass
+    return total
+
+
 def hero():
     W, H = 1280, 600
     cards = [
@@ -48,7 +65,7 @@ def hero():
          f'<rect x="12" y="12" width="{W-24}" height="{H-24}" rx="16" fill="none" stroke="url(#heroG)" stroke-width="3"/>',
          f'<text x="{W//2}" y="94" font-family="Segoe UI,Arial" font-size="58" font-weight="800" fill="url(#heroG)" text-anchor="middle">TITAN LAYER</text>',
          f'<text x="{W//2}" y="138" font-family="Segoe UI,Arial" font-size="24" fill="{TXT}" text-anchor="middle">Qwen4-35B-A3B on RX 7800 XT 16 GB — measured, not guessed</text>',
-         f'<text x="{W//2}" y="168" font-family="Segoe UI,Arial" font-size="16" fill="{MUT}" text-anchor="middle">468 benchmark runs · exact flags + raw data in this repo · llama.cpp b13016 Vulkan</text>']
+         f'<text x="{W//2}" y="168" font-family="Segoe UI,Arial" font-size="16" fill="{MUT}" text-anchor="middle">{_count_runs()} benchmark runs · exact flags + raw data in this repo · llama.cpp b13016 Vulkan</text>']
     x = x0
     for big, lab, sub, _g, color in cards:
         L.append(f'<rect x="{x}" y="{y}" width="{cw}" height="182" rx="16" fill="{PANEL}" stroke="{color}" stroke-width="2"/>')
@@ -231,4 +248,19 @@ bar("phase1-draft.svg", "Phase 1 draft-path tweaks (32K, mean tg)",
     "none beats Q8BASE 62.2 — research only, no promotion",
     [("Q8UB1024 plain", 53.8, BLUE), ("dub256", 56.3, GREEN),
      ("poll100", 56.3, ORANGE), ("psplit25", 53.6, PURPLE)], 70)
+bar("iq-pp-speed.svg", "IQ2_XS prefill @102K - retrieval2 pp",
+    "AtomicChat AD-IQ2_XS, full warm, ctx 102400 (needle fails on most configs - see report)",
+    [("CAND4 UD-Q4_K_M (ref)", 294, BLUE), ("IQ2-NC21-512", 424, PURPLE),
+     ("IQ2-NC17-512", 497, ORANGE), ("IQ2-NC13-512", 585, CYAN),
+     ("IQ2-NC13-1024", 925, GREEN), ("★ IQ2-NC5-1024", 1300, GREEN)], 1400)
+bar("iq-tg-speed.svg", "Decode tg @102K - best cells",
+    "IQ2/IQ3 draft acceptance ~60% caps tg (UD-Q4_K_M ~85%)",
+    [("CAND4 UD mean-tg (ref)", 61.9, BLUE), ("IQ2-NC13-512 json", 60.2, PURPLE),
+     ("IQ2-NC9-1024 json", 67.4, CYAN), ("★ IQ2-NC5-1024 json", 77.5, GREEN),
+     ("IQ3-NC17-1024 retr", 45.7, ORANGE)], 100)
+bar("hunt256.svg", "256K hunt - retrieval2 pp",
+    "ctx 256000 q4_0; MTP-on and ub2048 collapse (measured)",
+    [("★ B1 nc26 ub1024 off", 418, GREEN), ("P1 nc24 ub1024 off", 405, BLUE),
+     ("B0 nc26 ub512 off", 252, PURPLE), ("P2 nc24 ub1024 d3", 82, RED),
+     ("P4 nc26 ub2048 off", 91, RED)], 500)
 print("polished charts done")

@@ -1,0 +1,102 @@
+{
+ "binary": "C:\\Users\\SAKISAKI\\TITAN AI MODUL\\vendor\\build-b13016\\bin\\llama-bench.exe",
+ "args": [
+  "-m",
+  "C:\\Users\\SAKISAKI\\TITAN AI MODUL\\models\\titan\\Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+  "-p",
+  "2048",
+  "-n",
+  "256",
+  "-r",
+  "3",
+  "-ngl",
+  "99",
+  "-ncmoe",
+  "21",
+  "-t",
+  "8",
+  "-b",
+  "2048",
+  "-ub",
+  "512",
+  "-ctk",
+  "q8_0",
+  "-ctv",
+  "q8_0",
+  "-fa",
+  "on",
+  "-ot",
+  ".*per_layer_token_embd.*=CPU"
+ ],
+ "runs": [
+  {
+   "invocation": 1,
+   "wall_s": 107.4,
+   "rc": 0,
+   "pp2048": 282.97,
+   "pp_std": null,
+   "tg256": 34.43,
+   "tg_std": null
+  },
+  {
+   "invocation": 2,
+   "wall_s": 107.8,
+   "rc": 0,
+   "pp2048": 280.31,
+   "pp_std": null,
+   "tg256": 35.25,
+   "tg_std": null
+  },
+  {
+   "invocation": 3,
+   "wall_s": 107.9,
+   "rc": 0,
+   "pp2048": 283.97,
+   "pp_std": null,
+   "tg256": 34.99,
+   "tg_std": null
+  },
+  {
+   "invocation": 4,
+   "wall_s": 107.2,
+   "rc": 0,
+   "pp2048": 287.71,
+   "pp_std": null,
+   "tg256": 35.36,
+   "tg_std": null
+  },
+  {
+   "invocation": 5,
+   "wall_s": 107.9,
+   "rc": 0,
+   "pp2048": 282.24,
+   "pp_std": null,
+   "tg256": 35.07,
+   "tg_std": null
+  }
+ ],
+ "pp2048_stats": {
+  "median": 282.97,
+  "min": 280.31,
+  "max": 287.71,
+  "std": 2.45,
+  "mean": 283.44,
+  "n": 5
+ },
+ "tg256_stats": {
+  "median": 35.07,
+  "min": 34.43,
+  "max": 35.36,
+  "std": 0.32,
+  "mean": 35.02,
+  "n": 5
+ },
+ "pass_ms_from_tg_median": 28.51,
+ "peaks_during_all_runs": {
+  "vram_gib": 0.0,
+  "vram_proc_gib": 0.0,
+  "ram_used_gib": 0.0,
+  "cpu_pct": 0.0,
+  "pagefile_free_min_gib": null
+ }
+}

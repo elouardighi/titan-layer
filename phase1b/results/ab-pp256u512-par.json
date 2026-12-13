@@ -1,0 +1,50 @@
+{
+ "label": "pp256u512-par",
+ "bindir": "vendor\\build-perf\\bin",
+ "measures": {
+  "short": {
+   "tg": 25.55489763465665,
+   "predicted_n": 200.0,
+   "draft_n": 0.0,
+   "draft_n_accepted": 0.0,
+   "tok_per_pass": null,
+   "pass_ms": null,
+   "pp_tps": 503.96035908721126
+  },
+  "long": {
+   "tg": 28.440960628729133,
+   "predicted_n": 400.0,
+   "draft_n": 0.0,
+   "draft_n_accepted": 0.0,
+   "tok_per_pass": null,
+   "pass_ms": null,
+   "pp_tps": 515.2769912318632
+  }
+ },
+ "needle": {
+  "pp": 116.28,
+  "tg": 27.09,
+  "found": 3,
+  "of": 3
+ },
+ "vram": {
+  "dedicated_gib": 13.16,
+  "process_gib": 12.07
+ },
+ "perf_classes": {
+  "sum_ms": {
+   "9": 379.3,
+   "10": 641.5,
+   "11": 34332.2,
+   "13": 56036.0,
+   "17": 14.3
+  },
+  "count": {
+   "9": 425984,
+   "10": 425984,
+   "11": 141992,
+   "13": 283992,
+   "17": 425984
+  }
+ }
+}

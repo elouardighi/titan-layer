@@ -1,0 +1,25 @@
+﻿brand: AMD Ryzen 7 8700F 8-Core Processor             
+-- leaf1 ECX --
+AVX                          YES
+FMA                          YES
+F16C                         YES
+AVX2(via leaf7 EBX)          YES
+-- leaf7 sub0 EBX --
+AVX512F                      YES
+AVX512DQ                     YES
+AVX512BW                     YES
+AVX512VL                     YES
+AVX512VNNI                   no
+AVX512VBMI                   no
+AVX512VNNIW                  no
+AVX512VPOPCNTDQ              no
+-- leaf7 sub0 ECX --
+AVX512VP2INTERSECT           YES
+-- leaf7 sub1 EAX --
+AVX-VNNI                     no
+AVX512-BF16                  YES
+AVX512VBMI2                  no
+AVX-VNNI-INT8                no
+-- leaf1 EDX --
+SSE4.1                       YES
+SSE4.2                       no

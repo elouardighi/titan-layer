@@ -1,0 +1,50 @@
+{
+ "label": "pp256-ctl",
+ "bindir": "vendor\\build-perf\\bin",
+ "measures": {
+  "short": {
+   "tg": 26.10472507329984,
+   "predicted_n": 200.0,
+   "draft_n": 0.0,
+   "draft_n_accepted": 0.0,
+   "tok_per_pass": null,
+   "pass_ms": null,
+   "pp_tps": 657.6425322912643
+  },
+  "long": {
+   "tg": 29.427133365759722,
+   "predicted_n": 400.0,
+   "draft_n": 0.0,
+   "draft_n_accepted": 0.0,
+   "tok_per_pass": null,
+   "pass_ms": null,
+   "pp_tps": 689.3020386240892
+  }
+ },
+ "needle": {
+  "pp": 126.65,
+  "tg": 23.53,
+  "found": 3,
+  "of": 3
+ },
+ "vram": {
+  "dedicated_gib": 13.84,
+  "process_gib": 12.55
+ },
+ "perf_classes": {
+  "sum_ms": {
+   "9": 406.5,
+   "10": 715.4,
+   "11": 35149.8,
+   "13": 57985.3,
+   "17": 14.9
+  },
+  "count": {
+   "9": 425984,
+   "10": 425984,
+   "11": 141992,
+   "13": 283992,
+   "17": 425984
+  }
+ }
+}

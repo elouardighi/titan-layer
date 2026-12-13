@@ -1,0 +1,1908 @@
+{
+ "args": [
+  "-m",
+  "C:\\Users\\SAKISAKI\\TITAN AI MODUL\\models\\titan\\Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+  "-p",
+  "2048",
+  "-n",
+  "256",
+  "-r",
+  "2",
+  "-ngl",
+  "99",
+  "-ncmoe",
+  "21",
+  "-t",
+  "8",
+  "-b",
+  "2048",
+  "-ub",
+  "512",
+  "-ctk",
+  "q8_0",
+  "-ctv",
+  "q8_0",
+  "-fa",
+  "on",
+  "-ot",
+  ".*per_layer_token_embd.*=CPU"
+ ],
+ "wall_s": 93.6,
+ "samples": 187,
+ "thread_times": {
+  "error": "No module named 'psutil'"
+ },
+ "series": [
+  {
+   "t": 1797006588.38,
+   "gpu_util": 1.1,
+   "vram_ded_gib": 1.18,
+   "vram_proc_gib": 0.0,
+   "cpu_pct": 3.0,
+   "ram_used_gib": 3.87,
+   "pages_in_s": 89.0,
+   "disk_read_mbps": 0.37
+  },
+  {
+   "t": 1797006588.89,
+   "gpu_util": 2.8,
+   "vram_ded_gib": 1.24,
+   "vram_proc_gib": 0.06,
+   "cpu_pct": 9.1,
+   "ram_used_gib": 3.99,
+   "pages_in_s": 26571.0,
+   "disk_read_mbps": 108.52
+  },
+  {
+   "t": 1797006589.39,
+   "gpu_util": 0.9,
+   "vram_ded_gib": 1.24,
+   "vram_proc_gib": 0.06,
+   "cpu_pct": 12.5,
+   "ram_used_gib": 6.43,
+   "pages_in_s": 241.0,
+   "disk_read_mbps": 505.59
+  },
+  {
+   "t": 1797006589.89,
+   "gpu_util": 1.0,
+   "vram_ded_gib": 1.24,
+   "vram_proc_gib": 0.06,
+   "cpu_pct": 8.6,
+   "ram_used_gib": 8.16,
+   "pages_in_s": 33.0,
+   "disk_read_mbps": 899.1
+  },
+  {
+   "t": 1797006590.39,
+   "gpu_util": 1.0,
+   "vram_ded_gib": 1.24,
+   "vram_proc_gib": 0.06,
+   "cpu_pct": 1.2,
+   "ram_used_gib": 8.16,
+   "pages_in_s": 0.0,
+   "disk_read_mbps": 880.86
+  },
+  {
+   "t": 1797006590.89,
+   "gpu_util": 1.2,
+   "vram_ded_gib": 1.24,
+   "vram_proc_gib": 0.06,
+   "cpu_pct": 4.2,
+   "ram_used_gib": 8.16,
+   "pages_in_s": 31.0,
+   "disk_read_mbps": 927.54
+  },
+  {
+   "t": 1797006591.39,
+   "gpu_util": 1.2,
+   "vram_ded_gib": 1.22,
+   "vram_proc_gib": 0.06,
+   "cpu_pct": 1.6,
+   "ram_used_gib": 8.16,
+   "pages_in_s": 0.0,
+   "disk_read_mbps": 957.17
+  },
+  {
+   "t": 1797006591.89,
+   "gpu_util": 1.0,
+   "vram_ded_gib": 1.22,
+   "vram_proc_gib": 0.06,
+   "cpu_pct": 2.7,
+   "ram_used_gib": 8.16,
+   "pages_in_s": 4.0,
+   "disk_read_mbps": 880.75
+  },
+  {
+   "t": 1797006592.39,
+   "gpu_util": 1.1,
+   "vram_ded_gib": 1.22,
+   "vram_proc_gib": 0.06,
+   "cpu_pct": 1.9,
+   "ram_used_gib": 8.16,
+   "pages_in_s": 0.0,
+   "disk_read_mbps": 863.58
+  },
+  {
+   "t": 1797006592.89,
+   "gpu_util": 1.1,
+   "vram_ded_gib": 1.22,
+   "vram_proc_gib": 0.06,
+   "cpu_pct": 3.3,
+   "ram_used_gib": 8.16,
+   "pages_in_s": 0.0,
+   "disk_read_mbps": 895.88
+  },
+  {
+   "t": 1797006593.39,
+   "gpu_util": 1.0,
+   "vram_ded_gib": 1.22,
+   "vram_proc_gib": 0.06,
+   "cpu_pct": 2.7,
+   "ram_used_gib": 8.14,
+   "pages_in_s": 0.0,
+   "disk_read_mbps": 1018.22
+  },
+  {
+   "t": 1797006593.89,
+   "gpu_util": 1.6,
+   "vram_ded_gib": 1.23,
+   "vram_proc_gib": 0.06,
+   "cpu_pct": 6.2,
+   "ram_used_gib": 9.05,
+   "pages_in_s": 28.0,
+   "disk_read_mbps": 1091.55
+  },
+  {
+   "t": 1797006594.39,
+   "gpu_util": 1.0,
+   "vram_ded_gib": 1.23,
+   "vram_proc_gib": 0.06,
+   "cpu_pct": 16.7,
+   "ram_used_gib": 12.93,
+   "pages_in_s": 0.0,
+   "disk_read_mbps": 948.19
+  },
+  {
+   "t": 1797006594.89,
+   "gpu_util": 0.9,
+   "vram_ded_gib": 1.23,
+   "vram_proc_gib": 0.06,
+   "cpu_pct": 5.2,
+   "ram_used_gib": 13.51,
+   "pages_in_s": 0.0,
+   "disk_read_mbps": 950.25
+  },
+  {
+   "t": 1797006595.39,
+   "gpu_util": 1.0,
+   "vram_ded_gib": 1.23,
+   "vram_proc_gib": 0.06,
+   "cpu_pct": 1.6,
+   "ram_used_gib": 13.51,
+   "pages_in_s": 0.0,
+   "disk_read_mbps": 899.27
+  },
+  {
+   "t": 1797006595.89,
+   "gpu_util": 1.0,
+   "vram_ded_gib": 1.22,
+   "vram_proc_gib": 0.06,
+   "cpu_pct": 3.9,
+   "ram_used_gib": 13.51,
+   "pages_in_s": 2.0,
+   "disk_read_mbps": 941.1
+  },
+  {
+   "t": 1797006596.39,
+   "gpu_util": 0.9,
+   "vram_ded_gib": 1.22,
+   "vram_proc_gib": 0.06,
+   "cpu_pct": 1.9,
+   "ram_used_gib": 13.51,
+   "pages_in_s": 2.0,
+   "disk_read_mbps": 960.22
+  },
+  {
+   "t": 1797006596.89,
+   "gpu_util": 0.9,
+   "vram_ded_gib": 1.22,
+   "vram_proc_gib": 0.06,
+   "cpu_pct": 5.1,
+   "ram_used_gib": 13.51,
+   "pages_in_s": 0.0,
+   "disk_read_mbps": 938.62
+  },
+  {
+   "t": 1797006597.39,
+   "gpu_util": 0.9,
+   "vram_ded_gib": 1.22,
+   "vram_proc_gib": 0.06,
+   "cpu_pct": 1.7,
+   "ram_used_gib": 13.51,
+   "pages_in_s": 0.0,
+   "disk_read_mbps": 878.19
+  },
+  {
+   "t": 1797006597.89,
+   "gpu_util": 0.9,
+   "vram_ded_gib": 1.22,
+   "vram_proc_gib": 0.06,
+   "cpu_pct": 3.3,
+   "ram_used_gib": 13.51,
+   "pages_in_s": 0.0,
+   "disk_read_mbps": 895.59
+  },
+  {
+   "t": 1797006598.39,
+   "gpu_util": 0.9,
+   "vram_ded_gib": 1.22,
+   "vram_proc_gib": 0.06,
+   "cpu_pct": 2.5,
+   "ram_used_gib": 13.51,
+   "pages_in_s": 0.0,
+   "disk_read_mbps": 932.77
+  },
+  {
+   "t": 1797006598.89,
+   "gpu_util": 0.9,
+   "vram_ded_gib": 1.22,
+   "vram_proc_gib": 0.06,
+   "cpu_pct": 3.0,
+   "ram_used_gib": 13.51,
+   "pages_in_s": 0.0,
+   "disk_read_mbps": 993.89
+  },
+  {
+   "t": 1797006599.39,
+   "gpu_util": 0.9,
+   "vram_ded_gib": 1.22,
+   "vram_proc_gib": 0.06,
+   "cpu_pct": 2.7,
+   "ram_used_gib": 13.5,
+   "pages_in_s": 0.0,
+   "disk_read_mbps": 1144.49
+  },
+  {
+   "t": 1797006599.89,
+   "gpu_util": 0.9,
+   "vram_ded_gib": 1.22,
+   "vram_proc_gib": 0.06,
+   "cpu_pct": 2.7,
+   "ram_used_gib": 13.5,
+   "pages_in_s": 0.0,
+   "disk_read_mbps": 1144.49
+  },
+  {
+   "t": 1797006600.39,
+   "gpu_util": 1.4,
+   "vram_ded_gib": 1.23,
+   "vram_proc_gib": 0.06,
+   "cpu_pct": 10.8,
+   "ram_used_gib": 14.42,
+   "pages_in_s": 479219.0,
+   "disk_read_mbps": 1052.0
+  },
+  {
+   "t": 1797006600.89,
+   "gpu_util": 0.9,
+   "vram_ded_gib": 1.23,
+   "vram_proc_gib": 0.06,
+   "cpu_pct": 6.0,
+   "ram_used_gib": 5.67,
+   "pages_in_s": 4494994.0,
+   "disk_read_mbps": 889.85
+  },
+  {
+   "t": 1797006601.39,
+   "gpu_util": 0.9,
+   "vram_ded_gib": 1.23,
+   "vram_proc_gib": 0.06,
+   "cpu_pct": 2.7,
+   "ram_used_gib": 5.56,
+   "pages_in_s": 63564.0,
+   "disk_read_mbps": 1038.68
+  },
+  {
+   "t": 1797006601.89,
+   "gpu_util": 0.8,
+   "vram_ded_gib": 1.23,
+   "vram_proc_gib": 0.06,
+   "cpu_pct": 4.9,
+   "ram_used_gib": 5.34,
+   "pages_in_s": 102499.0,
+   "disk_read_mbps": 896.6
+  },
+  {
+   "t": 1797006602.39,
+   "gpu_util": 9.9,
+   "vram_ded_gib": 3.11,
+   "vram_proc_gib": 1.93,
+   "cpu_pct": 7.5,
+   "ram_used_gib": 3.99,
+   "pages_in_s": 688330.0,
+   "disk_read_mbps": 704.31
+  },
+  {
+   "t": 1797006602.9,
+   "gpu_util": 27.0,
+   "vram_ded_gib": 9.49,
+   "vram_proc_gib": 8.32,
+   "cpu_pct": 8.0,
+   "ram_used_gib": 4.03,
+   "pages_in_s": 78.0,
+   "disk_read_mbps": 0.32
+  },
+  {
+   "t": 1797006603.4,
+   "gpu_util": 15.8,
+   "vram_ded_gib": 13.02,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 8.8,
+   "ram_used_gib": 4.16,
+   "pages_in_s": 52555.0,
+   "disk_read_mbps": 215.26
+  },
+  {
+   "t": 1797006603.9,
+   "gpu_util": 1.2,
+   "vram_ded_gib": 13.02,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 9.3,
+   "ram_used_gib": 4.43,
+   "pages_in_s": 131001.0,
+   "disk_read_mbps": 534.97
+  },
+  {
+   "t": 1797006604.4,
+   "gpu_util": 1.2,
+   "vram_ded_gib": 13.02,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 15.2,
+   "ram_used_gib": 4.63,
+   "pages_in_s": 126469.0,
+   "disk_read_mbps": 515.08
+  },
+  {
+   "t": 1797006604.9,
+   "gpu_util": 1.2,
+   "vram_ded_gib": 13.02,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 16.7,
+   "ram_used_gib": 4.81,
+   "pages_in_s": 84413.0,
+   "disk_read_mbps": 345.75
+  },
+  {
+   "t": 1797006605.4,
+   "gpu_util": 1.1,
+   "vram_ded_gib": 13.02,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 4.2,
+   "ram_used_gib": 4.98,
+   "pages_in_s": 102630.0,
+   "disk_read_mbps": 420.37
+  },
+  {
+   "t": 1797006605.9,
+   "gpu_util": 1.0,
+   "vram_ded_gib": 13.02,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 3.4,
+   "ram_used_gib": 5.18,
+   "pages_in_s": 98239.0,
+   "disk_read_mbps": 402.39
+  },
+  {
+   "t": 1797006606.4,
+   "gpu_util": 1.3,
+   "vram_ded_gib": 13.02,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 5.8,
+   "ram_used_gib": 5.36,
+   "pages_in_s": 97584.0,
+   "disk_read_mbps": 399.7
+  },
+  {
+   "t": 1797006606.9,
+   "gpu_util": 1.0,
+   "vram_ded_gib": 13.02,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 6.2,
+   "ram_used_gib": 5.55,
+   "pages_in_s": 99036.0,
+   "disk_read_mbps": 405.65
+  },
+  {
+   "t": 1797006607.4,
+   "gpu_util": 1.1,
+   "vram_ded_gib": 13.02,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 5.1,
+   "ram_used_gib": 5.78,
+   "pages_in_s": 122130.0,
+   "disk_read_mbps": 500.24
+  },
+  {
+   "t": 1797006607.9,
+   "gpu_util": 1.1,
+   "vram_ded_gib": 13.01,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 8.6,
+   "ram_used_gib": 6.24,
+   "pages_in_s": 89147.0,
+   "disk_read_mbps": 365.15
+  },
+  {
+   "t": 1797006608.4,
+   "gpu_util": 1.0,
+   "vram_ded_gib": 13.01,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 6.8,
+   "ram_used_gib": 6.69,
+   "pages_in_s": 85651.0,
+   "disk_read_mbps": 350.82
+  },
+  {
+   "t": 1797006608.9,
+   "gpu_util": 1.0,
+   "vram_ded_gib": 13.01,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 6.1,
+   "ram_used_gib": 7.14,
+   "pages_in_s": 93929.0,
+   "disk_read_mbps": 384.73
+  },
+  {
+   "t": 1797006609.4,
+   "gpu_util": 1.1,
+   "vram_ded_gib": 13.01,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 4.9,
+   "ram_used_gib": 7.59,
+   "pages_in_s": 93989.0,
+   "disk_read_mbps": 384.98
+  },
+  {
+   "t": 1797006609.9,
+   "gpu_util": 1.0,
+   "vram_ded_gib": 13.01,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 5.7,
+   "ram_used_gib": 8.05,
+   "pages_in_s": 103529.0,
+   "disk_read_mbps": 424.05
+  },
+  {
+   "t": 1797006610.4,
+   "gpu_util": 2.7,
+   "vram_ded_gib": 13.02,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 8.2,
+   "ram_used_gib": 8.32,
+   "pages_in_s": 113552.0,
+   "disk_read_mbps": 465.11
+  },
+  {
+   "t": 1797006610.9,
+   "gpu_util": 3.6,
+   "vram_ded_gib": 13.02,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 6.6,
+   "ram_used_gib": 8.79,
+   "pages_in_s": 90383.0,
+   "disk_read_mbps": 370.21
+  },
+  {
+   "t": 1797006611.4,
+   "gpu_util": 1.4,
+   "vram_ded_gib": 13.02,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 15.4,
+   "ram_used_gib": 9.25,
+   "pages_in_s": 90856.0,
+   "disk_read_mbps": 372.01
+  },
+  {
+   "t": 1797006611.9,
+   "gpu_util": 0.5,
+   "vram_ded_gib": 13.02,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 8.5,
+   "ram_used_gib": 9.71,
+   "pages_in_s": 91285.0,
+   "disk_read_mbps": 373.9
+  },
+  {
+   "t": 1797006612.4,
+   "gpu_util": 0.5,
+   "vram_ded_gib": 13.02,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 6.7,
+   "ram_used_gib": 10.17,
+   "pages_in_s": 97283.0,
+   "disk_read_mbps": 398.47
+  },
+  {
+   "t": 1797006612.9,
+   "gpu_util": 0.2,
+   "vram_ded_gib": 13.02,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 4.0,
+   "ram_used_gib": 10.65,
+   "pages_in_s": 100526.0,
+   "disk_read_mbps": 411.76
+  },
+  {
+   "t": 1797006613.4,
+   "gpu_util": 0.3,
+   "vram_ded_gib": 13.02,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 7.6,
+   "ram_used_gib": 10.99,
+   "pages_in_s": 102339.0,
+   "disk_read_mbps": 419.18
+  },
+  {
+   "t": 1797006613.9,
+   "gpu_util": 0.2,
+   "vram_ded_gib": 13.02,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 5.5,
+   "ram_used_gib": 11.32,
+   "pages_in_s": 103861.0,
+   "disk_read_mbps": 425.41
+  },
+  {
+   "t": 1797006614.4,
+   "gpu_util": 0.6,
+   "vram_ded_gib": 13.02,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 8.6,
+   "ram_used_gib": 11.83,
+   "pages_in_s": 86209.0,
+   "disk_read_mbps": 353.11
+  },
+  {
+   "t": 1797006614.9,
+   "gpu_util": 0.3,
+   "vram_ded_gib": 13.02,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 6.9,
+   "ram_used_gib": 12.35,
+   "pages_in_s": 91010.0,
+   "disk_read_mbps": 372.78
+  },
+  {
+   "t": 1797006615.4,
+   "gpu_util": 0.3,
+   "vram_ded_gib": 13.01,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 9.6,
+   "ram_used_gib": 12.58,
+   "pages_in_s": 111454.0,
+   "disk_read_mbps": 456.51
+  },
+  {
+   "t": 1797006615.91,
+   "gpu_util": 0.3,
+   "vram_ded_gib": 13.01,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 6.4,
+   "ram_used_gib": 13.03,
+   "pages_in_s": 86604.0,
+   "disk_read_mbps": 354.73
+  },
+  {
+   "t": 1797006616.41,
+   "gpu_util": 0.5,
+   "vram_ded_gib": 13.01,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 11.1,
+   "ram_used_gib": 13.52,
+   "pages_in_s": 78412.0,
+   "disk_read_mbps": 321.04
+  },
+  {
+   "t": 1797006616.91,
+   "gpu_util": 0.3,
+   "vram_ded_gib": 13.01,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 5.2,
+   "ram_used_gib": 14.03,
+   "pages_in_s": 97561.0,
+   "disk_read_mbps": 399.61
+  },
+  {
+   "t": 1797006617.41,
+   "gpu_util": 0.2,
+   "vram_ded_gib": 13.01,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 7.4,
+   "ram_used_gib": 14.23,
+   "pages_in_s": 111226.0,
+   "disk_read_mbps": 455.58
+  },
+  {
+   "t": 1797006617.91,
+   "gpu_util": 0.3,
+   "vram_ded_gib": 13.01,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 6.3,
+   "ram_used_gib": 14.7,
+   "pages_in_s": 84246.0,
+   "disk_read_mbps": 345.07
+  },
+  {
+   "t": 1797006618.41,
+   "gpu_util": 0.4,
+   "vram_ded_gib": 13.01,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 4.5,
+   "ram_used_gib": 15.01,
+   "pages_in_s": 113478.0,
+   "disk_read_mbps": 464.8
+  },
+  {
+   "t": 1797006618.91,
+   "gpu_util": 0.4,
+   "vram_ded_gib": 13.01,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 5.1,
+   "ram_used_gib": 14.95,
+   "pages_in_s": 122514.0,
+   "disk_read_mbps": 501.82
+  },
+  {
+   "t": 1797006619.41,
+   "gpu_util": 0.2,
+   "vram_ded_gib": 13.01,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 3.6,
+   "ram_used_gib": 15.06,
+   "pages_in_s": 123069.0,
+   "disk_read_mbps": 504.09
+  },
+  {
+   "t": 1797006619.91,
+   "gpu_util": 0.3,
+   "vram_ded_gib": 13.01,
+   "vram_proc_gib": 11.85,
+   "cpu_pct": 7.4,
+   "ram_used_gib": 15.06,
+   "pages_in_s": 118413.0,
+   "disk_read_mbps": 485.02
+  },
+  {
+   "t": 1797006620.41,
+   "gpu_util": 4.6,
+   "vram_ded_gib": 13.62,
+   "vram_proc_gib": 12.45,
+   "cpu_pct": 11.0,
+   "ram_used_gib": 15.06,
+   "pages_in_s": 60856.0,
+   "disk_read_mbps": 249.27
+  },
+  {
+   "t": 1797006620.91,
+   "gpu_util": 7.7,
+   "vram_ded_gib": 13.63,
+   "vram_proc_gib": 12.46,
+   "cpu_pct": 11.4,
+   "ram_used_gib": 15.06,
+   "pages_in_s": 73006.0,
+   "disk_read_mbps": 299.03
+  },
+  {
+   "t": 1797006621.41,
+   "gpu_util": 7.4,
+   "vram_ded_gib": 13.63,
+   "vram_proc_gib": 12.46,
+   "cpu_pct": 3.6,
+   "ram_used_gib": 15.06,
+   "pages_in_s": 102233.0,
+   "disk_read_mbps": 418.74
+  },
+  {
+   "t": 1797006621.91,
+   "gpu_util": 9.9,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 2.9,
+   "ram_used_gib": 15.06,
+   "pages_in_s": 84119.0,
+   "disk_read_mbps": 344.55
+  },
+  {
+   "t": 1797006622.41,
+   "gpu_util": 8.4,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 1.9,
+   "ram_used_gib": 15.06,
+   "pages_in_s": 94748.0,
+   "disk_read_mbps": 388.09
+  },
+  {
+   "t": 1797006622.91,
+   "gpu_util": 8.8,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 4.3,
+   "ram_used_gib": 15.06,
+   "pages_in_s": 76868.0,
+   "disk_read_mbps": 314.85
+  },
+  {
+   "t": 1797006623.41,
+   "gpu_util": 9.0,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 2.5,
+   "ram_used_gib": 15.06,
+   "pages_in_s": 94122.0,
+   "disk_read_mbps": 385.52
+  },
+  {
+   "t": 1797006623.91,
+   "gpu_util": 8.7,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 2.3,
+   "ram_used_gib": 15.06,
+   "pages_in_s": 69940.0,
+   "disk_read_mbps": 286.47
+  },
+  {
+   "t": 1797006624.41,
+   "gpu_util": 9.4,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 3.4,
+   "ram_used_gib": 15.06,
+   "pages_in_s": 93808.0,
+   "disk_read_mbps": 384.24
+  },
+  {
+   "t": 1797006624.91,
+   "gpu_util": 5.8,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 1.7,
+   "ram_used_gib": 15.06,
+   "pages_in_s": 75042.0,
+   "disk_read_mbps": 307.37
+  },
+  {
+   "t": 1797006625.41,
+   "gpu_util": 7.1,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 3.2,
+   "ram_used_gib": 15.06,
+   "pages_in_s": 107074.0,
+   "disk_read_mbps": 438.57
+  },
+  {
+   "t": 1797006625.91,
+   "gpu_util": 8.5,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 4.7,
+   "ram_used_gib": 15.09,
+   "pages_in_s": 75953.0,
+   "disk_read_mbps": 311.1
+  },
+  {
+   "t": 1797006626.41,
+   "gpu_util": 9.5,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 3.8,
+   "ram_used_gib": 15.27,
+   "pages_in_s": 102215.0,
+   "disk_read_mbps": 418.67
+  },
+  {
+   "t": 1797006626.91,
+   "gpu_util": 6.0,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 3.1,
+   "ram_used_gib": 15.15,
+   "pages_in_s": 82229.0,
+   "disk_read_mbps": 336.81
+  },
+  {
+   "t": 1797006627.41,
+   "gpu_util": 8.0,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 3.4,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 116619.0,
+   "disk_read_mbps": 477.67
+  },
+  {
+   "t": 1797006627.91,
+   "gpu_util": 5.6,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 3.5,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 79556.0,
+   "disk_read_mbps": 325.86
+  },
+  {
+   "t": 1797006628.41,
+   "gpu_util": 8.4,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 2.8,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 120629.0,
+   "disk_read_mbps": 494.09
+  },
+  {
+   "t": 1797006628.91,
+   "gpu_util": 6.2,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 2.3,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 75016.0,
+   "disk_read_mbps": 307.26
+  },
+  {
+   "t": 1797006629.41,
+   "gpu_util": 6.3,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 2.1,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 87611.0,
+   "disk_read_mbps": 358.86
+  },
+  {
+   "t": 1797006629.91,
+   "gpu_util": 8.8,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 4.1,
+   "ram_used_gib": 15.3,
+   "pages_in_s": 78106.0,
+   "disk_read_mbps": 319.92
+  },
+  {
+   "t": 1797006630.41,
+   "gpu_util": 9.2,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 5.6,
+   "ram_used_gib": 15.3,
+   "pages_in_s": 86231.0,
+   "disk_read_mbps": 353.2
+  },
+  {
+   "t": 1797006630.91,
+   "gpu_util": 8.5,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 7.4,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 71111.0,
+   "disk_read_mbps": 291.27
+  },
+  {
+   "t": 1797006631.41,
+   "gpu_util": 9.7,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 5.9,
+   "ram_used_gib": 15.3,
+   "pages_in_s": 93213.0,
+   "disk_read_mbps": 381.79
+  },
+  {
+   "t": 1797006631.91,
+   "gpu_util": 9.4,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 6.1,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 67675.0,
+   "disk_read_mbps": 277.09
+  },
+  {
+   "t": 1797006632.41,
+   "gpu_util": 10.3,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 4.2,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 62867.0,
+   "disk_read_mbps": 257.38
+  },
+  {
+   "t": 1797006632.91,
+   "gpu_util": 10.6,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 3.7,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 69452.0,
+   "disk_read_mbps": 284.6
+  },
+  {
+   "t": 1797006633.41,
+   "gpu_util": 9.9,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 3.3,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 75788.0,
+   "disk_read_mbps": 310.43
+  },
+  {
+   "t": 1797006633.91,
+   "gpu_util": 6.6,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 2.3,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 78426.0,
+   "disk_read_mbps": 321.23
+  },
+  {
+   "t": 1797006634.41,
+   "gpu_util": 8.4,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 6.1,
+   "ram_used_gib": 15.3,
+   "pages_in_s": 100608.0,
+   "disk_read_mbps": 412.09
+  },
+  {
+   "t": 1797006634.92,
+   "gpu_util": 7.1,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 3.3,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 67571.0,
+   "disk_read_mbps": 276.77
+  },
+  {
+   "t": 1797006635.42,
+   "gpu_util": 7.7,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 2.2,
+   "ram_used_gib": 15.3,
+   "pages_in_s": 88803.0,
+   "disk_read_mbps": 363.74
+  },
+  {
+   "t": 1797006635.92,
+   "gpu_util": 9.6,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 1.9,
+   "ram_used_gib": 15.3,
+   "pages_in_s": 66600.0,
+   "disk_read_mbps": 272.79
+  },
+  {
+   "t": 1797006636.42,
+   "gpu_util": 11.1,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 5.4,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 80463.0,
+   "disk_read_mbps": 329.56
+  },
+  {
+   "t": 1797006636.92,
+   "gpu_util": 9.8,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 1.5,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 71378.0,
+   "disk_read_mbps": 292.36
+  },
+  {
+   "t": 1797006637.42,
+   "gpu_util": 9.8,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 1.5,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 71378.0,
+   "disk_read_mbps": 292.36
+  },
+  {
+   "t": 1797006637.92,
+   "gpu_util": 8.2,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.47,
+   "cpu_pct": 3.1,
+   "ram_used_gib": 15.3,
+   "pages_in_s": 77701.0,
+   "disk_read_mbps": 318.25
+  },
+  {
+   "t": 1797006638.42,
+   "gpu_util": 9.6,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.48,
+   "cpu_pct": 4.7,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 75873.0,
+   "disk_read_mbps": 310.78
+  },
+  {
+   "t": 1797006638.92,
+   "gpu_util": 10.1,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.48,
+   "cpu_pct": 3.7,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 88013.0,
+   "disk_read_mbps": 360.49
+  },
+  {
+   "t": 1797006639.42,
+   "gpu_util": 7.9,
+   "vram_ded_gib": 13.64,
+   "vram_proc_gib": 12.48,
+   "cpu_pct": 8.4,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 63336.0,
+   "disk_read_mbps": 259.42
+  },
+  {
+   "t": 1797006639.92,
+   "gpu_util": 29.0,
+   "vram_ded_gib": 13.67,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 4.9,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 89776.0,
+   "disk_read_mbps": 367.72
+  },
+  {
+   "t": 1797006640.42,
+   "gpu_util": 23.3,
+   "vram_ded_gib": 13.67,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 13.3,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 34648.0,
+   "disk_read_mbps": 141.9
+  },
+  {
+   "t": 1797006640.92,
+   "gpu_util": 18.9,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 3.3,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 35524.0,
+   "disk_read_mbps": 145.5
+  },
+  {
+   "t": 1797006641.42,
+   "gpu_util": 23.5,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 4.2,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 32726.0,
+   "disk_read_mbps": 134.04
+  },
+  {
+   "t": 1797006641.92,
+   "gpu_util": 26.6,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 4.6,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 27192.0,
+   "disk_read_mbps": 111.38
+  },
+  {
+   "t": 1797006642.42,
+   "gpu_util": 20.2,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 3.7,
+   "ram_used_gib": 15.3,
+   "pages_in_s": 38534.0,
+   "disk_read_mbps": 157.71
+  },
+  {
+   "t": 1797006642.92,
+   "gpu_util": 23.1,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 4.6,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 37893.0,
+   "disk_read_mbps": 155.34
+  },
+  {
+   "t": 1797006643.42,
+   "gpu_util": 21.4,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 4.6,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 36063.0,
+   "disk_read_mbps": 147.71
+  },
+  {
+   "t": 1797006643.92,
+   "gpu_util": 21.1,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 3.3,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 41195.0,
+   "disk_read_mbps": 168.74
+  },
+  {
+   "t": 1797006644.42,
+   "gpu_util": 36.1,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 13.4,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 51712.0,
+   "disk_read_mbps": 211.67
+  },
+  {
+   "t": 1797006644.92,
+   "gpu_util": 28.9,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 5.0,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 27983.0,
+   "disk_read_mbps": 114.75
+  },
+  {
+   "t": 1797006645.42,
+   "gpu_util": 33.6,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 5.3,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 24879.0,
+   "disk_read_mbps": 101.9
+  },
+  {
+   "t": 1797006645.92,
+   "gpu_util": 30.9,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 5.5,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 27699.0,
+   "disk_read_mbps": 113.46
+  },
+  {
+   "t": 1797006646.42,
+   "gpu_util": 30.6,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 7.4,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 30981.0,
+   "disk_read_mbps": 126.89
+  },
+  {
+   "t": 1797006646.92,
+   "gpu_util": 40.1,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 7.0,
+   "ram_used_gib": 15.32,
+   "pages_in_s": 29240.0,
+   "disk_read_mbps": 145.34
+  },
+  {
+   "t": 1797006647.42,
+   "gpu_util": 42.0,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 13.2,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 39373.0,
+   "disk_read_mbps": 135.2
+  },
+  {
+   "t": 1797006647.92,
+   "gpu_util": 41.4,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 6.5,
+   "ram_used_gib": 15.26,
+   "pages_in_s": 17195.0,
+   "disk_read_mbps": 70.43
+  },
+  {
+   "t": 1797006648.42,
+   "gpu_util": 34.1,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 4.8,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 25405.0,
+   "disk_read_mbps": 104.05
+  },
+  {
+   "t": 1797006648.92,
+   "gpu_util": 36.9,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 6.2,
+   "ram_used_gib": 15.26,
+   "pages_in_s": 22685.0,
+   "disk_read_mbps": 92.92
+  },
+  {
+   "t": 1797006649.42,
+   "gpu_util": 41.3,
+   "vram_ded_gib": 13.67,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 13.4,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 38268.0,
+   "disk_read_mbps": 156.75
+  },
+  {
+   "t": 1797006649.92,
+   "gpu_util": 37.0,
+   "vram_ded_gib": 13.67,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 6.3,
+   "ram_used_gib": 15.26,
+   "pages_in_s": 20874.0,
+   "disk_read_mbps": 85.5
+  },
+  {
+   "t": 1797006650.43,
+   "gpu_util": 37.8,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 5.7,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 19581.0,
+   "disk_read_mbps": 80.2
+  },
+  {
+   "t": 1797006650.93,
+   "gpu_util": 20.3,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 4.5,
+   "ram_used_gib": 15.27,
+   "pages_in_s": 36630.0,
+   "disk_read_mbps": 150.04
+  },
+  {
+   "t": 1797006651.43,
+   "gpu_util": 18.8,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 8.5,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 42106.0,
+   "disk_read_mbps": 172.46
+  },
+  {
+   "t": 1797006651.93,
+   "gpu_util": 29.6,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 5.2,
+   "ram_used_gib": 15.28,
+   "pages_in_s": 28064.0,
+   "disk_read_mbps": 114.95
+  },
+  {
+   "t": 1797006652.43,
+   "gpu_util": 19.6,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 3.8,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 38737.0,
+   "disk_read_mbps": 158.67
+  },
+  {
+   "t": 1797006652.93,
+   "gpu_util": 43.3,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 14.9,
+   "ram_used_gib": 15.26,
+   "pages_in_s": 44705.0,
+   "disk_read_mbps": 183.11
+  },
+  {
+   "t": 1797006653.43,
+   "gpu_util": 44.1,
+   "vram_ded_gib": 13.67,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 7.2,
+   "ram_used_gib": 15.28,
+   "pages_in_s": 10829.0,
+   "disk_read_mbps": 44.35
+  },
+  {
+   "t": 1797006653.93,
+   "gpu_util": 44.4,
+   "vram_ded_gib": 13.67,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 5.3,
+   "ram_used_gib": 15.28,
+   "pages_in_s": 10592.0,
+   "disk_read_mbps": 43.39
+  },
+  {
+   "t": 1797006654.43,
+   "gpu_util": 48.7,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 6.0,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 12957.0,
+   "disk_read_mbps": 53.07
+  },
+  {
+   "t": 1797006654.93,
+   "gpu_util": 55.4,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 15.3,
+   "ram_used_gib": 15.27,
+   "pages_in_s": 32979.0,
+   "disk_read_mbps": 134.95
+  },
+  {
+   "t": 1797006655.43,
+   "gpu_util": 50.1,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 8.1,
+   "ram_used_gib": 15.28,
+   "pages_in_s": 9110.0,
+   "disk_read_mbps": 37.45
+  },
+  {
+   "t": 1797006655.93,
+   "gpu_util": 45.1,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 7.3,
+   "ram_used_gib": 15.27,
+   "pages_in_s": 15301.0,
+   "disk_read_mbps": 62.67
+  },
+  {
+   "t": 1797006656.43,
+   "gpu_util": 61.4,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 14.0,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 30536.0,
+   "disk_read_mbps": 125.08
+  },
+  {
+   "t": 1797006656.93,
+   "gpu_util": 50.7,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 6.9,
+   "ram_used_gib": 15.26,
+   "pages_in_s": 8814.0,
+   "disk_read_mbps": 36.1
+  },
+  {
+   "t": 1797006657.43,
+   "gpu_util": 52.1,
+   "vram_ded_gib": 13.67,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 6.8,
+   "ram_used_gib": 15.28,
+   "pages_in_s": 9786.0,
+   "disk_read_mbps": 40.08
+  },
+  {
+   "t": 1797006657.93,
+   "gpu_util": 53.9,
+   "vram_ded_gib": 13.67,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 6.4,
+   "ram_used_gib": 15.28,
+   "pages_in_s": 12136.0,
+   "disk_read_mbps": 59.92
+  },
+  {
+   "t": 1797006658.43,
+   "gpu_util": 41.6,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 14.4,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 33049.0,
+   "disk_read_mbps": 125.13
+  },
+  {
+   "t": 1797006658.93,
+   "gpu_util": 49.2,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 7.8,
+   "ram_used_gib": 15.28,
+   "pages_in_s": 10314.0,
+   "disk_read_mbps": 42.25
+  },
+  {
+   "t": 1797006659.43,
+   "gpu_util": 34.1,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 6.3,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 26417.0,
+   "disk_read_mbps": 108.2
+  },
+  {
+   "t": 1797006659.93,
+   "gpu_util": 33.9,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 4.8,
+   "ram_used_gib": 15.28,
+   "pages_in_s": 26032.0,
+   "disk_read_mbps": 106.63
+  },
+  {
+   "t": 1797006660.43,
+   "gpu_util": 54.9,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 15.8,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 33795.0,
+   "disk_read_mbps": 138.42
+  },
+  {
+   "t": 1797006660.93,
+   "gpu_util": 49.9,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 8.9,
+   "ram_used_gib": 15.27,
+   "pages_in_s": 8852.0,
+   "disk_read_mbps": 36.26
+  },
+  {
+   "t": 1797006661.43,
+   "gpu_util": 51.1,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 8.7,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 10272.0,
+   "disk_read_mbps": 42.07
+  },
+  {
+   "t": 1797006661.93,
+   "gpu_util": 64.2,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 16.8,
+   "ram_used_gib": 15.24,
+   "pages_in_s": 25638.0,
+   "disk_read_mbps": 105.01
+  },
+  {
+   "t": 1797006662.43,
+   "gpu_util": 55.8,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 9.8,
+   "ram_used_gib": 15.24,
+   "pages_in_s": 4706.0,
+   "disk_read_mbps": 19.28
+  },
+  {
+   "t": 1797006662.93,
+   "gpu_util": 56.3,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 7.4,
+   "ram_used_gib": 15.25,
+   "pages_in_s": 6464.0,
+   "disk_read_mbps": 26.48
+  },
+  {
+   "t": 1797006663.43,
+   "gpu_util": 67.0,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 17.8,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 21548.0,
+   "disk_read_mbps": 88.25
+  },
+  {
+   "t": 1797006663.93,
+   "gpu_util": 58.3,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 7.2,
+   "ram_used_gib": 15.25,
+   "pages_in_s": 3305.0,
+   "disk_read_mbps": 13.54
+  },
+  {
+   "t": 1797006664.43,
+   "gpu_util": 52.1,
+   "vram_ded_gib": 13.68,
+   "vram_proc_gib": 12.51,
+   "cpu_pct": 6.3,
+   "ram_used_gib": 15.26,
+   "pages_in_s": 8190.0,
+   "disk_read_mbps": 33.55
+  },
+  {
+   "t": 1797006664.93,
+   "gpu_util": 45.9,
+   "vram_ded_gib": 13.35,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 29.8,
+   "ram_used_gib": 15.26,
+   "pages_in_s": 9299.0,
+   "disk_read_mbps": 38.09
+  },
+  {
+   "t": 1797006665.43,
+   "gpu_util": 34.4,
+   "vram_ded_gib": 13.35,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 39.8,
+   "ram_used_gib": 15.3,
+   "pages_in_s": 23476.0,
+   "disk_read_mbps": 96.16
+  },
+  {
+   "t": 1797006665.93,
+   "gpu_util": 42.5,
+   "vram_ded_gib": 13.35,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 49.9,
+   "ram_used_gib": 15.26,
+   "pages_in_s": 3689.0,
+   "disk_read_mbps": 15.11
+  },
+  {
+   "t": 1797006666.43,
+   "gpu_util": 41.2,
+   "vram_ded_gib": 13.35,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 46.5,
+   "ram_used_gib": 15.28,
+   "pages_in_s": 10283.0,
+   "disk_read_mbps": 42.12
+  },
+  {
+   "t": 1797006666.93,
+   "gpu_util": 42.7,
+   "vram_ded_gib": 13.35,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 52.5,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 1652.0,
+   "disk_read_mbps": 6.77
+  },
+  {
+   "t": 1797006667.44,
+   "gpu_util": 43.2,
+   "vram_ded_gib": 13.36,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 48.9,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 5491.0,
+   "disk_read_mbps": 22.49
+  },
+  {
+   "t": 1797006667.94,
+   "gpu_util": 44.3,
+   "vram_ded_gib": 13.36,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 51.4,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 1884.0,
+   "disk_read_mbps": 7.72
+  },
+  {
+   "t": 1797006668.44,
+   "gpu_util": 44.7,
+   "vram_ded_gib": 13.36,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 51.6,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 1782.0,
+   "disk_read_mbps": 7.3
+  },
+  {
+   "t": 1797006668.94,
+   "gpu_util": 43.7,
+   "vram_ded_gib": 13.36,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 50.2,
+   "ram_used_gib": 15.28,
+   "pages_in_s": 2666.0,
+   "disk_read_mbps": 10.92
+  },
+  {
+   "t": 1797006669.44,
+   "gpu_util": 43.4,
+   "vram_ded_gib": 13.36,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 49.6,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 4504.0,
+   "disk_read_mbps": 18.45
+  },
+  {
+   "t": 1797006669.94,
+   "gpu_util": 45.1,
+   "vram_ded_gib": 13.36,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 51.0,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 936.0,
+   "disk_read_mbps": 3.83
+  },
+  {
+   "t": 1797006670.44,
+   "gpu_util": 45.1,
+   "vram_ded_gib": 13.35,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 50.4,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 937.0,
+   "disk_read_mbps": 3.84
+  },
+  {
+   "t": 1797006670.94,
+   "gpu_util": 44.2,
+   "vram_ded_gib": 13.35,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 50.9,
+   "ram_used_gib": 15.29,
+   "pages_in_s": 993.0,
+   "disk_read_mbps": 4.07
+  },
+  {
+   "t": 1797006671.44,
+   "gpu_util": 44.4,
+   "vram_ded_gib": 13.35,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 55.5,
+   "ram_used_gib": 15.24,
+   "pages_in_s": 833.0,
+   "disk_read_mbps": 3.41
+  },
+  {
+   "t": 1797006671.94,
+   "gpu_util": 43.1,
+   "vram_ded_gib": 13.35,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 61.1,
+   "ram_used_gib": 15.03,
+   "pages_in_s": 1625.0,
+   "disk_read_mbps": 6.66
+  },
+  {
+   "t": 1797006672.44,
+   "gpu_util": 34.9,
+   "vram_ded_gib": 13.35,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 58.9,
+   "ram_used_gib": 14.8,
+   "pages_in_s": 10999.0,
+   "disk_read_mbps": 45.05
+  },
+  {
+   "t": 1797006672.94,
+   "gpu_util": 41.7,
+   "vram_ded_gib": 13.35,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 49.8,
+   "ram_used_gib": 14.81,
+   "pages_in_s": 6016.0,
+   "disk_read_mbps": 24.64
+  },
+  {
+   "t": 1797006673.44,
+   "gpu_util": 44.4,
+   "vram_ded_gib": 13.35,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 50.3,
+   "ram_used_gib": 14.81,
+   "pages_in_s": 1839.0,
+   "disk_read_mbps": 7.53
+  },
+  {
+   "t": 1797006673.94,
+   "gpu_util": 43.0,
+   "vram_ded_gib": 13.35,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 55.9,
+   "ram_used_gib": 14.38,
+   "pages_in_s": 758.0,
+   "disk_read_mbps": 3.1
+  },
+  {
+   "t": 1797006674.44,
+   "gpu_util": 36.3,
+   "vram_ded_gib": 13.35,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 49.2,
+   "ram_used_gib": 14.38,
+   "pages_in_s": 1667.0,
+   "disk_read_mbps": 6.83
+  },
+  {
+   "t": 1797006674.94,
+   "gpu_util": 34.7,
+   "vram_ded_gib": 13.35,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 50.0,
+   "ram_used_gib": 14.39,
+   "pages_in_s": 2475.0,
+   "disk_read_mbps": 10.14
+  },
+  {
+   "t": 1797006675.44,
+   "gpu_util": 37.1,
+   "vram_ded_gib": 13.35,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 47.3,
+   "ram_used_gib": 14.4,
+   "pages_in_s": 5951.0,
+   "disk_read_mbps": 24.38
+  },
+  {
+   "t": 1797006675.94,
+   "gpu_util": 38.2,
+   "vram_ded_gib": 13.35,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 50.8,
+   "ram_used_gib": 14.4,
+   "pages_in_s": 685.0,
+   "disk_read_mbps": 2.8
+  },
+  {
+   "t": 1797006676.44,
+   "gpu_util": 37.5,
+   "vram_ded_gib": 13.35,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 48.7,
+   "ram_used_gib": 14.41,
+   "pages_in_s": 3535.0,
+   "disk_read_mbps": 14.48
+  },
+  {
+   "t": 1797006676.94,
+   "gpu_util": 39.2,
+   "vram_ded_gib": 13.35,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 49.0,
+   "ram_used_gib": 14.41,
+   "pages_in_s": 1643.0,
+   "disk_read_mbps": 6.73
+  },
+  {
+   "t": 1797006677.44,
+   "gpu_util": 39.2,
+   "vram_ded_gib": 13.35,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 49.0,
+   "ram_used_gib": 14.41,
+   "pages_in_s": 1643.0,
+   "disk_read_mbps": 6.73
+  },
+  {
+   "t": 1797006677.94,
+   "gpu_util": 36.8,
+   "vram_ded_gib": 13.35,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 50.6,
+   "ram_used_gib": 14.42,
+   "pages_in_s": 2511.0,
+   "disk_read_mbps": 10.29
+  },
+  {
+   "t": 1797006678.44,
+   "gpu_util": 36.3,
+   "vram_ded_gib": 13.35,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 49.1,
+   "ram_used_gib": 14.42,
+   "pages_in_s": 1634.0,
+   "disk_read_mbps": 6.68
+  },
+  {
+   "t": 1797006678.94,
+   "gpu_util": 36.4,
+   "vram_ded_gib": 13.35,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 50.4,
+   "ram_used_gib": 14.42,
+   "pages_in_s": 595.0,
+   "disk_read_mbps": 2.44
+  },
+  {
+   "t": 1797006679.44,
+   "gpu_util": 35.6,
+   "vram_ded_gib": 13.35,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 49.4,
+   "ram_used_gib": 14.42,
+   "pages_in_s": 3345.0,
+   "disk_read_mbps": 13.7
+  },
+  {
+   "t": 1797006679.94,
+   "gpu_util": 38.0,
+   "vram_ded_gib": 13.35,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 50.2,
+   "ram_used_gib": 14.42,
+   "pages_in_s": 1564.0,
+   "disk_read_mbps": 6.4
+  },
+  {
+   "t": 1797006680.44,
+   "gpu_util": 43.0,
+   "vram_ded_gib": 13.35,
+   "vram_proc_gib": 12.19,
+   "cpu_pct": 49.8,
+   "ram_used_gib": 14.43,
+   "pages_in_s": 1723.0,
+   "disk_read_mbps": 7.06
+  },
+  {
+   "t": 1797006680.94,
+   "gpu_util": 19.0,
+   "vram_ded_gib": 1.23,
+   "vram_proc_gib": 0.07,
+   "cpu_pct": 34.7,
+   "ram_used_gib": 13.24,
+   "pages_in_s": 290.0,
+   "disk_read_mbps": 1.19
+  },
+  {
+   "t": 1797006681.44,
+   "gpu_util": 0.1,
+   "vram_ded_gib": 1.23,
+   "vram_proc_gib": 0.07,
+   "cpu_pct": 7.5,
+   "ram_used_gib": 8.52,
+   "pages_in_s": 0.0,
+   "disk_read_mbps": 0.0
+  }
+ ],
+ "bench_tail": "t: 1 | matrix cores: KHR_coopmat_m1\n| model                          |       size |     params | backend    | ngl |  n_cpu_moe | type_k | type_v |  fa | ot                    |            test |                  t/s |\n| ------------------------------ | ---------: | ---------: | ---------- | --: | ---------: | -----: | -----: | --: | --------------------- | --------------: | -------------------: |\n| qwen4exp 35B.A3B Q4_K - Medium |  32.76 GiB |    56.38 B | Vulkan     |  99 |         21 |   q8_0 |   q8_0 |   1 | .*per_layer_token_embd.*=CPU |          pp2048 |       269.12 \u00c2\u00b1 52.14 |\n| qwen4exp 35B.A3B Q4_K - Medium |  32.76 GiB |    56.38 B | Vulkan     |  99 |         21 |   q8_0 |   q8_0 |   1 | .*per_layer_token_embd.*=CPU |           tg256 |         32.76 \u00c2\u00b1 2.53 |\n\nbuild: fac2b15 (1)\n"
+}

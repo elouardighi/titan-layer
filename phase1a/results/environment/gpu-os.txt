@@ -1,0 +1,21 @@
+﻿
+
+Name           : AMD Radeon RX 7800 XT
+DriverVersion  : 32.0.32029.2010
+DriverDate     : 11/18/2026 12:00:00 AM
+VideoProcessor : AMD Radeon Graphics Processor (0x747E)
+
+
+
+
+
+
+Caption     : Microsoft Windows 11 Pro
+Version     : 10.0.26200
+BuildNumber : 26200
+
+
+
+
+Power Scheme GUID: efc927a4-d8ba-4cf1-9377-013f1bc03638  (Ultimate Performance)
+

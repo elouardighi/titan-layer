@@ -31,3 +31,4 @@ hop.exe
 data/titan.db
 data/titan.db-wal
 data/titan.db-shm
+.env

@@ -1,0 +1,154 @@
+[14:46:03] loaded Q8-NC19 loadVRAM=14.20 served=32768
+[14:46:12] warm100 done rate=1196.33 MB/s
+[14:46:56] ROW Q8-NC19  p99 retrieval2 retrieval pp=211.11 tg=55.02 acc=84.9 vramP=14.372 pages=58442.1 needle=3
+[14:47:25] ROW Q8-NC19  p99 json1  json      pp=87.83 tg=41.15 acc=89.8 vramP=14.22 pages=25335.7 needle=3
+[14:48:59] loaded Q8-NC17 loadVRAM=13.98 served=32768
+[14:49:08] warm100 done rate=1146.89 MB/s
+[14:50:46] ROW Q8-NC17  p99 retrieval2 retrieval pp=87.91 tg=30.85 acc=84.9 vramP=14.393 pages=54107.0 needle=3
+[14:51:17] ROW Q8-NC17  p99 json1  json      pp=89.55 tg=34.62 acc=94.2 vramP=14.391 pages=23550.2 needle=3
+[14:51:18] PROBE DONE
+=== NCMOE LADDER 32K q8_0 ub512 d3 -bs (medians, passes 1-3) ===
+Locked Q8BASE (nc21): mean-tg 62.20 r2pp 308.55 peakP 13.70
+--- Q8-NC25 runs=0 probe=0 ---
+  retrieval1 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  retrieval2 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  json1  pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  json2  pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  prose1 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  prose2 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  peakVRAM proc=0.00 GiB
+--- Q8-NC23 runs=0 probe=0 ---
+  retrieval1 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  retrieval2 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  json1  pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  json2  pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  prose1 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  prose2 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  peakVRAM proc=0.00 GiB
+--- Q8-NC21 runs=0 probe=0 ---
+  retrieval1 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  retrieval2 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  json1  pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  json2  pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  prose1 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  prose2 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  peakVRAM proc=0.00 GiB
+--- Q8-NC19 runs=0 probe=2 ---
+  retrieval1 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  retrieval2 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  json1  pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  json2  pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  prose1 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  prose2 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  PROBE retrieval2 pp=211.11 tg=55.02 peakP=14.372 pages=58442.1
+  PROBE json1  pp=87.83 tg=41.15 peakP=14.22 pages=25335.7
+  peakVRAM proc=14.37 GiB
+--- Q8-NC17 runs=0 probe=2 ---
+  retrieval1 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  retrieval2 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  json1  pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  json2  pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  prose1 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  prose2 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  PROBE retrieval2 pp=87.91 tg=30.85 peakP=14.393 pages=54107.0
+  PROBE json1  pp=89.55 tg=34.62 peakP=14.391 pages=23550.2
+  peakVRAM proc=14.39 GiB
+Q8-NC25: mean-tg=0.00 (0.0% of NC21 ctl) r2pp=0.0 peakP=99.00 -> no-promote
+Q8-NC23: mean-tg=0.00 (0.0% of NC21 ctl) r2pp=0.0 peakP=99.00 -> no-promote
+Q8-NC21: mean-tg=0.00 (0.0% of NC21 ctl) r2pp=0.0 peakP=99.00 -> no-promote
+Q8-NC19: mean-tg=0.00 (0.0% of NC21 ctl) r2pp=0.0 peakP=14.37 -> no-promote
+Q8-NC17: mean-tg=0.00 (0.0% of NC21 ctl) r2pp=0.0 peakP=14.39 -> no-promote
+[14:52:51] loaded Q8-NC25 loadVRAM=11.47 served=32768
+[14:53:03] warm100 done rate=1189.82 MB/s
+[14:54:40] loaded Q8-NC25 loadVRAM=11.47 served=32768
+[14:54:52] warm100 done rate=1095.31 MB/s
+[14:55:49] ROW Q8-NC25  p1 retrieval1 retrieval pp=158.26 tg=48.86 acc=83.3 vramP=11.88 pages=53522.0 needle=3
+[14:56:22] ROW Q8-NC25  p1 retrieval2 retrieval pp=250.17 tg=55.79 acc=83.3 vramP=11.88 pages=15519.5 needle=3
+[14:56:40] ROW Q8-NC25  p1 json1  json      pp=188.18 tg=43.32 acc=59.4 vramP=11.88 pages=7741.1 needle=0
+[14:56:56] ROW Q8-NC25  p1 json2  json      pp=227.74 tg=51.85 acc=74.3 vramP=11.88 pages=6147.4 needle=0
+[14:57:13] ROW Q8-NC25  p1 prose1 prose     pp=212.24 tg=41.76 acc=61.8 vramP=11.88 pages=44133.0 needle=0
+[14:57:29] ROW Q8-NC25  p1 prose2 prose     pp=232.3 tg=46.58 acc=64.2 vramP=11.882 pages=2085.7 needle=0
+[14:58:02] ROW Q8-NC25  p2 retrieval1 retrieval pp=250.29 tg=56.88 acc=83.3 vramP=11.882 pages=7200.3 needle=3
+[14:58:36] ROW Q8-NC25  p2 retrieval2 retrieval pp=245.03 tg=56.66 acc=83.3 vramP=11.882 pages=40817.6 needle=3
+[14:58:52] ROW Q8-NC25  p2 json1  json      pp=171.55 tg=60.56 acc=95.2 vramP=11.882 pages=21682.0 needle=0
+[14:59:08] ROW Q8-NC25  p2 json2  json      pp=231.74 tg=48.33 acc=65.5 vramP=11.882 pages=3799.3 needle=0
+[14:59:26] ROW Q8-NC25  p2 prose1 prose     pp=200.57 tg=40.33 acc=55.5 vramP=11.882 pages=44462.8 needle=0
+[14:59:42] ROW Q8-NC25  p2 prose2 prose     pp=222.32 tg=46.03 acc=68.5 vramP=11.882 pages=28548.5 needle=0
+[15:00:20] ROW Q8-NC25  p3 retrieval1 retrieval pp=218.27 tg=50.44 acc=83.3 vramP=11.882 pages=27162.3 needle=3
+[15:01:00] ROW Q8-NC25  p3 retrieval2 retrieval pp=210.84 tg=51.46 acc=83.3 vramP=11.882 pages=39184.6 needle=3
+[15:01:17] ROW Q8-NC25  p3 json1  json      pp=170.75 tg=58.42 acc=91.0 vramP=11.882 pages=21742.3 needle=3
+[15:01:30] ROW Q8-NC25  p3 json2  json      pp=226.99 tg=63.37 acc=93.3 vramP=11.882 pages=10400.8 needle=3
+[15:01:46] ROW Q8-NC25  p3 prose1 prose     pp=225.95 tg=51.56 acc=69.8 vramP=11.882 pages=3589.2 needle=0
+[15:02:01] ROW Q8-NC25  p3 prose2 prose     pp=231.38 tg=50.57 acc=67.4 vramP=11.882 pages=5983.7 needle=0
+[15:03:15] loaded Q8-NC23 loadVRAM=12.38 served=32768
+[15:03:27] warm100 done rate=1180.71 MB/s
+[15:04:17] ROW Q8-NC23  p1 retrieval1 retrieval pp=183.74 tg=57.42 acc=83.3 vramP=12.791 pages=45172.2 needle=3
+[15:04:47] ROW Q8-NC23  p1 retrieval2 retrieval pp=273.85 tg=58.99 acc=83.3 vramP=12.791 pages=13766.1 needle=3
+[15:05:02] ROW Q8-NC23  p1 json1  json      pp=206.5 tg=60.0 acc=89.0 vramP=12.792 pages=73933.7 needle=3
+[15:05:16] ROW Q8-NC23  p1 json2  json      pp=239.32 tg=57.35 acc=80.1 vramP=12.794 pages=2240.2 needle=0
+[15:05:32] ROW Q8-NC23  p1 prose1 prose     pp=240.86 tg=43.0 acc=54.5 vramP=12.794 pages=10832.7 needle=0
+[15:05:47] ROW Q8-NC23  p1 prose2 prose     pp=242.37 tg=48.85 acc=64.2 vramP=12.794 pages=4070.1 needle=0
+[15:06:16] ROW Q8-NC23  p2 retrieval1 retrieval pp=287.92 tg=55.67 acc=83.3 vramP=12.794 pages=562.3 needle=3
+[15:06:45] ROW Q8-NC23  p2 retrieval2 retrieval pp=286.76 tg=60.79 acc=83.3 vramP=12.794 pages=7114.5 needle=3
+[15:06:58] ROW Q8-NC23  p2 json1  json      pp=249.21 tg=66.29 acc=95.5 vramP=12.794 pages=1171.1 needle=3
+[15:07:13] ROW Q8-NC23  p2 json2  json      pp=236.19 tg=56.58 acc=75.9 vramP=12.794 pages=3193.8 needle=0
+[15:07:27] ROW Q8-NC23  p2 prose1 prose     pp=246.1 tg=52.48 acc=66.8 vramP=12.794 pages=5033.9 needle=0
+[15:07:41] ROW Q8-NC23  p2 prose2 prose     pp=248.15 tg=53.3 acc=67.9 vramP=12.794 pages=948.4 needle=0
+[15:08:10] ROW Q8-NC23  p3 retrieval1 retrieval pp=291.65 tg=61.44 acc=83.3 vramP=12.794 pages=326.7 needle=3
+[15:08:38] ROW Q8-NC23  p3 retrieval2 retrieval pp=290.09 tg=58.62 acc=83.3 vramP=12.794 pages=3241.5 needle=3
+[15:08:54] ROW Q8-NC23  p3 json1  json      pp=237.77 tg=49.11 acc=62.1 vramP=12.794 pages=1177.8 needle=0
+[15:09:09] ROW Q8-NC23  p3 json2  json      pp=247.78 tg=46.68 acc=61.0 vramP=12.794 pages=2883.8 needle=0
+[15:09:25] ROW Q8-NC23  p3 prose1 prose     pp=233.2 tg=47.13 acc=59.4 vramP=12.794 pages=1832.8 needle=0
+[15:09:39] ROW Q8-NC23  p3 prose2 prose     pp=251.82 tg=56.2 acc=74.5 vramP=12.794 pages=731.1 needle=0
+[15:09:40] LADDER DONE
+=== NCMOE LADDER 32K q8_0 ub512 d3 -bs (medians, passes 1-3) ===
+Locked Q8BASE (nc21): mean-tg 62.20 r2pp 308.55 peakP 13.70
+--- Q8-NC25 runs=18 probe=0 ---
+  retrieval1 pp=218.27 [158.26..250.29]  tg=50.44 [48.86..56.88]
+  retrieval2 pp=245.03 [210.84..250.17]  tg=55.79 [51.46..56.66]
+  json1  pp=171.55 [170.75..188.18]  tg=58.42 [43.32..60.56]
+  json2  pp=227.74 [226.99..231.74]  tg=51.85 [48.33..63.37]
+  prose1 pp=212.24 [200.57..225.95]  tg=41.76 [40.33..51.56]
+  prose2 pp=231.38 [222.32..232.3]  tg=46.58 [46.03..50.57]
+  peakVRAM proc=11.88 GiB
+--- Q8-NC23 runs=18 probe=0 ---
+  retrieval1 pp=287.92 [183.74..291.65]  tg=57.42 [55.67..61.44]
+  retrieval2 pp=286.76 [273.85..290.09]  tg=58.99 [58.62..60.79]
+  json1  pp=237.77 [206.5..249.21]  tg=60.0 [49.11..66.29]
+  json2  pp=239.32 [236.19..247.78]  tg=56.58 [46.68..57.35]
+  prose1 pp=240.86 [233.2..246.1]  tg=47.13 [43.0..52.48]
+  prose2 pp=248.15 [242.37..251.82]  tg=53.3 [48.85..56.2]
+  peakVRAM proc=12.79 GiB
+--- Q8-NC21 runs=0 probe=0 ---
+  retrieval1 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  retrieval2 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  json1  pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  json2  pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  prose1 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  prose2 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  peakVRAM proc=0.00 GiB
+--- Q8-NC19 runs=0 probe=2 ---
+  retrieval1 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  retrieval2 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  json1  pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  json2  pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  prose1 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  prose2 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  PROBE retrieval2 pp=211.11 tg=55.02 peakP=14.372 pages=58442.1
+  PROBE json1  pp=87.83 tg=41.15 peakP=14.22 pages=25335.7
+  peakVRAM proc=14.37 GiB
+--- Q8-NC17 runs=0 probe=2 ---
+  retrieval1 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  retrieval2 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  json1  pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  json2  pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  prose1 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  prose2 pp=0.0 [0.0..0.0]  tg=0.0 [0.0..0.0]
+  PROBE retrieval2 pp=87.91 tg=30.85 peakP=14.393 pages=54107.0
+  PROBE json1  pp=89.55 tg=34.62 peakP=14.391 pages=23550.2
+  peakVRAM proc=14.39 GiB
+Q8-NC25: mean-tg=50.88 (0.0% of NC21 ctl) r2pp=245.03 peakP=11.88 -> no-promote
+Q8-NC23: mean-tg=55.20 (0.0% of NC21 ctl) r2pp=286.76 peakP=12.79 -> no-promote
+Q8-NC21: mean-tg=0.00 (0.0% of NC21 ctl) r2pp=0.0 peakP=99.00 -> no-promote
+Q8-NC19: mean-tg=0.00 (0.0% of NC21 ctl) r2pp=0.0 peakP=14.37 -> no-promote
+Q8-NC17: mean-tg=0.00 (0.0% of NC21 ctl) r2pp=0.0 peakP=14.39 -> no-promote

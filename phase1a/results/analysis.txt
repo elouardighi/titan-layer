@@ -1,0 +1,41 @@
+Phase 1A analysis (from instrumented CSVs)
+
+== BENCH ncols=1 (forwards=768) ==
+  MMID quantize                      t0/pass=   0.056 ms  total_t0=     43.1  calls=48447
+  MMID rowmap+barrier                t0/pass=   0.093 ms  total_t0=     71.7  calls=48447
+  MMID loop down Q5K tok<=8          t0/pass=   3.075 ms  total_t0=   2361.3  calls=16149
+  MMID loop gate/up tok<=8           t0/pass=   4.837 ms  total_t0=   3714.6  calls=32298
+  MMID scale                         t0/pass=   0.002 ms  total_t0=      1.7  calls=48447
+  TOTAL thread0 MMID/pass = 8.06 ms
+
+== SERVER ncols=4 (forwards=130) ==
+  MMID quantize                      t0/pass=   0.131 ms  total_t0=     17.0  calls=8192
+  MMID rowmap+barrier                t0/pass=   0.264 ms  total_t0=     34.3  calls=8192
+  MMID loop down Q5K tok<=8          t0/pass=  16.756 ms  total_t0=   2178.2  calls=2730
+  MMID loop gate/up tok<=8           t0/pass=  22.739 ms  total_t0=   2956.1  calls=5462
+  MMID scale                         t0/pass=   0.002 ms  total_t0=      0.3  calls=8192
+  TOTAL thread0 MMID/pass = 39.89 ms
+
+bench bandwidth: down 121.1MB/pass, gate/up 194.0MB/pass
+scaling ncols1->4 (thread0 loop): total MMID 39.89 vs 8.06 ms/pass (x4.95)
+
+baseline TG256: {'median': 35.07, 'min': 34.43, 'max': 35.36, 'std': 0.32, 'mean': 35.02, 'n': 5} pass=28.51ms
+
+thread tests (last written; A/C in logs): {
+ "B-t8-affinity5555": {
+  "pp2048": {
+   "median": 304.67,
+   "min": 303.51,
+   "max": 305.84,
+   "n": 2
+  },
+  "tg256": {
+   "median": 35.58,
+   "min": 35.57,
+   "max": 35.59,
+   "n": 2
+  },
+  "pass_ms_from_tg_median": 28.11,
+  "wall_s": 266.1
+ }
+}

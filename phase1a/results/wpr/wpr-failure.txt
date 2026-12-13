@@ -1,0 +1,17 @@
+WPR result (2026-12-11): NOT CAPTURED.
+wpr -start GeneralProfile -filemode failed with 0xc5585011
+"Failed to enable the policy to profile system performance" — requires an
+elevated (admin) shell; this harness runs non-elevated.
+Profiles themselves are available (GeneralProfile, CPU, GPU, DiskIO, Heap, ...).
+
+Fallback evidence used instead (Phase 5/6):
+- Custom ggml instrumentation (results/kernel-profiling/*.csv): exact per-op-family
+  CPU thread time in mul_mat / mul_mat_id, split by tensor type and batch class.
+- Counter sampling during bench (results/gpu-cpu-timeline/sampling.json):
+  GPU util %, VRAM dedicated/process, CPU %, RAM used, Pages Input/sec, disk read.
+- llama-bench/server internal timings (prompt/eval/draft stats).
+
+To capture ETW later: run from an elevated PowerShell:
+  wpr -start GeneralProfile -filemode
+  <run bench>
+  wpr -stop phase1a\traces\tg256-general.etl

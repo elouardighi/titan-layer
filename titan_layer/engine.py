@@ -81,6 +81,11 @@ class ServerConfig:
     moe_cache_mib: int = 0
     moe_cache_cpu_share: float = 0.0
     load_mode: str = "auto"          # auto | none | mmap | mlock | mmap+mlock | dio
+    # TITAN process-path tuning, applied to the spawned llama-server post-launch
+    # (not llama.cpp flags). All default OFF until A/B-measured at 32K:
+    pin_physical_cores: bool = False   # affinity: one SMT thread per physical core
+    proc_priority: str = ""            # "" | above_normal | high
+    lock_working_set_gib: float = 0.0  # SetProcessWorkingSetSizeEx minimum WS GiB (0=off)
     # Qwen4 ships per-layer embedding tables that are far larger than RAM.
     # "on" keeps them on disk and reads only the touched rows instead of
     # letting the page cache pull the whole table into system memory.
@@ -227,6 +232,88 @@ def kill_orphan_llama_servers(exclude_pids: set[int] | None = None, log=None) ->
     return killed
 
 
+def _physical_core_mask() -> int:
+    """Affinity mask with one logical processor per physical core (group 0).
+
+    On this 8c/16t CPU the default scheduler can place two of llama.cpp's
+    8 worker threads on SMT siblings of one core (measured: -tb 16 hurt,
+    SMT contention). One thread per physical core removes that pairing.
+    """
+    import ctypes
+
+    class _Info(ctypes.Structure):
+        # SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX, ProcessorCore branch.
+        # NOTE: on this Windows build ProcessorMask sits at offset 32
+        # (verified by raw dump: per-core masks 0x3, 0xC, 0x30, ...).
+        _fields_ = [("Relationship", ctypes.c_uint32),
+                    ("Size", ctypes.c_uint32),
+                    ("Flags", ctypes.c_uint8),
+                    ("_pad", ctypes.c_ubyte * 23),
+                    ("ProcessorMask", ctypes.c_size_t)]
+
+    k32 = ctypes.windll.kernel32
+    needed = ctypes.c_uint32(0)
+    k32.GetLogicalProcessorInformationEx(0, None, ctypes.byref(needed))  # RelationProcessorCore
+    if not needed.value:
+        return 0
+    buf = ctypes.create_string_buffer(needed.value)
+    if not k32.GetLogicalProcessorInformationEx(0, buf, ctypes.byref(needed)):
+        return 0
+    mask = 0
+    seen = 0
+    off, total = 0, needed.value
+    while off + ctypes.sizeof(_Info) <= total:
+        info = _Info.from_buffer_copy(buf.raw[off:off + ctypes.sizeof(_Info)])
+        if info.Size < ctypes.sizeof(_Info):
+            break
+        if info.Relationship == 0 and info.ProcessorMask:  # RelationProcessorCore
+            if seen & info.ProcessorMask:  # overlap -> layout mismatch, refuse
+                return 0
+            seen |= info.ProcessorMask
+            mask |= info.ProcessorMask & -info.ProcessorMask  # lowest logical of the core
+        off += info.Size if info.Size else ctypes.sizeof(_Info)
+    return mask
+
+
+def _apply_proc_tuning(pid: int, cfg: ServerConfig, log=None) -> dict:
+    """Apply affinity/priority/working-set tuning to a spawned llama-server.
+
+    Best-effort: every step is logged and failures never abort the launch.
+    """
+    out: dict[str, Any] = {}
+    if not (cfg.pin_physical_cores or cfg.proc_priority or cfg.lock_working_set_gib > 0):
+        return out
+    import ctypes
+
+    k32 = ctypes.windll.kernel32
+    PROCESS_SET_INFORMATION = 0x0200
+    PROCESS_QUERY_INFORMATION = 0x0400
+    h = k32.OpenProcess(PROCESS_SET_INFORMATION | PROCESS_QUERY_INFORMATION, False, int(pid))
+    if not h:
+        if log:
+            log("engine.proc_tuning_failed", {"pid": pid, "step": "open"})
+        return out
+    try:
+        if cfg.pin_physical_cores:
+            mask = _physical_core_mask()
+            ok = bool(mask) and bool(k32.SetProcessAffinityMask(h, ctypes.c_size_t(mask)))
+            out["affinity_mask"] = f"0x{mask:x}" if mask else None
+            out["affinity_ok"] = bool(ok)
+        prio = {"above_normal": 0x00000080, "high": 0x00000100}.get((cfg.proc_priority or "").lower())
+        if prio:
+            out["priority_ok"] = bool(k32.SetPriorityClass(h, prio))
+        if cfg.lock_working_set_gib > 0:
+            gib = ctypes.c_size_t(int(cfg.lock_working_set_gib * 1024 ** 3))
+            out["ws_lock_ok"] = bool(k32.SetProcessWorkingSetSizeEx(h, gib, gib, 0))
+    except Exception as e:  # noqa: BLE001
+        out["error"] = str(e)[:200]
+    finally:
+        k32.CloseHandle(h)
+    if log:
+        log("engine.proc_tuning", {"pid": pid, **out})
+    return out
+
+
 class Engine:
     def __init__(self, log: Any = None):
         self.cfg = ServerConfig()
@@ -294,6 +381,7 @@ class Engine:
             f = open(self.log_path, "w", encoding="utf-8", errors="replace")
             self.proc = subprocess.Popen(args, cwd=VENDOR_DIR, stdout=f, stderr=subprocess.STDOUT,
                                          creationflags=creation, bufsize=1, text=True)
+            _apply_proc_tuning(self.proc.pid, self.cfg, self._log)
             self.started_at = time.time()
             self.state = "loading"
             if self.telemetry is None:

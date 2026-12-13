@@ -1,109 +1,228 @@
-# TITAN LAYER - Qwen4-35B-A3B benchmark report
+# TITAN LAYER — Qwen4-35B-A3B complete benchmark report
 
-- Model: `Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf`
-- Generated: 2026-12-09 21:28:47
-- VRAM cap: 14.5 GiB | RAM cap: 14.5 GiB
-- Runs measured: 67 | profile: everything
+- Generated: 2026-12-13 14:58:14
+- Sources: main matrix + all sidecar suites (engine32, verify, f16, titan_engine, ncmoe ladder, proc tuning, 256K probes, IQ2/IQ3 benches)
+- VRAM cap: 14.5 GiB proc (15.20 dedicated gate) | RAM: 15.385 GiB total (1×16 GB DDR5-6000 single-channel)
 
-## Recommended configuration
+## Current records (needle-gated unless flagged)
 
-- **Context: 102,400 tokens**
-- **KV cache: q4_0**
-- **MTP: d3**
-- **Prefill (pp): 39.7 tok/s**
-- **Generation (tg): 61.1 tok/s**
-- VRAM peak: 14.07 GiB | RAM peak: 15.13 GiB
-- Stability: PASS | needle: 3/3
+| ctx | best tg | best pp | config | needle |
+|---|---|---|---|---|
+| 32,768 | **62.2** | 524.6 (Q8UB1024) | Q8BASE q8_0 nc21 ub512 d3 -bs (UD-Q4_K_M) | 3/3 |
+| 51,200 | 56.4 | ~490 (ub1024) | q4_0 d3 nc21 (main matrix) | 3/3 |
+| 102,400 | **61.9** | 294.3 | CAND4 q4_0 nc22 ub512 d3 -bs (UD-Q4_K_M) | 3/3 |
+| 102,400 | ~74-78 ⚠️ | **1300.2** ⚠️ | IQ2-NC5-1024 (AtomicChat AD-IQ2_XS) — needle FAILS most configs, quality-flagged | 0/3 most |
+| 256,000 | 31.6 | **418.0** | B1 ub1024 nc26 MTP-off q4_0 (UD-Q4_K_M) | 3/3 |
 
-## Context ladder (q8_0, MTP off, cold)
+⚠️ IQ2_XS speed records are real but retrieval quality is broken/marginal (needle 0/3 on most configs; only NC13/NC17-1024 passed). Do not promote without reading the IQ2 section below.
 
-| ctx | pp tok/s | TTFT ms | tg tok/s | VRAM GiB | RAM GiB | needle | stability |
-|---:|---:|---:|---:|---:|---:|:---:|:---:|
-| 32,768 | 257.2 | 113987 | 34.6 | 13.81 | 15.22 | 3/3 | PASS |
-| 32,768 | 260.0 | 112752 | 34.9 | 13.58 | 15.30 | 3/3 | PASS |
-| 51,200 | 264.0 | 173894 | 32.9 | 13.62 | 15.29 | 3/3 | PASS |
-| 51,200 | 269.9 | 170065 | 31.9 | 13.73 | 15.17 | 3/3 | PASS |
-| 102,400 | 249.5 | 368675 | 31.5 | 13.92 | 15.17 | 3/3 | PASS |
-| 102,400 | 256.1 | 359174 | 27.8 | 13.67 | 15.20 | 3/3 | PASS |
-| 153,600 | 238.1 | 579994 | 29.8 | 14.21 | 15.29 | 3/3 | PASS |
-| 153,600 | 247.5 | 557923 | 27.9 | 13.62 | 15.30 | 3/3 | PASS |
-| 204,800 | 218.6 | 842557 | 26.5 | 14.07 | 15.18 | 3/3 | PASS |
-| 204,800 | 238.9 | 770779 | 27.2 | 14.04 | 15.25 | 3/3 | PASS |
-| 256,000 | 191.2 | 1204287 | 26.1 | 13.57 | 15.17 | 3/3 | PASS |
-| 256,000 | 229.1 | 1004877 | 28.9 | 14.16 | 15.18 | 3/3 | PASS |
-| 1,048,576 | 0.0 | 0 | 0.0 | 14.45 | 15.36 | 0/3 | ERROR |
 
-## KV cache comparison (top contexts)
+## Main matrix (Dec 8-9, 67 rows, trend level) (67 rows)
 
-| ctx | kv | pp tok/s | tg tok/s | VRAM GiB | stability |
-|---:|:---:|---:|---:|---:|:---:|
-| 204,800 | q4_0 | 238.9 | 27.2 | 14.04 | PASS |
-| 204,800 | q8_0 | 218.6 | 26.5 | 14.07 | PASS |
-| 256,000 | q4_0 | 229.1 | 28.9 | 14.16 | PASS |
-| 256,000 | q8_0 | 191.2 | 26.1 | 13.57 | PASS |
-| 1,048,576 | q8_0 | 0.0 | 0.0 | 14.45 | ERROR |
+| config | n_ok | median pp | median tg | mean-tg | peakP GiB |
+|---|---|---|---|---|---|
+| ctx102400 nc20 q4_0 offd0 ub512 | 5 | 46.3 | 33.3 | 33.3 | 13.67 |
+| ctx102400 nc21 q8_0 offd0 ub512 | 5 | 42.6 | 32.4 | 32.4 | 13.92 |
+| ctx102400 nc22 q4_0 draft-mtpd2 ub512 | 2 | 39.6 | 44.5 | 44.5 | 14.07 |
+| ctx102400 nc22 q4_0 draft-mtpd3 ub512 | 2 | 40.9 | 51.6 | 51.6 | 14.07 |
+| ctx102400 nc23 q8_0 draft-mtpd2 ub512 | 2 | 38.1 | 44.8 | 44.8 | 14.31 |
+| ctx102400 nc23 q8_0 draft-mtpd3 ub512 | 2 | 37.2 | 47.4 | 47.4 | 14.31 |
+| ctx1048576 nc41 q8_0 offd0 ub512 | 0/1 | - | - | - | - |
+| ctx153600 nc21 q4_0 offd0 ub512 | 1 | 247.5 | 27.9 | 27.9 | 13.62 |
+| ctx153600 nc22 q8_0 offd0 ub512 | 3 | 38.2 | 28.2 | 28.2 | 14.21 |
+| ctx204800 nc21 q4_0 offd0 ub512 | 3 | 40.0 | 30.8 | 30.8 | 14.04 |
+| ctx204800 nc24 q8_0 offd0 ub512 | 3 | 37.0 | 28.8 | 28.8 | 14.07 |
+| ctx256000 nc22 q4_0 offd0 ub512 | 1 | 229.1 | 28.9 | 28.9 | 14.16 |
+| ctx256000 nc27 q8_0 offd0 ub512 | 1 | 191.2 | 26.1 | 26.1 | 13.57 |
+| ctx32768 nc19 q4_0 offd0 ub512 | 5 | 45.9 | 34.4 | 34.4 | 13.58 |
+| ctx32768 nc19 q8_0 offd0 ub512 | 5 | 49.7 | 34.1 | 34.1 | 13.81 |
+| ctx32768 nc21 q4_0 draft-mtpd2 ub512 | 2 | 42.6 | 46.9 | 46.9 | 13.56 |
+| ctx32768 nc21 q4_0 draft-mtpd3 ub512 | 2 | 42.3 | 45.5 | 45.5 | 13.56 |
+| ctx32768 nc21 q8_0 draft-mtpd2 ub512 | 2 | 41.5 | 49.3 | 49.3 | 13.78 |
+| ctx32768 nc21 q8_0 draft-mtpd3 ub512 | 2 | 44.2 | 54.1 | 54.1 | 13.79 |
+| ctx51200 nc19 q4_0 offd0 ub512 | 5 | 48.5 | 33.7 | 33.7 | 13.73 |
+| ctx51200 nc20 q8_0 offd0 ub512 | 5 | 45.9 | 34.2 | 34.2 | 13.62 |
+| ctx51200 nc21 q4_0 draft-mtpd2 ub512 | 2 | 45.5 | 51.8 | 51.8 | 13.82 |
+| ctx51200 nc21 q4_0 draft-mtpd3 ub512 | 2 | 42.0 | 55.4 | 55.4 | 13.82 |
+| ctx51200 nc22 q8_0 draft-mtpd2 ub512 | 2 | 41.6 | 46.5 | 46.5 | 13.71 |
+| ctx51200 nc22 q8_0 draft-mtpd3 ub512 | 2 | 42.1 | 53.5 | 53.5 | 13.71 |
 
-## MTP speculative decoding
+## Verify CAND3/CAND4 @102K (N=3) (36 rows)
 
-| ctx | workload | mtp | accept % | tg tok/s | speedup | VRAM GiB | stability |
-|---:|:---:|:---:|---:|---:|---:|---:|:---:|
-| 32,768 | json | d2 | 89.3 | 53.8 | 1.56x | 13.78 | PASS |
-| 32,768 | json | d2 | 77.3 | 49.4 | 1.43x | 13.56 | PASS |
-| 32,768 | json | d3 | 86.0 | 61.0 | 1.77x | 13.78 | PASS |
-| 32,768 | json | d3 | 55.3 | 46.1 | 1.34x | 13.56 | PASS |
-| 32,768 | json | off | - | 32.7 | 0.95x | 13.80 | PASS |
-| 32,768 | json | off | - | 34.4 | 1.00x | 13.58 | PASS |
-| 32,768 | prose | d2 | 61.6 | 44.8 | 1.30x | 13.78 | PASS |
-| 32,768 | prose | d2 | 55.7 | 44.4 | 1.29x | 13.56 | PASS |
-| 32,768 | prose | d3 | 51.9 | 47.2 | 1.38x | 13.79 | PASS |
-| 32,768 | prose | d3 | 53.1 | 45.0 | 1.31x | 13.56 | PASS |
-| 32,768 | prose | off | - | 32.9 | 0.96x | 13.80 | PASS |
-| 32,768 | prose | off | - | 34.4 | 1.00x | 13.58 | PASS |
-| 51,200 | json | d2 | 74.8 | 48.6 | 1.44x | 13.71 | PASS |
-| 51,200 | json | d2 | 83.3 | 51.5 | 1.53x | 13.82 | PASS |
-| 51,200 | json | d3 | 68.7 | 52.7 | 1.57x | 13.71 | PASS |
-| 51,200 | json | d3 | 75.9 | 56.4 | 1.68x | 13.82 | PASS |
-| 51,200 | json | off | - | 34.4 | 1.02x | 13.62 | PASS |
-| 51,200 | json | off | - | 33.7 | 1.00x | 13.73 | PASS |
-| 51,200 | prose | d2 | 57.5 | 44.3 | 1.25x | 13.71 | PASS |
-| 51,200 | prose | d2 | 75.4 | 52.1 | 1.47x | 13.82 | PASS |
-| 51,200 | prose | d3 | 69.4 | 54.2 | 1.53x | 13.71 | PASS |
-| 51,200 | prose | d3 | 70.8 | 54.3 | 1.53x | 13.82 | PASS |
-| 51,200 | prose | off | - | 34.6 | 0.98x | 13.62 | PASS |
-| 51,200 | prose | off | - | 35.4 | 1.00x | 13.73 | PASS |
-| 102,400 | json | d2 | 74.6 | 47.2 | 1.43x | 14.31 | PASS |
-| 102,400 | json | d2 | 71.3 | 44.7 | 1.35x | 14.07 | PASS |
-| 102,400 | json | d3 | 69.4 | 49.2 | 1.49x | 14.31 | PASS |
-| 102,400 | json | d3 | 67.1 | 61.1 | 1.85x | 14.07 | PASS |
-| 102,400 | json | off | - | 32.4 | 0.98x | 13.92 | PASS |
-| 102,400 | json | off | - | 33.1 | 1.00x | 13.67 | PASS |
-| 102,400 | prose | d2 | 61.2 | 42.3 | 1.25x | 14.31 | PASS |
-| 102,400 | prose | d2 | 71.4 | 44.2 | 1.31x | 14.07 | PASS |
-| 102,400 | prose | d3 | 61.0 | 45.5 | 1.34x | 14.31 | PASS |
-| 102,400 | prose | d3 | 51.0 | 42.0 | 1.24x | 14.07 | PASS |
-| 102,400 | prose | off | - | 32.4 | 0.96x | 13.92 | PASS |
-| 102,400 | prose | off | - | 33.8 | 1.00x | 13.67 | PASS |
-| 153,600 | json | off | - | 28.2 | 1.00x | 13.95 | PASS |
-| 153,600 | prose | off | - | 26.9 | 1.00x | 13.95 | PASS |
+| config | n_ok | median pp | median tg | mean-tg | peakP GiB |
+|---|---|---|---|---|---|
+| CAND3-n23ub1024bs | 18 | 402.9 | 53.8 | 51.8 | 13.71 |
+| CAND4-n22ub512bs | 18 | 254.4 | 59.8 | 61.8 | 13.83 |
 
-## Residency A/B/C (ctx 102,400, q8_0, MTP off)
+## Verify CAND1/CAND2 (N=3) (54 rows)
 
-| residency | warm GiB | tg tok/s | disk MB/s | pages in/s | stability |
-|:---:|---:|---:|---:|---:|:---:|
+| config | n_ok | median pp | median tg | mean-tg | peakP GiB |
+|---|---|---|---|---|---|
+| BASE | 18 | 257.7 | 53.9 | 52.3 | 13.83 |
+| CAND1-ub1024 | 18 | 418.6 | 51.5 | 52.8 | 14.17 |
+| CAND2-ub1024-bs | 18 | 420.6 | 54.4 | 57.4 | 14.17 |
 
-## Recommendations by target context
+## Threads A/B @102K (36 rows)
 
-- **32,768**: q8_0, MTP d3, ncmoe=21 -> pp 43 tok/s, tg 61.0 tok/s, VRAM 13.78 GiB
-- **51,200**: q4_0, MTP d3, ncmoe=21 -> pp 43 tok/s, tg 56.4 tok/s, VRAM 13.82 GiB
-- **102,400**: q4_0, MTP d3, ncmoe=22 -> pp 40 tok/s, tg 61.1 tok/s, VRAM 14.07 GiB
-- **153,600**: q8_0, MTP off, ncmoe=22 -> pp 238 tok/s, tg 29.8 tok/s, VRAM 14.21 GiB
-- **204,800**: q4_0, MTP off, ncmoe=21 -> pp 38 tok/s, tg 31.1 tok/s, VRAM 14.04 GiB
-- **256,000**: q4_0, MTP off, ncmoe=22 -> pp 229 tok/s, tg 28.9 tok/s, VRAM 14.16 GiB
+| config | n_ok | median pp | median tg | mean-tg | peakP GiB |
+|---|---|---|---|---|---|
+| CUR-t8tb8 | 18 | 253.7 | 60.4 | 61.4 | 13.83 |
+| TEST-t8tb16 | 18 | 252.7 | 55.7 | 55.2 | 13.83 |
+
+## A/B sweep @102K (30 rows)
+
+| config | n_ok | median pp | median tg | mean-tg | peakP GiB |
+|---|---|---|---|---|---|
+| A-d2 | 6 | 250.5 | 51.4 | 54.6 | 13.82 |
+| B1-n23d3 | 6 | 243.4 | 52.8 | 53.8 | 13.37 |
+| B2-n23d2 | 6 | 245.5 | 49.0 | 50.8 | 13.37 |
+| BASE | 6 | 253.1 | 54.4 | 55.0 | 13.83 |
+| C-n23d3ub1024 | 6 | 409.8 | 53.2 | 55.8 | 13.71 |
+
+## Fast suite (21 rows)
+
+| config | n_ok | median pp | median tg | mean-tg | peakP GiB |
+|---|---|---|---|---|---|
+|  | 21 | 143.2 | 48.5 | 48.5 | 15.31 |
+
+## 32K gate (engine32) (111 rows)
+
+| config | n_ok | median pp | median tg | mean-tg | peakP GiB |
+|---|---|---|---|---|---|
+| BASE32 | 18 | 262.1 | 55.6 | 54.9 | 13.50 |
+| BATCH-par16 | 3 | None | None | None | 14.29 |
+| MOECACHE512 | 18 | 269.9 | 15.1 | 15.7 | 14.01 |
+| NC17 | 18 | 282.3 | 48.3 | 48.7 | 14.36 |
+| Q8BASE | 18 | 271.0 | 63.8 | 62.2 | 13.70 |
+| Q8UB1024 | 18 | 450.6 | 57.0 | 58.5 | 13.88 |
+| UB1024 | 18 | 452.0 | 56.8 | 55.6 | 13.68 |
+
+## TITAN ENGINE Phase 1 (draft-path @32K) (72 rows)
+
+| config | n_ok | median pp | median tg | mean-tg | peakP GiB |
+|---|---|---|---|---|---|
+| Q8UB1024 | 18 | 448.5 | 54.7 | 53.9 | 13.94 |
+| Q8UB1024-dub256 | 18 | 441.1 | 54.6 | 56.3 | 13.77 |
+| Q8UB1024-poll100 | 18 | 448.2 | 53.5 | 56.3 | 13.94 |
+| Q8UB1024-psplit25 | 18 | 450.2 | 55.0 | 53.6 | 13.94 |
+
+## F16 KV + ub1024@256K (39 rows)
+
+| config | n_ok | median pp | median tg | mean-tg | peakP GiB |
+|---|---|---|---|---|---|
+| A1-f16-51k-n24 | 6 | 227.2 | 53.1 | 55.4 | 13.22 |
+| A2-f16-51k-n26 | 6 | 214.3 | 51.2 | 52.5 | 12.31 |
+| A3-f16-102k-n26 | 6 | 212.7 | 48.2 | 47.7 | 13.76 |
+| A4-f16-102k-n28 | 6 | 173.9 | 47.9 | 48.1 | 12.85 |
+| A5-Kf16Vq8-102k-n24 | 6 | 232.6 | 54.9 | 56.3 | 14.21 |
+| B0-256k-ub512 | 4 | 204.7 | 30.6 | 30.7 | 12.14 |
+| B1-256k-ub1024 | 5 | 352.9 | 31.1 | 31.6 | 12.73 |
+
+## 256K MTP partial (mtp256) (2 rows)
+
+| config | n_ok | median pp | median tg | mean-tg | peakP GiB |
+|---|---|---|---|---|---|
+|  | 2 | 156.7 | 26.3 | 26.3 | 13.75 |
+
+## ncmoe ladder @32K q8_0 (40 rows)
+
+| config | n_ok | median pp | median tg | mean-tg | peakP GiB |
+|---|---|---|---|---|---|
+| Q8-NC17 | 2 | 88.7 | 32.7 | 32.8 | 14.39 |
+| Q8-NC19 | 2 | 149.5 | 48.1 | 48.0 | 14.37 |
+| Q8-NC23 | 18 | 246.9 | 56.4 | 55.2 | 12.79 |
+| Q8-NC25 | 18 | 224.1 | 51.0 | 50.9 | 11.88 |
+
+## Process tuning A/B @32K (8 rows)
+
+| config | n_ok | median pp | median tg | mean-tg | peakP GiB |
+|---|---|---|---|---|---|
+| CTL | 2 | 211.8 | 56.5 | 56.5 | 13.70 |
+| PIN | 2 | 211.1 | 55.3 | 55.4 | 13.70 |
+| PINPRIO | 2 | 212.4 | 54.4 | 54.4 | 13.70 |
+| PINPRIOWS | 2 | 210.0 | 52.3 | 52.3 | 13.70 |
+
+## 256K probes (phase2k) (27 rows)
+
+| config | n_ok | median pp | median tg | mean-tg | peakP GiB |
+|---|---|---|---|---|---|
+| P1-nc24-ub1024-off | 8 | 347.3 | 27.6 | 28.2 | 13.52 |
+| P2-nc24-ub1024-d3 | 8 | 30.7 | 13.6 | 14.1 | 13.84 |
+| P3-nc22-ub1024-d3 | 8 | 24.3 | 13.2 | 14.7 | 13.16 |
+| P4-nc26-ub2048-off | 3 | 75.8 | 17.0 | 17.4 | 12.72 |
+
+## IQ2_XS bench @102K (phase3k) (64 rows)
+
+| config | n_ok | median pp | median tg | mean-tg | peakP GiB |
+|---|---|---|---|---|---|
+| IQ2-NC13-1024 | 8 | 832.8 | 60.2 | 55.8 | 10.93 |
+| IQ2-NC13-512 | 8 | 512.4 | 57.7 | 56.2 | 10.39 |
+| IQ2-NC17-1024 | 8 | 727.9 | 55.3 | 53.5 | 10.02 |
+| IQ2-NC17-512 | 8 | 432.9 | 51.4 | 52.9 | 9.48 |
+| IQ2-NC21-512 | 8 | 374.3 | 45.0 | 45.4 | 8.58 |
+| IQ2-NC5-1024 | 8 | 1190.5 | 76.2 | 73.8 | 12.74 |
+| IQ2-NC9-1024 | 8 | 987.0 | 63.5 | 62.1 | 11.84 |
+| IQ2-NC9-512 | 8 | 638.7 | 65.7 | 66.7 | 11.30 |
+
+## IQ3_S bench @102K (phase3k) (55 rows)
+
+| config | n_ok | median pp | median tg | mean-tg | peakP GiB |
+|---|---|---|---|---|---|
+| IQ3-NC13-1024 | 8 | 115.4 | 29.4 | 31.1 | 14.23 |
+| IQ3-NC13-512 | 8 | 358.3 | 10.6 | 10.4 | 14.31 |
+| IQ3-NC17-1024 | 8 | 592.8 | 45.7 | 47.0 | 14.05 |
+| IQ3-NC17-512 | 8 | 338.4 | 44.6 | 47.3 | 13.55 |
+| IQ3-NC21-512 | 8 | 299.2 | 40.3 | 41.9 | 12.14 |
+| IQ3-NC5-1024 | 7 | 131.3 | 10.3 | 9.8 | 13.97 |
+| IQ3-NC9-1024 | 8 | 120.9 | 23.7 | 23.5 | 14.19 |
+
+## Server A/B shifts (abshift) (9 rows)
+
+| config | n_ok | median pp | median tg | mean-tg | peakP GiB |
+|---|---|---|---|---|---|
+| pp256nc28-ctl | 3 | 416.2 | 26.3 | 26.3 | 11.16 |
+| pp256nc28-par | 3 | 470.3 | 25.4 | 25.4 | 11.16 |
+| pp256u512-par | 3 | 504.0 | 27.1 | 27.1 | 12.07 |
+
+## Totals
+
+- Measured rows across all suites: **671** (raw JSONL in data/bench/ + phase1a/2k/3k results/)
+
+## Byte audit (summary — details in docs/BRIEF-FOR-AI.md)
+
+- GPU VRAM 17,179,869,184 B (624 GB/s); RAM 16,519,049,216 B single-channel DDR5-6000 (~40 GB/s practical);
+  CPU 8700F Zen4 L3 16,777,216 B. NVMe Samsung 1TB.
+- Model 35,184,587,040 B: experts 20,703,084,544 B, engram 11,520,258,048 B (160,003,584 rows x 72 B),
+  dense ~2.55 GiB. KV/token: q4_0 5,760 B, q8_0 10,880 B, f16 20,480 B (10 full-attn layers).
+- Per server pass (batch-4, nc21): CPU expert loops 39.9 ms (71%), GPU+sync+MTP residual ~16 ms.
+  Batch-1 loops run at DRAM peak (39-40 GB/s) = bandwidth-bound; batch-4 compute/cache-bound.
+
+## Phase 1A/1B/2 conclusions (custom llama.cpp)
+
+- Kernels: AVX-512 widening + VNNI (512b and masked-ymm) all measured <= stock AVX2 on Zen4
+  (double-pumped datapath). Stock AVX2 vecdot stays. New kernels: IQ4_XS (blk0-7 gate/up),
+  Q4_K (blk8-20 gate/up), Q5_K (down) — all AVX2-only in stock.
+- Slot pool (static, stock graph): CPU loops -31% but copy/split overhead +145% -> tg -28%. Rejected.
+- Pipeline parallelism: scheduler reserve needs 27.8 GiB (x2 copies) / 41.3 GiB (x3) at 256K -> allocation
+  fails on 16 GB card at every tested config; falls back silently. Dead end here.
+- Scheduler: 0 pre-syncs; Vulkan submit ~10.7 ms/forward; prefill copy-sync fallbacks dominate PP overhead.
+- Threads: -t16 is -7% vs -t8; physical-core affinity neutral.
+
+## 256K hunt verdicts
+
+- Record stands: B1 ub1024 nc26 MTP-off pp 418.0 / tg 31.6 (peakP 12.73 GiB).
+- nc24 ub1024 off: pp 405.3 / tg ~28 (close 2nd). MTP-on @256K: pp collapses to 26-81 (rejected).
+- nc22 @256K: spill disaster (pp ~24). ub2048: pp 65-91 (rejected).
+
+## IQ2_XS verdicts (AtomicChat uncensored, @102K)
+
+- PP smashed: NC5-1024 pp 1300.2, NC9-1024 pp 1087.1 (vs CAND4 294.3).
+- TG capped ~62-78 by draft acceptance collapse (json 58-63% vs 85-88% UD) + IQ2 vecdot compute.
+- **Needle retrieval 0/3 on most configs** (only NC13/17-1024 passed) — quality fragile. Not promotable.
+- Experts 10,435,428,352 B (9.72 GiB); types mixed IQ2_S/IQ3_XXS/IQ2_XS/Q4_K by layer.
 
 ## Notes
 
-- `pp` is llama.cpp prompt processing tok/s; `tg` is generation tok/s.
-- Cold runs cannot fully evict Windows standby memory; treat A as 'cold-ish'.
-- Engram (`.ple_*`) tensors are pinned to L3 (NVMe); MTP (`nextn`) to L1 (VRAM).
-- L1 expert cache hit is reported as L1 expert residency (no runtime hit counter exists).
-- MTP acceptance is read from llama.cpp timings when the build reports it.
+- `pp` = prefill tok/s, `tg` = decode tok/s (llama.cpp timings). Full-watchdog details: phase1a/, phase1b/, phase2k/, phase3k/ LOG.md + RESULTS.md.
+- Every number above is reproducible: suite scripts in scripts/ and phase*/scripts/ write JSONL per row.
+

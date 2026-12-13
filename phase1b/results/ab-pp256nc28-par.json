@@ -1,0 +1,50 @@
+{
+ "label": "pp256nc28-par",
+ "bindir": "vendor\\build-perf\\bin",
+ "measures": {
+  "short": {
+   "tg": 25.35110645477388,
+   "predicted_n": 200.0,
+   "draft_n": 0.0,
+   "draft_n_accepted": 0.0,
+   "tok_per_pass": null,
+   "pass_ms": null,
+   "pp_tps": 470.332611273409
+  },
+  "long": {
+   "tg": 28.04938266050433,
+   "predicted_n": 400.0,
+   "draft_n": 0.0,
+   "draft_n_accepted": 0.0,
+   "tok_per_pass": null,
+   "pass_ms": null,
+   "pp_tps": 479.2494357224386
+  }
+ },
+ "needle": {
+  "pp": 114.86,
+  "tg": 22.93,
+  "found": 3,
+  "of": 3
+ },
+ "vram": {
+  "dedicated_gib": 11.78,
+  "process_gib": 11.16
+ },
+ "perf_classes": {
+  "sum_ms": {
+   "9": 416.6,
+   "10": 695.0,
+   "11": 37269.3,
+   "13": 61157.8,
+   "17": 15.8
+  },
+  "count": {
+   "9": 458752,
+   "10": 458752,
+   "11": 152912,
+   "13": 305840,
+   "17": 458752
+  }
+ }
+}

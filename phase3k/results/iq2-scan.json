@@ -1,0 +1,32 @@
+{
+ "total_bytes": 24218940928,
+ "roles": {
+  "engram": 11537625088,
+  "expert": 10435428352,
+  "ssm": 832934400,
+  "shared": 703242240,
+  "attention": 508497920,
+  "shared_expert": 105324544,
+  "router": 85983232,
+  "mtp": 7151616,
+  "norm": 2753536
+ },
+ "tensor_type_ids": {
+  "14": 255,
+  "0": 335,
+  "2": 1,
+  "18": 10,
+  "22": 50,
+  "13": 160,
+  "30": 23,
+  "17": 60,
+  "12": 17
+ },
+ "blk0_expert_types": {
+  "blk.0.ffn_down_exps.weight": "18",
+  "blk.0.ffn_gate_exps.weight": "22",
+  "blk.0.ffn_up_exps.weight": "22"
+ },
+ "meta_expert_count": 256,
+ "meta_expert_used": 8
+}

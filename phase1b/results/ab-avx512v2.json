@@ -1,0 +1,50 @@
+{
+ "label": "avx512v2",
+ "bindir": "vendor\\build-perf\\bin",
+ "measures": {
+  "short": {
+   "tg": 60.18008057477723,
+   "predicted_n": 200.0,
+   "draft_n": 150.0,
+   "draft_n_accepted": 148.0,
+   "tok_per_pass": 4.0,
+   "pass_ms": 66.5,
+   "pp_tps": 588.683843610694
+  },
+  "long": {
+   "tg": 71.87646759046842,
+   "predicted_n": 400.0,
+   "draft_n": 301.0,
+   "draft_n_accepted": 298.0,
+   "tok_per_pass": 3.99,
+   "pass_ms": 55.5,
+   "pp_tps": 600.7417427351463
+  }
+ },
+ "needle": {
+  "pp": 165.54,
+  "tg": 61.31,
+  "found": 2,
+  "of": 3
+ },
+ "vram": {
+  "dedicated_gib": 14.86,
+  "process_gib": 13.7
+ },
+ "perf_classes": {
+  "sum_ms": {
+   "9": 169.8,
+   "10": 246.2,
+   "11": 19180.4,
+   "13": 26182.5,
+   "17": 2.3
+  },
+  "count": {
+   "9": 65536,
+   "10": 65536,
+   "11": 21840,
+   "13": 43696,
+   "17": 65536
+  }
+ }
+}

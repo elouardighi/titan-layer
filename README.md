@@ -4,11 +4,11 @@
 
 # TITAN LAYER
 
-**Qwen4-35B-A3B, tuned to the metal on an RX 7800 XT 16 GB — 468 measured runs.**
+**Qwen4-35B-A3B, tuned to the metal on an RX 7800 XT 16 GB — 671 measured runs.**
 
 [![Build](https://img.shields.io/badge/llama.cpp-b13016%20Vulkan-1f6feb)](https://github.com/ggml-org/llama.cpp)
 [![Model](https://img.shields.io/badge/Qwen4--35B--A3B-UD--Q4_K_M-8957e5)](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF)
-[![Runs](https://img.shields.io/badge/benchmark--runs-468-238636)](#-every-profile-measured)
+[![Runs](https://img.shields.io/badge/benchmark--runs-671-238636)](#-every-profile-measured)
 [![License](https://img.shields.io/badge/license-MIT-blue)](#license)
 
 [REPRODUCE.md](REPRODUCE.md) · [Raw data](data/bench/) · [Charts](docs/assets/)
@@ -26,9 +26,11 @@
 | Decode `tg` | **61.9 tok/s mean** (JSON 68.6 / 69.9) |
 | Process VRAM | **13.83 GiB** (cap 14.5) |
 | Needle retrieval | **3/3** at 10/50/90% depth |
-| Benchmarks | **468 measured runs** (10 suites, raw JSONL in `data/bench/`) |
+| Prefill record ⚠️ | **1300.2 tok/s** (IQ2-NC5-1024 @102K — needle fails, see below) |
+| Decode record ⚠️ | ~74–78 tok/s (IQ2-NC5-1024, acceptance-capped) |
+| Benchmarks | **671 measured runs** (raw JSONL in `data/bench/` + `phase*/results/`) |
 
-### 🆕 Latest tests (Dec 10–11) — full results
+### 🆕 Latest tests (Dec 10–13) — full results
 
 ![ubatch 1024 at 256k — full results (pp + tg + VRAM)](docs/assets/ub1024-256k-full.svg)
 
@@ -37,6 +39,12 @@
 ![32K gate — mean tg by config](docs/assets/engine32-gate.svg)
 
 ![Phase 1 draft-path tweaks — none beats Q8BASE](docs/assets/phase1-draft.svg)
+
+![IQ2_XS prefill @102K — up to 1300 tok/s (needle fails on most configs)](docs/assets/iq-pp-speed.svg)
+
+![Decode @102K — IQ2 acceptance ~60% caps tg despite smaller bytes](docs/assets/iq-tg-speed.svg)
+
+![256K hunt — B1 record stands; MTP-on and ub2048 collapse](docs/assets/hunt256.svg)
 
 ```text
 llama-server -c 102400 -ctk q4_0 -ctv q4_0 -fa on -np 1 -ncmoe 22 -ngl 99
@@ -49,6 +57,25 @@ llama-server -c 102400 -ctk q4_0 -ctv q4_0 -fa on -np 1 -ncmoe 22 -ngl 99
 > (10.57 GiB paged in, ~10–20 s) and the **stage-2 synthetic warmup**
 > (tiny completions + one ~2k prefill). Cold first requests run at ~half
 > speed — see the cold-penalty chart below. Details: [REPRODUCE.md](REPRODUCE.md)
+
+---
+
+## 🔧 Custom llama.cpp (branch `phase1a-perf`)
+
+We forked llama.cpp at **b13016** (`fac2b15`) to attack decode directly.
+Patches: [`patches/llama-b13016-phase1b/`](patches/llama-b13016-phase1b/) ·
+Custom build: [release `custom-b13016-phase1b`](https://github.com/elouardighi/titan-layer/releases/tag/custom-b13016-phase1b)
+(full evidence: [`TITAN-COMPLETE-REPORT.md`](TITAN-COMPLETE-REPORT.md), `phase1b/RESULTS.md`)
+
+| experiment | result (server-mode, batch-4) |
+|---|---|
+| AVX-512 vecdot (Q4_K/IQ4_XS widening) | ≤ stock (43–70 vs 73 tg) — Zen4 double-pump + permute overhead |
+| VNNI dpbusd (512b + masked ymm) | ≤ stock (64–69 vs 73) — correct but slower |
+| Static slot-pool (hot experts → VRAM) | CPU loops −31% but copy/split tax → **−28% tg** |
+| Pipeline parallelism (sched copies) | reserve needs 27.8–41.3 GiB buffers → allocation fails on 16 GB |
+| Perf instrumentation (mul_mat/sched timers) | **kept** — 0.0% overhead, all splits above measured with it |
+
+Production still runs **stock b13016** (fastest measured). Custom build is for research/A-B.
 
 ---
 
@@ -67,6 +94,9 @@ llama-server -c 102400 -ctk q4_0 -ctv q4_0 -fa on -np 1 -ncmoe 22 -ngl 99
 | Max context | 256000 · q4_0 · 26 · off | 229.1 | 28.9 | 14.16 GiB | longest stable context |
 | Max context + ub1024 | 256000 · q4_0 · 26 · off · **1024** | **418.0** | 31.1–31.9 | 12.73 GiB | 256k prefill +66%, stable |
 | F16 KV (102K) | 102400 · K f16/V q8_0 · 24 · d3 | 275.5 | 52.6 | 14.21 GiB | best F16 tradeoff on 16 GB RAM |
+| IQ2 prefill king ⚠️ | 102400 · q4_0 · **5** · d3 · **1024** · -bs | **1300.2** | ~74 ⚠️ | 12.74 GiB | max prefill; **needle fails** — not for retrieval |
+| IQ2 balanced ⚠️ | 102400 · q4_0 · 13 · d3 · **1024** · -bs | **925.3** | ~62 ⚠️ | 10.93 GiB | pp speed; needle ✓ (r2) on this config only |
+| IQ3 prefill | 102400 · q4_0 · 17 · d3 · **1024** · -bs | **665.9** | 45.7 | 14.05 GiB | uncensored IQ3_S; needle ✓, tg acceptance-capped |
 | d2 ❌ rejected | 102400 · q4_0 · 22 · d2 | 289.6 | 50.5 | 13.82 GiB | never beat d3 here |
 | MoE-cache ❌ rejected | 32768 · q4_0 · 21 · d3 · moe-cache 512 | 315.8 | **15.7** | 14.01 GiB | cache thrash kills decode |
 | tb16 ❌ rejected | `-t 8 -tb 16` | ≈290 | 55.2 (−10%) | 13.83 GiB | SMT hurts; keep tb8 |

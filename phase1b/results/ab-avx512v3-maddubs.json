@@ -1,0 +1,50 @@
+{
+ "label": "avx512v3-maddubs",
+ "bindir": "vendor\\build-perf\\bin",
+ "measures": {
+  "short": {
+   "tg": 58.345811225206326,
+   "predicted_n": 200.0,
+   "draft_n": 149.0,
+   "draft_n_accepted": 149.0,
+   "tok_per_pass": 4.03,
+   "pass_ms": 69.0,
+   "pp_tps": 597.2674944289406
+  },
+  "long": {
+   "tg": 69.74470988997467,
+   "predicted_n": 400.0,
+   "draft_n": 299.0,
+   "draft_n_accepted": 299.0,
+   "tok_per_pass": 4.01,
+   "pass_ms": 57.5,
+   "pp_tps": 607.3883927277865
+  }
+ },
+ "needle": {
+  "pp": 145.61,
+  "tg": 56.97,
+  "found": 3,
+  "of": 3
+ },
+ "vram": {
+  "dedicated_gib": 14.86,
+  "process_gib": 13.7
+ },
+ "perf_classes": {
+  "sum_ms": {
+   "9": 168.9,
+   "10": 242.5,
+   "11": 16786.8,
+   "13": 26609.1,
+   "17": 2.4
+  },
+  "count": {
+   "9": 65536,
+   "10": 65536,
+   "11": 21840,
+   "13": 43696,
+   "17": 65536
+  }
+ }
+}

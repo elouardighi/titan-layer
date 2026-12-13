@@ -1,0 +1,50 @@
+{
+ "label": "ymmvnni-off",
+ "bindir": "vendor\\build-perf\\bin",
+ "measures": {
+  "short": {
+   "tg": 57.698636253589854,
+   "predicted_n": 200.0,
+   "draft_n": 149.0,
+   "draft_n_accepted": 149.0,
+   "tok_per_pass": 4.03,
+   "pass_ms": 69.8,
+   "pp_tps": 598.7310492510013
+  },
+  "long": {
+   "tg": 69.93409018728313,
+   "predicted_n": 400.0,
+   "draft_n": 299.0,
+   "draft_n_accepted": 299.0,
+   "tok_per_pass": 4.01,
+   "pass_ms": 57.4,
+   "pp_tps": 608.6139474075701
+  }
+ },
+ "needle": {
+  "pp": 150.91,
+  "tg": 57.41,
+  "found": 3,
+  "of": 3
+ },
+ "vram": {
+  "dedicated_gib": 14.86,
+  "process_gib": 13.7
+ },
+ "perf_classes": {
+  "sum_ms": {
+   "9": 167.2,
+   "10": 240.3,
+   "11": 17564.9,
+   "13": 27402.1,
+   "17": 2.3
+  },
+  "count": {
+   "9": 65536,
+   "10": 65536,
+   "11": 21840,
+   "13": 43696,
+   "17": 65536
+  }
+ }
+}

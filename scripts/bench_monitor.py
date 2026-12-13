@@ -54,10 +54,10 @@ ALARM_DELAY_S = 300          # the page waits 5 min before sounding the siren
 # Exact shard payloads of the overnight model, taken from the GGUF headers.
 # Used only to show a percentage/ETA while the files are still growing.
 EXPECTED_SHARDS = {
-    "Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf": 23_664_328_800,
-    "Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf": 11_520_258_240,
+    "Qwen4-35B-A3B-Uncensored-AD-IQ2_XS-00001-of-00002.gguf": 12_709_689_632,
+    "Qwen4-35B-A3B-Uncensored-AD-IQ2_XS-00002-of-00002.gguf": 11_520_258_240,
 }
-MODEL_PREFIX = "Qwen4-35B-A3B-UD-Q4_K_M"
+MODEL_PREFIX = "Qwen4-35B-A3B"
 
 _LOCK = threading.Lock()
 _SPEED: list[tuple[float, int]] = []
@@ -147,7 +147,7 @@ def download_state() -> dict:
     complete_count = 0
     for s in shards:
         # a completed shard always counts in full even if a copy grew past it
-        have += min(s["bytes"], s["expected"]) if s["expected"] else s["bytes"]
+        have += min(s["bytes"], s["expected"]) if s["expected"] else 0
         complete_count += 1 if s["complete"] else 0
     have = int(have)
     total = int(expected_total)
@@ -211,6 +211,12 @@ def _rows(limit: int = 400) -> list[dict]:
 # JSONL under data/bench/<suite>/. The STATUS page merges the newest rows from
 # the main matrix + the newest sidecar suite so live runs are actually visible.
 SUITE_JSONL = (
+    "../../phase3k/results/bench_iq3.jsonl",
+    "../../phase3k/results/bench_iq2.jsonl",
+    "abshift/abshift.jsonl",
+    "../../phase2k/results/suite256.jsonl",
+    "proc_tuning/proc_tuning.jsonl",
+    "ncmoe_ladder/ncmoe_ladder.jsonl",
     "titan_engine/titan_engine.jsonl",
     "engine32/engine32.jsonl",
     "verify34/verify34.jsonl",
@@ -387,12 +393,54 @@ LIVE_PLAN = [
 LIVE_CELLS = ["retrieval1", "retrieval2", "json1", "json2", "prose1", "prose2"]
 
 
-def _live_queue(suite_rows: list[dict], hb_detail: str) -> dict:
-    """Derive still-waiting cells for the titan_engine plan from done run_keys.
+def _queue_spec(suite_name: str) -> list[tuple] | None:
+    """Expected (config, pass, cell) plan for suites with a queue view.
+
+    Mirrors the runner scripts (keep in sync):
+    · titan_engine: LIVE_PLAN x passes 1-3 x LIVE_CELLS
+    · ncmoe_ladder: Q8-NC25/23/21/19/17 x passes 1-3 x LIVE_CELLS
+      (probe pass 99 = retrieval2+json1 for NC19/NC17 only)
+    """
+    if suite_name == "titan_engine/titan_engine.jsonl":
+        return [(cfg, p, cell) for cfg, _e in LIVE_PLAN for p in (1, 2, 3) for cell in LIVE_CELLS]
+    if suite_name == "ncmoe_ladder/ncmoe_ladder.jsonl":
+        # Probe (pass99) proved NC19/NC17 fall off the VRAM-spill cliff
+        # (pp 211/88, tg 55/31) -- full runs only for NC25/23/21.
+        spec = []
+        for nc in (19, 17):  # probe pass actually run (retrieval2 + json1)
+            spec += [(f"Q8-NC{nc}", 99, c) for c in ("retrieval2", "json1")]
+        for nc in (25, 23):  # NC21 full = locked Q8BASE already done; skipped per operator
+            spec += [(f"Q8-NC{nc}", p, cell) for p in (1, 2, 3) for cell in LIVE_CELLS]
+        return spec
+    if suite_name.endswith("bench_iq3.jsonl"):
+        return [(k, p, c) for k in ("IQ3-NC21-512", "IQ3-NC17-512", "IQ3-NC13-512",
+                                   "IQ3-NC13-1024", "IQ3-NC17-1024", "IQ3-NC9-1024",
+                                   "IQ3-NC5-1024", "IQ3-NC9-512", "IQ3-NC3-1024",
+                                   "IQ3-NC0-1024")
+                for p in (1, 2) for c in ("retrieval1", "retrieval2", "json1", "prose1")]
+    if suite_name.endswith("bench_iq2.jsonl"):
+        return [(k, p, c) for k in ("IQ2-NC21-512", "IQ2-NC17-512", "IQ2-NC13-512",
+                                   "IQ2-NC13-1024", "IQ2-NC17-1024", "IQ2-NC9-1024",
+                                   "IQ2-NC5-1024", "IQ2-NC9-512", "IQ2-NC3-1024",
+                                   "IQ2-NC0-1024")
+                for p in (1, 2) for c in ("retrieval1", "retrieval2", "json1", "prose1")]
+    if suite_name.endswith("suite256.jsonl"):
+        return [(k, p, c) for k in ("P1-nc24-ub1024-off", "P2-nc24-ub1024-d3",
+                                   "P3-nc22-ub1024-d3", "P4-nc26-ub2048-off")
+                for p in (1, 2) for c in ("retrieval1", "retrieval2", "json1", "prose1")]
+    if suite_name == "proc_tuning/proc_tuning.jsonl":
+        # Stage A closed no-promote (probe CTL ~= variants); full cells cancelled
+        # per operator -- queue mirrors probe rows only.
+        return [(k, 99, c) for k in ("PIN", "PINPRIO", "PINPRIOWS")
+                for c in ("retrieval2", "json1")]
+    return None
+
+
+def _live_queue(suite_rows: list[dict], hb_detail: str, spec: list[tuple]) -> dict:
+    """Derive still-waiting cells for the live suite plan from done run_keys.
 
     States: done (in JSONL) · running (the cell named in the heartbeat detail)
-    · waiting (everything else, in plan order). Falls back to empty when the
-    live suite is not titan_engine.
+    · waiting (everything else, in plan order).
     """
     keys = {r.get("run_key") for r in suite_rows if r.get("run_key")}
     # current cell: heartbeat detail looks like
@@ -402,23 +450,21 @@ def _live_queue(suite_rows: list[dict], hb_detail: str) -> dict:
     if m:
         cur_cfg, cur_pass, cur_cell = m.group(1), int(m.group(2)), m.group(3)
     plan, done_n, wait_n = [], 0, 0
-    for cfg_key, _extra in LIVE_PLAN:
-        for p in (1, 2, 3):
-            for cell in LIVE_CELLS:
-                # run_key shape in titan_engine.py:
-                # "{key} pass{p} {cell} ctx=... (tag differs per extra args)"
-                state = "waiting"
-                for k in keys:
-                    if k.startswith(f"{cfg_key} pass{p} {cell} "):
-                        state = "done"
-                        break
-                if cfg_key == cur_cfg and p == cur_pass and cell == cur_cell and state != "done":
-                    state = "running"
-                if state == "done":
-                    done_n += 1
-                elif state == "waiting":
-                    wait_n += 1
-                plan.append({"config": cfg_key, "pass": p, "cell": cell, "state": state})
+    for cfg_key, p, cell in spec:
+        # run_key shape in the runner scripts:
+        # "{key} pass{p} {cell} ctx=... (tag differs per extra args)"
+        state = "waiting"
+        for k in keys:
+            if k.startswith(f"{cfg_key} pass{p} {cell} "):
+                state = "done"
+                break
+        if cfg_key == cur_cfg and p == cur_pass and cell == cur_cell and state != "done":
+            state = "running"
+        if state == "done":
+            done_n += 1
+        elif state == "waiting":
+            wait_n += 1
+        plan.append({"config": cfg_key, "pass": p, "cell": cell, "state": state})
     # first waiting/running in plan order = "next up"
     nxt = next((x for x in plan if x["state"] in ("running", "waiting")), None)
     return {
@@ -450,7 +496,8 @@ def status() -> dict:
     failed = sum(1 for r in suite_rows if not r.get("ok"))
     done_cells = len({r.get("run_key") for r in suite_rows if r.get("run_key")})
     hb_now = _heartbeat() or {}
-    queue = _live_queue(suite_rows, hb_now.get("detail") or "") if suite_name == "titan_engine/titan_engine.jsonl" else {
+    _spec = _queue_spec(suite_name)
+    queue = _live_queue(suite_rows, hb_now.get("detail") or "", _spec) if _spec else {
         "total": 0, "done": done_cells, "waiting": 0, "current": None, "next": None, "queue": []}
     ip = lan_ip()
     pc_state = {}

@@ -1,0 +1,74 @@
+{
+ "mode": "server",
+ "measures": [
+  {
+   "label": "short",
+   "tg": 63.26453924022786,
+   "predicted_n": 200.0,
+   "draft_n": 149.0,
+   "draft_accepted": 0.0,
+   "tok_per_pass": 4.03,
+   "pass_ms": 63.7,
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 2201,
+    "prompt_ms": 3658.831,
+    "prompt_per_token_ms": 1.6623493866424353,
+    "prompt_per_second": 601.55825726851,
+    "predicted_n": 200,
+    "predicted_ms": 3145.522,
+    "predicted_per_token_ms": 15.806643216080401,
+    "predicted_per_second": 63.26453924022786,
+    "draft_n": 149,
+    "draft_n_accepted": 149
+   }
+  },
+  {
+   "label": "long",
+   "tg": 71.90566409386157,
+   "predicted_n": 400.0,
+   "draft_n": 299.0,
+   "draft_accepted": 0.0,
+   "tok_per_pass": 4.01,
+   "pass_ms": 55.8,
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 2201,
+    "prompt_ms": 3638.644,
+    "prompt_per_token_ms": 1.653177646524307,
+    "prompt_per_second": 604.8956699253898,
+    "predicted_n": 400,
+    "predicted_ms": 5548.937,
+    "predicted_per_token_ms": 13.907110275689222,
+    "predicted_per_second": 71.90566409386157,
+    "draft_n": 299,
+    "draft_n_accepted": 299
+   }
+  }
+ ],
+ "csv": "C:\\Users\\SAKISAKI\\TITAN AI MODUL\\phase1a\\results\\kernel-profiling\\server-perf.csv",
+ "csv_exists": true,
+ "classes": {
+  "sum_ms": {
+   "9": 170.124,
+   "10": 240.732,
+   "11": 17410.068,
+   "13": 23838.943,
+   "17": 2.397
+  },
+  "count": {
+   "9": 65536,
+   "10": 65536,
+   "11": 21840,
+   "13": 43696,
+   "17": 65536
+  },
+  "max_thread_ms": {
+   "9": 43.334,
+   "10": 38.441,
+   "11": 2178.233,
+   "13": 3034.694,
+   "17": 0.308
+  }
+ }
+}

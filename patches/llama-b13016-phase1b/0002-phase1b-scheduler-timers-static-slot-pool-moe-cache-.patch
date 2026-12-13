@@ -1,0 +1,227 @@
+From 4d46ceaec99724efd63b4cde616341e8d578d3b0 Mon Sep 17 00:00:00 2001
+From: TITAN Phase1A <titan-phase1a@local>
+Date: Fri, 11 Dec 2026 17:47:38 +0000
+Subject: [PATCH 2/3] phase1b: scheduler timers, static slot-pool moe-cache
+ (measured -28%, rejected), routing profiler
+
+Assisted-by: Muse Ember 1.1 Free
+---
+ ggml/src/ggml-cpu/ggml-cpu.c |  51 +++++++++++++++++
+ src/llama-moe-cache.cpp      | 104 ++++++++++++++++++++++++++++++++++-
+ 2 files changed, 154 insertions(+), 1 deletion(-)
+
+diff --git a/ggml/src/ggml-cpu/ggml-cpu.c b/ggml/src/ggml-cpu/ggml-cpu.c
+index 3ce7b07..61a72f5 100644
+--- a/ggml/src/ggml-cpu/ggml-cpu.c
++++ b/ggml/src/ggml-cpu/ggml-cpu.c
+@@ -139,6 +139,39 @@ static void perf_sig(int sig) {
+     _Exit(0);
+ }
+ 
++// Phase 1B routing profiler: per-layer expert histograms for slot-pool design.
++static uint64_t ggml_route_counts[64][256];
++static uint64_t ggml_route_total;
++static void ggml_route_dump(void) {
++    const char * path = getenv("LLAMA_ROUTE_OUT");
++    if (!path) {
++        return;
++    }
++    FILE * f = fopen(path, "w");
++    if (!f) {
++        return;
++    }
++    fprintf(f, "layer,expert,count\n");
++    for (int il = 0; il < 64; il++) {
++        for (int e = 0; e < 256; e++) {
++            if (ggml_route_counts[il][e]) {
++                fprintf(f, "%d,%d,%llu\n", il, e, (unsigned long long) ggml_route_counts[il][e]);
++            }
++        }
++    }
++    fclose(f);
++}
++static int ggml_route_out_enabled(void) {
++    static int en = -1;
++    if (en < 0) {
++        en = getenv("LLAMA_ROUTE_OUT") ? 1 : 0;
++        if (en) {
++            atexit(ggml_route_dump);
++        }
++    }
++    return en;
++}
++
+ #if defined(__clang__) || defined(__GNUC__)
+ #define GGML_CACHE_ALIGN __attribute__((aligned(GGML_CACHE_LINE)))
+ #endif
+@@ -1817,6 +1850,24 @@ static void ggml_compute_forward_mul_mat_id(
+     const int n_ids = ids->ne[0]; // n_expert_used
+     const int n_as  = ne02;       // n_expert
+ 
++    if (ith == 0 && ggml_route_out_enabled()) {
++        int il = -1;
++        if (src0->name && sscanf(src0->name, "blk.%d.", &il) == 1 && il >= 0 && il < 64) {
++            const int64_t ntot = ggml_nelements(ids);
++            for (int64_t j = 0; j < ids->ne[1]; j++) {
++                for (int64_t i = 0; i < ids->ne[0]; i++) {
++                    const int32_t e = *(const int32_t *) ((const char *) ids->data + i * ids->nb[0] + j * ids->nb[1]);
++                    if (e >= 0 && e < 256) {
++                        ggml_route_counts[il][e]++;
++                    }
++                }
++            }
++            if ((ggml_route_total += (uint64_t) ntot) % 100000 < (uint64_t) ntot) {
++                ggml_route_dump();
++            }
++        }
++    }
++
+     void * wdata_cur = params->wdata;
+ 
+     if (src1->type != vec_dot_type) {
+diff --git a/src/llama-moe-cache.cpp b/src/llama-moe-cache.cpp
+index db30860..ea70b5c 100644
+--- a/src/llama-moe-cache.cpp
++++ b/src/llama-moe-cache.cpp
+@@ -400,6 +400,12 @@ struct llama_moe_cache::impl {
+     uint32_t cpu_share_q = 0; // cpu_share in 1/65536, integer so that a simulator can reproduce the rounding
+     int32_t  n_zero    = 0; // zero slots per group
+ 
++    // Phase 1B static slots (env LLAMA_MOE_CACHE_STATIC): fixed per-layer expert->slot
++    // assignments preloaded once; copy() becomes a no-op upload of the slot maps.
++    bool static_mode = false;
++    std::vector<char> static_preloaded;
++    std::vector<std::vector<int32_t>> static_slots; // [layer][expert] -> slot or -1
++
+     // LLAMA_MOE_CACHE_TRACE: the selected experts of each slot lookup, for a simulator of the cache
+     FILE * trace = nullptr;
+ 
+@@ -413,6 +419,49 @@ struct llama_moe_cache::impl {
+ 
+     impl(const llama_model & model, bool no_alloc, const std::vector<ggml_backend_t> & backends, const std::vector<ggml_backend_buffer_type_t> & bufts, size_t size, float cpu_share) :
+             n_expert_used(model.hparams.n_expert_used_max()), layers(model.layers.size()), cpu_share(std::clamp(cpu_share, 0.0f, 1.0f)) {
++        if (const char * sp = getenv("LLAMA_MOE_CACHE_STATIC"); sp != nullptr && *sp != '\0') {
++            static_mode = true;
++            static_preloaded.assign(layers.size(), 0);
++            static_slots.assign(layers.size(), {});
++            FILE * f = fopen(sp, "rb");
++            if (f == nullptr) {
++                throw std::runtime_error(std::string("failed to open the static MoE cache ") + sp);
++            }
++            char magic[4] = {};
++            uint32_t nlay = 0, ntot = 0;
++            const auto fail = [&](const char * what) {
++                fclose(f);
++                throw std::runtime_error(std::string("bad static MoE cache file: ") + what);
++            };
++            if (fread(magic, 1, 4, f) != 4 || memcmp(magic, "TSL1", 4) != 0 ||
++                fread(&nlay, 4, 1, f) != 1 || fread(&ntot, 4, 1, f) != 1) {
++                fail("header");
++            }
++            for (uint32_t li = 0; li < nlay; li++) {
++                int32_t il = -1, n = 0;
++                if (fread(&il, 4, 1, f) != 1 || fread(&n, 4, 1, f) != 1) {
++                    fail("layer header");
++                }
++                const bool in_range = il >= 0 && il < (int32_t) static_slots.size();
++                if (in_range) {
++                    static_slots[il].assign(model.hparams.n_expert, -1);
++                }
++                for (int32_t s = 0; s < n; s++) {
++                    int32_t e = -1;
++                    if (fread(&e, 4, 1, f) != 1) {
++                        fail("expert id");
++                    }
++                    if (in_range && e >= 0 && e < (int32_t) model.hparams.n_expert) {
++                        static_slots[il][e] = s;
++                    }
++                }
++            }
++            fclose(f);
++            if (cpu_share <= 0.0f) {
++                throw std::runtime_error("static MoE cache requires --moe-cache-cpu-share > 0");
++            }
++            LLAMA_LOG_INFO("llama_moe_cache: static slots loaded from %s (%u slots)\n", sp, ntot);
++        }
+         for (size_t i = 0; i < backends.size(); ++i) {
+             const auto dev_type = ggml_backend_dev_type(ggml_backend_get_device(backends[i]));
+             if (dev_type == GGML_BACKEND_DEVICE_TYPE_GPU || dev_type == GGML_BACKEND_DEVICE_TYPE_IGPU) {
+@@ -460,7 +509,10 @@ struct llama_moe_cache::impl {
+                 continue;
+             }
+             const int32_t id = (int32_t) (it_dev - devices.begin());
+-            auto it = std::find_if(groups.begin(), groups.end(), [&](const group & g) { return g.id == id && llama_moe_cache_same_layout(g.ref, experts) && g.scale_rows == scale_rows; });
++            auto it = groups.end();
++            if (!static_mode) { // static assignments need disjoint per-layer banks
++                it = std::find_if(groups.begin(), groups.end(), [&](const group & g) { return g.id == id && llama_moe_cache_same_layout(g.ref, experts) && g.scale_rows == scale_rows; });
++            }
+             if (it == groups.end()) {
+                 groups.emplace_back();
+                 it = groups.end() - 1;
+@@ -702,6 +754,29 @@ struct llama_moe_cache::impl {
+                     }
+                 }
+             }
++            if (static_mode) {
++                for (group & g : groups) {
++                    for (int32_t il : g.layers) {
++                        layer & l = layers[il];
++                        if (l.slot_map == nullptr || il >= (int32_t) static_slots.size()) {
++                            continue;
++                        }
++                        int32_t * slots     = (int32_t *) l.slot_map->data;
++                        int32_t * slots_cpu = l.slot_map_cpu ? (int32_t *) l.slot_map_cpu->data : nullptr;
++                        int32_t * cmap      = l.cpu_map ? (int32_t *) l.cpu_map->data : nullptr;
++                        for (int32_t e = 0; e < l.slot_map->ne[1] && e < (int32_t) static_slots[il].size(); e++) {
++                            const int32_t s = static_slots[il][e];
++                            slots[e] = s >= 0 ? s : g.lru.empty;
++                            if (slots_cpu != nullptr) {
++                                slots_cpu[e] = slots[e];
++                            }
++                            if (cmap != nullptr) {
++                                cmap[e] = s >= 0 ? -1 : e;
++                            }
++                        }
++                    }
++                }
++            }
+         }
+ 
+         // as weights, the ops that read the banks run on the device and the slot maps are copied with the copy callback
+@@ -874,6 +949,33 @@ struct llama_moe_cache::impl {
+ 
+         GGML_ASSERT(backend == devices[g.id].backend);
+ 
++        if (static_mode) {
++            if (!static_preloaded[il]) {
++                static_preloaded[il] = 1;
++                for (size_t ip = 0; ip < l.experts.size(); ++ip) {
++                    const ggml_tensor * w = l.experts[ip];
++                    ggml_tensor * bank = g.banks[ip];
++                    const size_t expert_size = w->nb[2];
++                    for (int32_t e = 0; e < (int32_t) static_slots[il].size(); e++) {
++                        const int32_t s = static_slots[il][e];
++                        if (s < 0 || s >= g.n_slots) {
++                            continue;
++                        }
++                        ggml_backend_tensor_set_async(backend, bank, (const uint8_t *) w->data + e * expert_size, s * expert_size, expert_size);
++                        for (int k = 0; k < LLAMA_MOE_CACHE_SCALE_COUNT; ++k) {
++                            if (ggml_tensor * scale_bank = g.scale_banks[ip][k]) {
++                                const int64_t rows = g.scale_rows[ip][k];
++                                ggml_backend_tensor_set_async(backend, scale_bank, l.scales[ip][k].data() + e * rows, s * rows * sizeof(float), rows * sizeof(float));
++                            }
++                        }
++                    }
++                }
++                LLAMA_LOG_INFO("llama_moe_cache: static preload layer %d done\n", il);
++            }
++            ggml_backend_tensor_set_async(backend, dst, l.slot_map->data, 0, ggml_nbytes(l.slot_map));
++            return true;
++        }
++
+         // the get_rows that looks up the slots of the selected experts
+         const int n_nodes = ggml_graph_n_nodes(graph);
+         const ggml_tensor * lookup = nullptr;
+-- 
+2.55.0.windows.3
+

@@ -1,0 +1,35 @@
+{
+ "label": "stock-avx512base",
+ "bindir": "vendor\\build-b13016\\bin",
+ "measures": {
+  "short": {
+   "tg": 65.86860834525477,
+   "predicted_n": 200.0,
+   "draft_n": 149.0,
+   "draft_n_accepted": 149.0,
+   "tok_per_pass": 4.03,
+   "pass_ms": 61.1,
+   "pp_tps": 584.6927905599077
+  },
+  "long": {
+   "tg": 73.00148820577711,
+   "predicted_n": 400.0,
+   "draft_n": 299.0,
+   "draft_n_accepted": 299.0,
+   "tok_per_pass": 4.01,
+   "pass_ms": 55.0,
+   "pp_tps": 599.0987116519665
+  }
+ },
+ "needle": {
+  "pp": 163.09,
+  "tg": 61.89,
+  "found": 3,
+  "of": 3
+ },
+ "vram": {
+  "dedicated_gib": 14.86,
+  "process_gib": 13.7
+ },
+ "perf_classes": null
+}

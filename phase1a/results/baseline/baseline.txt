@@ -1,0 +1,5 @@
+TG256 baseline (built b13016, -r 3 x5 invocations)
+pp2048: {'median': 282.97, 'min': 280.31, 'max': 287.71, 'std': 2.45, 'mean': 283.44, 'n': 5}
+TG256: {'median': 35.07, 'min': 34.43, 'max': 35.36, 'std': 0.32, 'mean': 35.02, 'n': 5}
+pass time from tg median: 28.51 ms/token
+Peaks: {'vram_gib': 0.0, 'vram_proc_gib': 0.0, 'ram_used_gib': 0.0, 'cpu_pct': 0.0, 'pagefile_free_min_gib': None}

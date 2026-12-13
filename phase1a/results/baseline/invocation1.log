@@ -1,0 +1,8 @@
+| model                          |       size |     params | backend    | ngl |  n_cpu_moe | type_k | type_v |  fa | ot                    |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ---------: | -----: | -----: | --: | --------------------- | --------------: | -------------------: |
+| qwen4exp 35B.A3B Q4_K - Medium |  32.76 GiB |    56.38 B | Vulkan     |  99 |         21 |   q8_0 |   q8_0 |   1 | .*per_layer_token_embd.*=CPU |          pp2048 |       282.97 Â± 40.20 |
+| qwen4exp 35B.A3B Q4_K - Medium |  32.76 GiB |    56.38 B | Vulkan     |  99 |         21 |   q8_0 |   q8_0 |   1 | .*per_layer_token_embd.*=CPU |           tg256 |         34.43 Â± 0.41 |
+
+build: fac2b15 (1)
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 7800 XT (AMD proprietary driver) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 64 | shared memory: 32768 | int dot: 1 | matrix cores: KHR_coopmat_m1

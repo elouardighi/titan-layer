@@ -1,0 +1,14 @@
+metric,value
+submit_cpu_ms,12873.728
+submit_gpu_ms,4648.042
+wait_cpu_ms,0.000
+wait_gpu_ms,0.000
+copy_ms,118537.065
+splits_cpu,19178
+splits_gpu,21782
+pre_syncs,0
+copy_fast,0
+copy_flaginput,7611
+copy_eventwait,60830
+copy_synccopy,36972
+copy_prefetch,0

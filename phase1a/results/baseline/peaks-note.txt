@@ -1,0 +1,6 @@
+Baseline peaks note (2026-12-11):
+run_baseline.py sampler used a non-existent Telemetry.sample() API during the
+5-invocation baseline -> peaks recorded as 0 in baseline.json (tg/pp unaffected).
+Fixed sampler (tel.last Sample) used for the later sampling run, whose peaks stand:
+VRAM dedicated max 13.7 GiB, VRAM process max 12.5 GiB (attribution differs),
+RAM used max 15.3 GiB of 15.385 GiB. See results/gpu-cpu-timeline/sampling.json.

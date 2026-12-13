@@ -1,0 +1,50 @@
+{
+ "label": "pp102-par",
+ "bindir": "vendor\\build-perf\\bin",
+ "measures": {
+  "short": {
+   "tg": 49.25403647966799,
+   "predicted_n": 200.0,
+   "draft_n": 149.0,
+   "draft_n_accepted": 149.0,
+   "tok_per_pass": 4.03,
+   "pass_ms": 81.8,
+   "pp_tps": 527.1454773025671
+  },
+  "long": {
+   "tg": 65.64832243033709,
+   "predicted_n": 400.0,
+   "draft_n": 299.0,
+   "draft_n_accepted": 299.0,
+   "tok_per_pass": 4.01,
+   "pass_ms": 61.1,
+   "pp_tps": 540.6212649604224
+  }
+ },
+ "needle": {
+  "pp": 136.71,
+  "tg": 52.36,
+  "found": 3,
+  "of": 3
+ },
+ "vram": {
+  "dedicated_gib": 15.06,
+  "process_gib": 13.98
+ },
+ "perf_classes": {
+  "sum_ms": {
+   "9": 216.1,
+   "10": 333.9,
+   "11": 22299.5,
+   "13": 30373.1,
+   "17": 3.1
+  },
+  "count": {
+   "9": 65536,
+   "10": 65536,
+   "11": 21840,
+   "13": 43696,
+   "17": 65536
+  }
+ }
+}

@@ -1,0 +1,50 @@
+From 10829f43eb9d69267e8bfd700361588c2dd25713 Mon Sep 17 00:00:00 2001
+From: TITAN Phase1A <titan-phase1a@local>
+Date: Sun, 13 Dec 2026 14:57:46 +0000
+Subject: [PATCH 3/3] phase2k: pipeline gate env, sched copies override, copy
+ counters
+
+Assisted-by: Muse Ember 1.1 Free
+---
+ ggml/src/ggml-backend.cpp | 6 ++++++
+ src/llama-context.cpp     | 4 ++--
+ 2 files changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/ggml/src/ggml-backend.cpp b/ggml/src/ggml-backend.cpp
+index 76ebe27..4995190 100644
+--- a/ggml/src/ggml-backend.cpp
++++ b/ggml/src/ggml-backend.cpp
+@@ -2460,6 +2460,12 @@ ggml_backend_sched_t ggml_backend_sched_new(
+ 
+     sched->n_backends = n_backends;
+     sched->n_copies = parallel ? GGML_SCHED_MAX_COPIES : 1;
++    if (const char * sc = getenv("GGML_SCHED_COPIES")) { // Phase 1B: cap buffers to fit small VRAM
++        const int v = atoi(sc);
++        if (v >= 1 && v <= GGML_SCHED_MAX_COPIES) {
++            sched->n_copies = v;
++        }
++    }
+ 
+     // initialize hash table
+     // FIXME: needs to be size*2 to account for leafs (do it in graph_split instead)
+diff --git a/src/llama-context.cpp b/src/llama-context.cpp
+index 54b30f8..27ffd25 100644
+--- a/src/llama-context.cpp
++++ b/src/llama-context.cpp
+@@ -560,11 +560,11 @@ llama_context::llama_context(
+         // TODO: move these checks to ggml_backend_sched
+         // enabling pipeline parallelism in the scheduler increases memory usage, so it is only done when necessary
+         bool pipeline_parallel =
+-            model.n_devices() > 1 &&
++            model.n_devices() >= 1 &&
+             model.n_gpu_layers() > model.hparams.n_layer_all &&
+             model.split_mode() == LLAMA_SPLIT_MODE_LAYER &&
+             cparams.offload_kqv &&
+-            !model.has_tensor_overrides() &&
++            (getenv("GGML_PIPELINE_PARALLEL") != nullptr || !model.has_tensor_overrides()) &&
+             cparams.moe_cache_size == 0; // not supported by the MoE cache
+ 
+         // pipeline parallelism requires support for async compute and events in all devices
+-- 
+2.55.0.windows.3
+

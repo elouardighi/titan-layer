@@ -1,0 +1,50 @@
+{
+ "label": "pp256nc28-ctl",
+ "bindir": "vendor\\build-perf\\bin",
+ "measures": {
+  "short": {
+   "tg": 26.312619572014004,
+   "predicted_n": 200.0,
+   "draft_n": 0.0,
+   "draft_n_accepted": 0.0,
+   "tok_per_pass": null,
+   "pass_ms": null,
+   "pp_tps": 416.2419460682062
+  },
+  "long": {
+   "tg": 28.358150505588867,
+   "predicted_n": 400.0,
+   "draft_n": 0.0,
+   "draft_n_accepted": 0.0,
+   "tok_per_pass": null,
+   "pass_ms": null,
+   "pp_tps": 467.1284609634689
+  }
+ },
+ "needle": {
+  "pp": 104.29,
+  "tg": 24.29,
+  "found": 3,
+  "of": 3
+ },
+ "vram": {
+  "dedicated_gib": 12.27,
+  "process_gib": 11.16
+ },
+ "perf_classes": {
+  "sum_ms": {
+   "9": 427.6,
+   "10": 758.0,
+   "11": 37767.4,
+   "13": 54857.0,
+   "17": 15.7
+  },
+  "count": {
+   "9": 458752,
+   "10": 458752,
+   "11": 152912,
+   "13": 305840,
+   "17": 458752
+  }
+ }
+}

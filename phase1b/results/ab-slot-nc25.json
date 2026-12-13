@@ -1,0 +1,50 @@
+{
+ "label": "slot-nc25",
+ "bindir": "vendor\\build-perf\\bin",
+ "measures": {
+  "short": {
+   "tg": 39.583580730712896,
+   "predicted_n": 200.0,
+   "draft_n": 149.0,
+   "draft_n_accepted": 149.0,
+   "tok_per_pass": 4.03,
+   "pass_ms": 101.7,
+   "pp_tps": 161.6645885066981
+  },
+  "long": {
+   "tg": 45.17803201775055,
+   "predicted_n": 400.0,
+   "draft_n": 299.0,
+   "draft_n_accepted": 299.0,
+   "tok_per_pass": 4.01,
+   "pass_ms": 88.8,
+   "pp_tps": 162.13883592713728
+  }
+ },
+ "needle": {
+  "pp": 66.64,
+  "tg": 30.31,
+  "found": 3,
+  "of": 3
+ },
+ "vram": {
+  "dedicated_gib": 15.36,
+  "process_gib": 14.21
+ },
+ "perf_classes": {
+  "sum_ms": {
+   "9": 240.8,
+   "10": 307.3,
+   "11": 16270.1,
+   "13": 25669.0,
+   "17": 3.7
+  },
+  "count": {
+   "9": 98304,
+   "10": 98304,
+   "11": 32768,
+   "13": 65536,
+   "17": 98304
+  }
+ }
+}
