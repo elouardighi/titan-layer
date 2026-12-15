@@ -21,9 +21,12 @@ prep are this checklist, `run_kit_check.ps1`, and `FIRST_DEV_TASK.md`.
 
 ## (a) Enable VT-x / SVM in BIOS [USER-ONLY]
 
-WSL2 and Docker Desktop's VM both need hardware virtualization. The probe
-verdict is that it is currently **disabled in firmware**, so everything below
-waits on this one user action (plus a reboot).
+WSL2 and Docker Desktop's VM both need hardware virtualization. The
+2026-12-13 probe reported firmware virtualization **disabled**; that reading
+is **superseded on this host** by the 2026-12-15 checks below (CIM-verified
+`True`). The user must still confirm step 3 (Task Manager) before installing
+anything — if it says *Disabled*, use the BIOS table below (plus a reboot)
+and only then proceed.
 
 1. Shut down / restart the machine and enter BIOS/UEFI setup. Generic key
    varies by vendor; common ones:
@@ -57,13 +60,17 @@ waits on this one user action (plus a reboot).
    # look for:  Virtualization Enabled In Firmware: Yes
    ```
 
-   Note (2026-12-15): on this host `Get-ComputerInfo -Property
-   HyperVRequirements` returned a blank string while `systeminfo`
-   ("Virtualization Enabled In Firmware: Yes") and CIM
-   `Win32_Processor.VirtualizationFirmwareEnabled` both reported the
-   firmware setting — `run_kit_check.ps1`/`FIRST_RUN.ps1` therefore treat
-   a blank `HyperVRequirements` as indeterminate and fall back to CIM.
-   Task Manager (step 3 above) remains the authoritative user check.
+   Note (2026-12-15, **CIM-verified on this host**): `Get-CimInstance
+   Win32_Processor` reports `VirtualizationFirmwareEnabled=True`,
+   `SecondLevelAddressTranslationExtensions=True` (AMD Ryzen 7 8700F),
+   and `systeminfo` reports "Virtualization Enabled In Firmware: Yes" —
+   this supersedes the 2026-12-13 "disabled" reading, which was inferred
+   from a blank `Get-ComputerInfo -Property HyperVRequirements` (still
+   blank here). `run_kit_check.ps1`/`FIRST_RUN.ps1`/
+   `INSTALL_DOCKER_WSL.ps1` therefore treat a blank `HyperVRequirements`
+   as indeterminate and fall back to CIM. Task Manager (step 3 above)
+   remains the authoritative user check: confirm it there before running
+   `INSTALL_DOCKER_WSL.ps1 -Execute`.
 
 ## (b) WSL2 install / repair [USER-ONLY for reboot + distro user creation]
 
