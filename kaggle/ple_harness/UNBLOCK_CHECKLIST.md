@@ -57,6 +57,14 @@ waits on this one user action (plus a reboot).
    # look for:  Virtualization Enabled In Firmware: Yes
    ```
 
+   Note (2026-12-15): on this host `Get-ComputerInfo -Property
+   HyperVRequirements` returned a blank string while `systeminfo`
+   ("Virtualization Enabled In Firmware: Yes") and CIM
+   `Win32_Processor.VirtualizationFirmwareEnabled` both reported the
+   firmware setting — `run_kit_check.ps1`/`FIRST_RUN.ps1` therefore treat
+   a blank `HyperVRequirements` as indeterminate and fall back to CIM.
+   Task Manager (step 3 above) remains the authoritative user check.
+
 ## (b) WSL2 install / repair [USER-ONLY for reboot + distro user creation]
 
 WSL2 is already present on this machine per the probe, but it cannot start

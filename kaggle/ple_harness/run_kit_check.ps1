@@ -133,6 +133,22 @@ try {
   Write-Warning "Could not determine HyperVRequirements ($($_.Exception.Message)). Verify manually: Task Manager > Performance > CPU > Virtualization."
 }
 
+# Fallback (found 2026-12-15): Get-ComputerInfo -Property HyperVRequirements
+# returns a blank string on some hosts, leaving $virtStatus 'unknown' even
+# when firmware virtualization is enabled. CIM is the second signal;
+# systeminfo ("Virtualization Enabled In Firmware: Yes") is the third.
+if ($virtStatus -eq 'unknown') {
+  try {
+    $cpuInfo = Get-CimInstance Win32_Processor -ErrorAction Stop | Select-Object -First 1
+    if ($null -ne $cpuInfo.VirtualizationFirmwareEnabled) {
+      Write-Host "  CIM Win32_Processor.VirtualizationFirmwareEnabled: $($cpuInfo.VirtualizationFirmwareEnabled) (fallback signal)"
+      if ($cpuInfo.VirtualizationFirmwareEnabled) { $virtStatus = 'enabled' } else { $virtStatus = 'disabled' }
+    }
+  } catch {
+    Write-Warning "CIM fallback for virtualization state failed ($($_.Exception.Message)). Verify manually: Task Manager > Performance > CPU > Virtualization."
+  }
+}
+
 if ($virtStatus -eq 'disabled') {
   Write-Warning 'Firmware virtualization is DISABLED: WSL2/Docker cannot start. Enable VT-x/SVM in BIOS first (UNBLOCK_CHECKLIST.md step (a); verify in Task Manager > Performance > CPU > Virtualization: Enabled). Re-run with -Force to continue anyway.'
   if (-not $Force) { exit 2 }
